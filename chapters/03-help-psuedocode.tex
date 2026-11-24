@@ -19,16 +19,17 @@
 
 \begin{algorithm}[H]
 \caption{Group pricing by 1D clustering of the optimal prices}
+\label{alg:cluster-pricing}
 \DontPrintSemicolon
-\Input{Network $G\in\mathbb R_{\ge 0}^{n\times n}$, coupling $\gamma$, price bounds $a>c$, number of groups $k\le n$}
+\Input{Network $G\in\mathbb R_{\ge 0}^{n\times n}$, coupling $\gamma$, parameters $a>c>0$, number of groups $k\le n$}
 \Output{Groups $\mathcal G_1,\dots,\mathcal G_k$ and group prices $\bar p_1,\dots,\bar p_k$}
 \BlankLine
 \Fn{\Main{$G,\gamma,a,c,k$}}{
   \BlankLine
   \tcc{\textbf{Step 1.}\ Unconstrained optimal prices}
-  $B \leftarrow (I-\gamma G)^{-1}$,\quad $M \leftarrow B+B^{\top}$\;
+  $B \leftarrow (I-\gamma G)^{-1}$,\quad $S \leftarrow B+B^{\top}$\;
   $q \leftarrow aB\one + cB^{\top}\one$\;
-  $p^{*} \leftarrow M^{-1}q$ \Comment*[r]{solve $Mp^*=q$}
+  $p^{*} \leftarrow S^{-1}q$ \Comment*[r]{solve $Sp^*=q$}
   \BlankLine
   \tcc{\textbf{Step 2.}\ Sort the nodes by optimal price}
   $\sigma \leftarrow \textsc{Argsort}(p^{*})$ \Comment*[r]{$p^*_{\sigma_1}\le\dots\le p^*_{\sigma_n}$, any $O(n\log n)$ sort}
@@ -40,7 +41,7 @@
   \tcc{\textbf{Step 4.}\ Form the groups and their optimal prices}
   $\mathcal G_j \leftarrow \{\sigma_{b_{j-1}+1},\dots,\sigma_{b_j}\}$ for $j=1,\dots,k$\;
   $R_{jv}\leftarrow \one[v\in\mathcal G_j]$ for $j=1,\dots,k$,\ $v=1,\dots,n$ \Comment*[r]{$R\in\{0,1\}^{k\times n}$}
-  $\bar p \leftarrow (RMR^{\top})^{-1}Rq$ \Comment*[r]{$M$-projection of $p^*$ onto group-constant prices}
+  $\bar p \leftarrow (RSR^{\top})^{-1}Rq$ \Comment*[r]{$S$-projection of $p^*$ onto group-constant prices}
   \Return{$(\mathcal G_1,\dots,\mathcal G_k),\ \bar p$}\;
 }
 \end{algorithm}
@@ -48,6 +49,7 @@
 \newpage
 \begin{algorithm}[H]
 \caption{Exact 1D $k$-means on sorted values: $O(n^2k)$ time, $O(nk)$ space}
+\label{alg:1d-kmeans}
 \DontPrintSemicolon
 \Input{Sorted values $x_1\le\dots\le x_n$, number of groups $k\le n$}
 \Output{Cut points $0=b_0<b_1<\dots<b_k=n$ minimizing $\sum_{j=1}^{k}\wss(b_{j-1},b_j)$}
@@ -82,10 +84,10 @@
 \medskip\small
 \noindent\textbf{Remarks.}
 Step~3 is exact for the 1D $k$-means cost: optimal 1D clusters are contiguous in sorted order, and the cost is additive across blocks.
-It is a surrogate for the true regret $\mathrm{Reg}(R)=\tfrac12\min_{x}\|p^*-R^\top x\|_M^2$, which couples the groups through $M$.
+It is a surrogate for the true regret $\mathrm{Reg}(R)=\tfrac14\min_{x}\|p^*-R^\top x\|_S^2$, which couples the groups through $S$.
 With $\wss^*$ the optimal $k$-means value,
 \[
-\tfrac12\lambda_{\min}(M)\,\wss^*\;\le\;\mathrm{Reg}(\text{best $k$-partition of any shape})\;\le\;\mathrm{Reg}(\text{Algorithm 1})\;\le\;\tfrac12\lambda_{\max}(M)\,\wss^*,
+\tfrac14\lambda_{\min}(S)\,\wss^*\;\le\;\mathrm{Reg}(\text{best $k$-partition of any shape})\;\le\;\mathrm{Reg}(\text{Algorithm 1})\;\le\;\tfrac14\lambda_{\max}(S)\,\wss^*,
 \]
-so Algorithm~1 is within a factor $\lambda_{\max}(M)/\lambda_{\min}(M)$ of optimal, and the left-hand side is a computable certificate.
+so Algorithm~1 is within a factor $\lambda_{\max}(S)/\lambda_{\min}(S)$ of optimal, and the left-hand side is a computable certificate.
 The total cost is $O(n^3)$ for Step~1, $O(n\log n)$ for Step~2, $O(n^2k)$ for Step~3 and $O(n^2k+k^3)$ for Step~4.
