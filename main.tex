@@ -39,11 +39,11 @@
 
 %% ------------------------------ Main matter --------------------------
 \mainmatter{}
-% \include{chapters/01-introduction}
+\include{chapters/01-introduction}
 \include{chapters/02-pricing}
 \include{chapters/03-fun_with_partitions}
 \include{chapters/04-misinformation}
-% \include{chapters/05-conclusion}
+\include{chapters/05-conclusion}
 
 %% ------------------------------ Back matter --------------------------
 \backmatter{}
@@ -51,8 +51,13 @@
 \bibliography{references}
 
 \appendixmatter{}
+
+\include{chapters/A-proof-pricing} 
+
+
+\include{chapters/A-proof-partitions}
+
 \include{chapters/A-misinfo-proofs}
 
-\include{chapters/A-pricing-proofs}
 
 \end{document}

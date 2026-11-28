@@ -1,43 +1,108 @@
 \chapter{Introduction}
 \label{ch:intro}
-
-% Write this chapter LAST (week of Nov 2 in the plan).
 % Target length: roughly 3,000--5,000 words.
 
 \section{Motivation}
 \label{sec:intro:motivation}
 
-\TODO{Open with the unifying question that connects the pricing and misinformation chapters.}
+% Unifying question (draft wording, revise freely):
+%   "When decisions are made on a network, how much does the decision-maker
+%    need to know about that network, and what happens when that knowledge
+%    is coarse, partial, or noisy?"
+% \begin{itemize}
+%   \item \textbf{Hook.} Networks shape economic and informational outcomes: consumption with peer effects, adoption of products, and the spread of (mis)information. Cite the diffusion and adoption literature already used in Ch.~2 (e.g.\ \cite{banerjee2013diffusion, bapna2015your}).
+%   \item \textbf{The tension.} The models that exploit network structure usually assume it is fully known. In practice a firm or platform sees a partial, coarse, or noisy picture, and acting on it can be worse than ignoring it.
+%   \item \textbf{Two lenses on the same question.}
+%   \begin{itemize}
+%     \item \emph{A firm pricing on a network} (Chs.~\ref{ch:pricing}--\ref{ch:03_fun_with}): the decision-maker has limited information \emph{about the network}. How much network information is worth acquiring, and how finely should prices be differentiated when what you know is noisy?
+%     \item \emph{Users sharing content on a network} (Ch.~\ref{ch:misinfo}): each user has limited information \emph{about the content}. Can the network itself aggregate private signals so that what circulates is more truthful than what enters it?
+%   \end{itemize}
+%   \item \textbf{Common thread.} In both, information is partial. Network externalities then couple individual decisions into an equilibrium, so the \emph{value} of information depends on structure. Coarse information (communities, a few prices, a global average veracity) can capture most of the value, or none of it. [?] Decide whether ``coarse vs.\ fine information'' or ``value of information under network externalities'' is the headline phrase. It should match the thesis title.
+% \end{itemize}
+
+Networks play a vital role in a variety of economic and information rich situations. These range from the adoption of products, consumption behavior with peer effects, and the spread of misinformation. Therefore understanding the how information interacts with networks is an imporrtant topic this thesis addresses. 
+
+Typically models assume that the network structure is fully known but in practice a firm may only see a partial or noisy glimpse of the network. Acting naively on this coarse-grained resolution of the network may be worse than not ignoring it altogether. 
+
+\Cref{ch:pricing} and \cref{ch:03_fun_with} deal with a pricing setting where the merchant has limited information about network. How much is knowledge of the network worth and how finely should prices be differentiated in the context of noise are core questions addressed. In \cref{ch:misinfo} each user in a social network has limited information about the veracity of content. The question there is to what extent can the network itself aggregate private signals and sharing behaviors so that the content that goes viral is more truthful on the whole compared to the incoming content. 
+
+In both settings, information is incomplete, and the network couples individual decisions. A consumer's consumption depends on how much their peers consume, and a user's decision to share determines what their peers see next. Outcomes are therefore equilibria of the whole network, and the value of information depends on the structure of the network rather than on any single decision in isolation. The settings differ in who holds the information. In \cref{ch:pricing,ch:03_fun_with}, a single decision-maker, the merchant, decides how much information about the network to acquire and how to use it. In \cref{ch:misinfo}, information is dispersed across many users, none of whom sees enough to judge a piece of content alone, and it is the network that aggregates it.
+
+A second common thread is that coarse information can capture most of the value of full information. In \cref{ch:pricing}, knowing only the community structure and each consumer's community suffices to price near-optimally in stochastic block models, while the remaining detail of the network adds little. In \cref{ch:03_fun_with}, a few prices charged to well-chosen groups of consumers are more robust to noise than a separate price for every consumer. In \cref{ch:misinfo}, users condition only on a single aggregate statistic, the average veracity of content in the network, and peer filtering emerges nonetheless. Community structure recurs throughout: it is the source of the value of information in \cref{ch:pricing}, the structure that partitions approximate in \cref{ch:03_fun_with}, and, as homophily among like-minded users, a force whose effect on misinformation \cref{ch:misinfo} examines. Finally, each chapter asks how robust its conclusions are to noise: random edges that blur community structure in \cref{ch:pricing}, uncertainty about the true network in \cref{ch:03_fun_with}, and noisy private signals about veracity in \cref{ch:misinfo}.
 
 \section{Overview of contributions}
 \label{sec:intro:contributions}
 
 This thesis makes the following contributions:
 \begin{enumerate}
-  \item \textbf{Pricing on networks under partition constraints and uncertainty} (\cref{ch:pricing}). [One-paragraph summary of the main result.]
-  \item \textbf{Misinformation spread} (\cref{ch:misinfo}). [One-paragraph summary of the main result.]
+  \item \textbf{The value of community information for network pricing} (\cref{ch:pricing}).
+  \begin{itemize}
+    \item This chapter considers a merchant selling a divisible good where consumers have utility with peer effects. This chapter shows that there are random classes of network, stochastic block network, where the value of network information does \emph{not} vanish asymptotically, in constrast to  Erd\H{o}s--R\'enyi and power law networks \cite{huang2022value}.
+    \item It demonstrates that pricing on the level of each block achieves vanishing fractional regret, so community membership plus the block matrix suffices whereas uniform pricing with no information does not. 
+    \item The chapter concludes by considering how the addition of noise in the form of adding random edges and shows there is a threshold. Below this threshold of amount of randomness information of the network is neccessary and above it information is of additional value compared to uniform pricing. 
+  \end{itemize}
+  \item \textbf{How many prices? Granularity and noise} (\cref{ch:03_fun_with}).
+  \begin{itemize}
+    \item This chapter starts with general uncertainty as a distribution over networks. Optimal price and profit are stated as expectations of walks on the network. A characterization of when prices have negligible fractional regret is given. 
+    \item Pricing strategies where $k$-distinct prices are charged are consider for an approach to price strategically under noise. This corresponds to partitioning the consumers into $k$ groups.  The profit is found to decompose into the $\emph{value of partition} and the $\emph{cost of noise}. Finer partitions are better when noise is low and but worsen as noise increases. 
+    \item This chapter also examines a projection view of $k$-level pricing and dervives an exact formula for how the profit changes under a merge of 
+    \item A heuristic algorithm to find suitable partitions based on one-dimensional clustering. A perforamnce guarantee is shown in terms of the condition number of a network based on the underlying network. It is then shown that at a low-order expansion that a certain class of partitions must be optimal. 
+  \end{itemize}
+  \item \textbf{Peer filtering of misinformation} (\cref{ch:misinfo}).
+  \begin{itemize}
+    \item This chapter introduces a model with heterogeneous Bayesian users (truthtellers/fabulists, impartial/partisan) making sharing decsions about content on social networks. Users recieve a private signal about each piece of content's veractity to inform their decision. Prior beliefs about veracity are  endogenous to the network.
+    \item Different types of equilibrium are established in this mdoel and a  characterization of the equilibria beliefs is given.
+    \item The network as a whole filters out false content than true, so that true content is more likely to be seen and more likely to go viral. This effect is named \emph{Peer filtering} and numerical simulations show this effect as well as specificity and sensitivity of the filter.  
+    \item The effects of differing user composition, polaziation in the network, and number of shares are discussed and numerical simulations are provided. 
+  \end{itemize}
 \end{enumerate}
 
 \section{Related literature}
 \label{sec:intro:literature}
 
-\TODO{Survey the literature that both chapters share (network games, mechanism design, information design). Chapter-specific literature goes in each chapter.}
+
+
+This section surveys the literature shared across the chapters. Each chapter then compares its results with the work closest to it.
+
+\paragraph{Network effects.} Network effects shape critical outcomes in social networks, such as the spread of information, ideas, and disease (see, e.g.,~\citealp{banerjee2013diffusion, pastor2001epidemic, muchnik2013social, chamley2004rational}), and the adoption of products (see, e.g.,~\citealp{bapna2015your, rogers1976new, wang2016consumer}). Using social network information to harness these peer effects has been an active research topic. A broad literature studies positive network externalities~\citep{farrell1985standardization, katz1985network}, and in particular marketing in their presence. This literature can be divided into two streams: one maximizes adoption through \emph{influence maximization}, and the other maximizes revenue through pricing decisions.
+
+\paragraph{Influence maximization and the value of network information.} Influence maximization, introduced by~\citet{domingos2001mining}, aims to identify the best \emph{seeds} to trigger cascades of influence that maximize the overall spread of adoption in a social network.  Subsequent literature has studied influence maximization in various settings (see, e.g.,~\citealp{richardson2002mining, banerjee2013diffusion}).~\cite{kempe2003maximizing} showed that this problem is computationally hard, but approximationalgorithms provide good performance with provable guarantees. \citet{akbarpour2018} studied the value of network information for influence maximization and showed that for a class of random networks, random seeding strategies with a few more seeds can lead to  larger cascades than optimal seed selection. Follow-up work by~\citet{Jackson-Storms-2017} has shown that this may not be the case for all networks and uncertainty structures.  \Cref{ch:pricing,ch:03_fun_with} ask an analogous question for pricing: when is knowledge of the network worth acquiring?
+
+\paragraph{Pricing with network effects} 
+
+% Shared literature only; chapter-specific literature stays in each chapter.
+% Proposal: move the general paragraphs of Ch.2 §2.1 here and keep only the
+% closest-work comparison in Ch.2.
+% \begin{itemize}
+%   \item \textbf{Games on networks and peer effects.} Linear-quadratic network games, Bonacich centrality \cite{bonacich1987power}; positive network externalities \cite{farrell1985standardization, katz1985network}.
+%   \item \textbf{Pricing and revenue maximization with network effects.} \cite{candogan2012optimal, bloch2013pricing, fainmesser2015pricing, huang2022value}; influence maximization as the contrasting stream \cite{domingos2001mining, kempe2003maximizing}.
+%   \item \textbf{Value of network information.} \cite{akbarpour2018, Jackson-Storms-2017, huang2019value, huang2022value}. This is the closest conceptual link between Chs.~2--3 and the theme.
+%   \item \textbf{Social learning and misinformation on networks.} \cite{acemoglu2021model, jackson2022learning, mostagir2022learning, dasaratha2019aggregative}.
+%   \item \textbf{Random graphs and spectral tools.} SBMs, spectral norms of random graphs \cite{krivelevich2003largest, chung2004spectra}, walk counting \cite{fiol2009number}.
+%   \item [?] Community detection / clustering (modularity, Louvain \cite{blondel2008fast}, 1D $k$-means \cite{wang2011ckmeans}). Include here only if you want Ch.~3's algorithmic angle in the intro framing.
+% \end{itemize}
 
 \section{Common preliminaries}
 \label{sec:intro:prelims}
 
-% Put definitions used in BOTH chapters here, so you only state them once.
+% Keep only what BOTH pricing chapters use; misinformation shares almost no
+% notation with them, so consider renaming this "Network and notation
+% preliminaries" and scoping it to Chs. 2--3. [?]
+\begin{itemize}
+  \item Network $G \in \R^{n\times n}_{\ge 0}$, directed and weighted; $G_{ij}$ is the influence of $j$ on $i$.
+  \item Walk matrix $B = (I - \gamma G)^{-1} = \sum_{\ell\ge0} \gamma^\ell G^\ell$ with $\gamma = \frac{2\rho}{\|G+G^T\|}$; entrywise nonnegative and well defined for $\rho<1$.
+  \item $S = B + B^T$, $\norm{\tb{x}}_S^2 = \tb{x}^T S \tb{x}$, $\inner{\tb{x},\tb{y}}_S$.
+  \item Regret and fractional regret (currently defined separately in Chs.~2 and~3, with different notation: $Regret_F(G,\tb{p},\tb{q})$ vs.\ $\mathrm{Reg}_F(\tb{p},\tb{q})$). Define once here.
+  \item Random graph sequences, SBM, Erd\H{o}s--R\'enyi.
+\end{itemize}
 Throughout, $\Gnet \in \R^{n\times n}$ denotes a directed network and
-$\spec(\cdot)$ the spectral radius. For $\gamma\,\spec(\Gnet) < 1$ the resolvent
+$\spec(\cdot)$ the spectral radius. For $\gamma\,\spec(\Gnet) < 1$ the matrix 
 \begin{equation}
-  \Res = (\Id - \gamma \Gnet)^{-1} = \sum_{k \ge 0} \gamma^k \Gnet^k
+  \Res \defeq (\Id - \gamma \Gnet)^{-1} = \sum_{k \ge 0} \gamma^k \Gnet^k
   \label{eq:resolvent}
 \end{equation}
 is well defined and entrywise nonnegative.
 
 \section{Outline of the thesis}
 \label{sec:intro:outline}
-
-\Cref{ch:pricing} studies \ldots\ \Cref{ch:misinfo} studies \ldots\
-\Cref{ch:conclusion} concludes. Proofs omitted from the main text are in
-\cref{app:proofs}.
+\Cref{ch:pricing} studies the value of community information for pricing in stochastic block models and demonstrates that there are random classes of networks in which information is valuable. \Cref{ch:03_fun_with} studies how many prices to charge, and how grouping consumers together to charge fewer distinct prices improves performance vs. noise. \Cref{ch:misinfo} studies how the sharing decisions themselves of users filter the spread of information on networks.  \Cref{ch:conclusion} provides concluding remarks. Proofs omitted from the main text are found in \cref{app:proofs}.

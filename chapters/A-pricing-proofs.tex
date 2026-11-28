@@ -4,7 +4,7 @@
 \begin{proof}
 Let $B_\mathcal{F} = (I - \gamma G)^{-1}$ for a random network $G \sim \mathcal{F}$, with $\bgen$ its expectation and $S_\mathcal{F} = \bgen + \bgen^T$. Write $\tb{v} = S_\mathcal{F}^{-1} (\bgen - \bgen^T) \one$, so that by Proposition~\ref{prop-info-price}, $\tb{p}^* = \frac{a+c}{2}\one + \frac{a-c}{2}\tb{v}$. Then
 \[ \tb{p}^* - c\one = \frac{a-c}{2} (\one + \tb{v}), \qquad a\one - \tb{p}^* = \frac{a-c}{2} (\one - \tb{v}). \]
-We first compute the profit of $\tb{p}^*$, which depends only on $\bgen$, on a single realization of the network:
+First compute the profit of $\tb{p}^*$, which depends only on $\bgen$, on a single realization of the network:
 \begin{align*}
     \frac{1}{2} (\tb{p}^* - c\one)^T B_\mathcal{F} (a\one - \tb{p}^*) &= \frac{{(a-c)}^2}{8} (\one + \tb{v})^T B_\mathcal{F} (\one - \tb{v}).
 \end{align*}
@@ -23,8 +23,8 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
 \subsection{Proof of Proposition \ref{prop:group_pricing}}
 \begin{proof} 
     
-    Suppose that we want to form prices to accommodate pricing for $m$ groups.
-    In this case we can treat the price as a sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, we may write $\bp = \sum_{k=1}^m \bp_k $ where \[(\bp_k)_i = \begin{cases} q_k  & i\in \text{block } k \\ 0 & \text{else} \end{cases}\] and $q_k$ is the price charged to the $k$th block.
+    Suppose prices are to accommodate pricing for $m$ groups.
+    In this case the price can be treated as a sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, $\bp = \sum_{k=1}^m \bp_k $ where \[(\bp_k)_i = \begin{cases} q_k  & i\in \text{block } k \\ 0 & \text{else} \end{cases}\] and $q_k$ is the price charged to the $k$th block.
 
 
     The optimization problem can now be written via a direct substitution as:
@@ -34,10 +34,10 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
 
      Let $B = \frac{1}{2} (I - 2\rhof G)^{-1} $, let $R \in \{0,1\}^{m \times nm}$ be the community membership matrix, and let $\mathbf{q} = {\begin{bmatrix}  q_1 & q_2 & \cdots & q_m \end{bmatrix}}^T$, so that $\sum_k \bp_k = R^T \mathbf{q}$.
 
-     Dropping the constant factor $\frac{1}{2}$, we may rewrite the problem as:
+     Dropping the constant factor $\frac{1}{2}$, the problem becomes:
      \[ \max_\mathbf{q}  ( R^T \mathbf{q} - c \bo )^T B (a\bo - R^T \mathbf{q} ) \]
 
-    Taking the gradient with respect to $\mathbf{q}$ and equating to 0, we find that the stationary point of the objective must satisfy
+    Taking the gradient with respect to $\mathbf{q}$ and equating to 0, the stationary point of the objective must satisfy
     \begin{align*}
         a  R B \bo + c R B^T \bo &= R (B+B^T) R^T \mathbf{q} \\
         \mathbf{q} &= {\left( R (B+B^T) R^T \right)}^{-1} \left( a R B + c R B^T \right) \bo
@@ -49,7 +49,7 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
 \begin{proof}
     The idea of this proof is to expand the price and profit into their series expansion. The series to expand is $(I - A)^{-1} = \sum_{k=0}^\infty A^k$. 
 
-    The optimal price is $\bp = \frac{a+c}{2} \bo + \frac{a-c}{2} \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo $. We will denote $\mathbf{u} \defeq \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo$, so that $\bp = \frac{a+c}{2}\bo + \frac{a-c}{2}\mathbf{u}$.
+    The optimal price is $\bp = \frac{a+c}{2} \bo + \frac{a-c}{2} \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo $. Denote $\mathbf{u} \defeq \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo$, so that $\bp = \frac{a+c}{2}\bo + \frac{a-c}{2}\mathbf{u}$.
 
     The profit is $\frac{1}{2} (\bp - c\bo)^T (I - 2\rhof G)^{-1} (a\bo - \bp)$. An expansion gives:
     \begin{align*}
@@ -60,9 +60,9 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
         &- \mathbf{u}^T (I -2 \rhof G)^{-1} \mathbf{u} \biggr) \\ 
     \end{align*}
 
-    We don't expand the first term, $\bo^T (I - 2\rhof G)^{-1} \bo $ because it is exactly the uniform profit which we are trying to compare to but we will expand the other terms in this expansion and keep only the parts that are second order or below. 
+    The first term, $\bo^T (I - 2\rhof G)^{-1} \bo $ is not expanded because it is exactly the uniform profit being compared against; the other terms in this expansion are expanded, keeping only the parts that are second order or below. 
 
-    From here we expand terms starting with the 2nd and 3rd term. 
+    Next, expand the terms, starting with the 2nd and 3rd terms. 
     \begin{align*}
         &\bo^T  ((I - 2\rhof G^T)^{-1} - (I - 2\rhof G)^{-1}) \mathbf{u}  \\
         &\approx \bo^T \biggl( I + 2\rhof G^T + 4\rhof^2 (G^T)^2 \\
@@ -80,7 +80,7 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
         &=   (\rhof)^2 \bo^T (G^T-G) ( G-G^T) \bo + o(\rhof^3) 
     \end{align*}
 
-    Taking the sum of the second, third, and fourth terms, we have that they sum together to
+    The second, third, and fourth terms sum together to
     \begin{equation}
         (\rhof)^2 \bo^T (G^T-G)(G-G^T) \bo + o(\rhof^3) 
     \end{equation}
@@ -89,7 +89,7 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
 \end{proof} 
 \subsection{Proof of Theorem \ref{thm:sbm_block}}
 \begin{proof}
-    Let $\mathbf{u} := \rho (M-M^T) (I - \rho (M+M^T))^{-1} \bo$. We will expand inverse terms by their series expansion, i.e., $(I-2\rho G)^{-1} = \sum_{k=0}^\infty (2\rho G)^k$. 
+    Let $\mathbf{u} := \rho (M-M^T) (I - \rho (M+M^T))^{-1} \bo$. Expand the inverse terms by their series expansion, i.e., $(I-2\rho G)^{-1} = \sum_{k=0}^\infty (2\rho G)^k$. 
 \begin{align*}
     \text{Profit} &= (p_{block} - c\bo)^T (I - 2\rhof G)^{-1} (a\bo - p_{block}) \\ 
     &= (\frac{a-c}{2})^2 \bo^T (I+\mathbf{u})^T R^T (I - 2\rhof G)^{-1} R(I-\mathbf{u}) \bo \\ 
@@ -101,7 +101,7 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
     &\cdot (M^T - M) R^T (I + \rhof G) R (M-M^T) (I+\frac{\rho}{\|M+M^T\|} (M+M^T))\bo \biggr)
 \end{align*}
 
-Next, we simplify the second term and keep only its lower-order terms.
+Next, simplify the second term and keep only its lower-order terms.
 \begin{align*}
    &\mathbb{E}\biggl[\frac{\rho}{\|M+M^T\|} \bo^T (I + \frac{\rho}{\|M+M^T\|} (M+M^T))(M^T-M)R^T (2\rhof (G-G^T)) \bo\biggr]\\
    &= \ex{2\frac{\rho}{\|M+M^T\|} \rhof  \bo^T (M^T-M) R^T (G-G^T) \bo} \\
@@ -111,7 +111,7 @@ Next, we simplify the second term and keep only its lower-order terms.
    &= 2 n^2 \rhof \frac{\rho}{\|M+M^T\|} \bo^T (M^T - M) (M-M^T) \bo \\
 \end{align*}
 
-We also expand the fourth term as:
+The fourth term expands as:
 
 \begin{align*}
     & (\frac{\rho}{\|M+M^T\|})^2 \bo^T (I+ \frac{\rho}{\|M+M^T\|} (M+M^T))\\
@@ -120,7 +120,7 @@ We also expand the fourth term as:
     &= n (\frac{\rho}{\|M+M^T\|})^2 \bo^T (M^T- M) (M - M^T) \bo 
 \end{align*}
 
-But now using Lemma~\ref{lem:norm_eq}, we have that $\ex{\rhof} = \frac{\rho}{\| (M+M^T) \otimes 1_{n,n} \|} = \frac{r}{\|M+M^T\| n} = \frac{1}{n}\sigma  $
+But now by Lemma~\ref{lem:norm_eq}, $\ex{\rhof} = \frac{\rho}{\| (M+M^T) \otimes 1_{n,n} \|} = \frac{r}{\|M+M^T\| n} = \frac{1}{n}\sigma  $
 
 In this case, the expected optimal block profit can be expressed as: 
 \begin{align*}
@@ -129,12 +129,12 @@ In this case, the expected optimal block profit can be expressed as:
 \end{proof}
 \subsection{Proof of Theorem \ref{prop:var_expression}}
 \begin{proof}
-    We prove this by taking the difference between Theorems~\ref{thm:sbm_opt} and~\ref{thm:sbm_block}. This difference is 
+    The proof takes the difference between Theorems~\ref{thm:sbm_opt} and~\ref{thm:sbm_block}. This difference is 
     \begin{equation}
         (\rhof)^2 \left(\bo^T \ev{ (G^T -G)(G-G^T)} \bo - \bo^T ( \ev{G^T} - \ev{G})(\ev{G}-\ev{G^T}) \bo \right) 
     \end{equation}
 
-    For each term, we have:
+    For each term:
     \begin{align*}
         \bo^T (\ev{ (G^T -G)(G-G^T)} )\bo  &= \bo^T (\ev{G^T G} - \ev{G^T G^T} - \ev{G^2} + \ev{G G^T}) \bo  
     \end{align*}
@@ -142,7 +142,7 @@ In this case, the expected optimal block profit can be expressed as:
     \begin{align*}
         \bo^T \left( (\ev{G^T G} - \ev{G^T}\ev{G}) - (\ev{G^T G^T}-\ev{G^T}^2) - (\ev{G^2}-\ev{G}^2) + (\ev{G G^T} - \ev{G}\ev{G^T}) \right) \bo
     \end{align*}
-    But $G \bo$ is the vector of out-degrees, and $G^T \bo$ is the vector of in-degrees. Making these substitutions, we have: 
+    But $G \bo$ is the vector of out-degrees, and $G^T \bo$ is the vector of in-degrees. Making these substitutions gives: 
     \begin{align*}
         \bo^T  G^T G \bo &= \sum_{i=1}^{nm} out_i^2 \\ 
         \bo^T G^T G^T \bo &= \sum_{i=1}^{nm} out_i\, in_i \\
@@ -150,7 +150,7 @@ In this case, the expected optimal block profit can be expressed as:
         \bo^T G G^T \bo &= \sum_{i=1}^{nm} in_i^2 \\
     \end{align*}
 
-    Using linearity of expectations, we have:
+    By linearity of expectation,
     \begin{align*}
          &\bo^T  \left( (\ev{G^T G} - \ev{G^T}\ev{G}) - (\ev{G^T G^T}-\ev{G^T}^2) - (\ev{G^2}-\ev{G}^2) + (\ev{G G^T} - \ev{G}\ev{G^T}) \right) \bo \\
          &=\sum_{i=1}^{nm} \left( \ev{out_i^2 } + \ev{in_i^2} - \ev{out_i}^2 - \ev{in_i}^2 \right) \\ 
@@ -168,12 +168,12 @@ In this case, the expected optimal block profit can be expressed as:
         &= \sum_{i,j} \mathbf{u}_i \mathbf{u}_j (G+G^T)_{ij}
     \end{align*}
 
-  Next, we note that
+  Next, note that
   \begin{align*}
       \mathbf{u}^T (\ev{G} + \ev{G^T}) \mathbf{u} &= \sum_{ij}\mathbf{u}_i \mathbf{u}_j \ev{(G+G^T)_{ij}  } 
   \end{align*}
 
- Nodes in the same community will have a concentrated leading factor of $\mathbf{u}_i \mathbf{u}_j$ because the edges of each community are concentrated. We also have that $\ev{G} = p(n) M \otimes 1_{n,n}$, where $\otimes$ is the Kronecker product.  Combining these facts, we have that  $\|\ev{G}  + \ev{G^T}\| = (1 + o(1)) \| G+G^T \| $ we also have that $\|\ev{G}  + \ev{G^T}\| = \| p(n) (M+M^T) \otimes 1_{n,n} \| = n p(n) \| M+M^T \| $. 
+ Nodes in the same community will have a concentrated leading factor of $\mathbf{u}_i \mathbf{u}_j$ because the edges of each community are concentrated. Also, $\ev{G} = p(n) M \otimes 1_{n,n}$, where $\otimes$ is the Kronecker product.  Combining these facts, $\|\ev{G}  + \ev{G^T}\| = (1 + o(1)) \| G+G^T \| $ and also have that $\|\ev{G}  + \ev{G^T}\| = \| p(n) (M+M^T) \otimes 1_{n,n} \| = n p(n) \| M+M^T \| $. 
 \end{proof}
 
 % \noindent\textbf{Proof of Lemma \ref{core-norm}}
@@ -183,7 +183,7 @@ In this case, the expected optimal block profit can be expressed as:
 
 \subsection{Proof of Theorem \ref{thm:core_regret}}\label{proof:core_regret}
 \begin{proof}
-Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grow at a rate of $b n p(n)$. From Lemma~\ref{lem:norm_eq} we know that $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
+Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grow at a rate of $b n p(n)$. By Lemma~\ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
 With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
 \begin{align*}
@@ -198,7 +198,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 % \subsection{Proof of Theorem \ref{thm:core_regret}}\label{proof:core_regret2}
 % \begin{proof}
-% Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grows at a rate of $b n p(n)$. From Lemma \ref{lem:norm_eq}, we know that $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $ noting the largest eigvenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
+% Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grows at a rate of $b n p(n)$. By Lemma \ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $ noting the largest eigvenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
 % With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
 % \begin{align*}
@@ -214,7 +214,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 \subsection{Proof of Theorem \ref{thm:core_regret_uni}}\label{proof:core_regret_uni}
 \begin{proof} 
 Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$. The uncentered second moment is bounded by $n m \rho^2 + nm \rho^2 = n \frac{b^{h+1} -1}{b-1} + n \rho^2 \frac{b^{h+1} -1}{b-1}$ 
-of the in and out degrees grow at a rate of $b n p(n)$. From Lemma~\ref{lem:norm_eq}, we know that $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
+of the in and out degrees grow at a rate of $b n p(n)$. By Lemma~\ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
 With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
 \begin{align*}
@@ -230,13 +230,13 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 \begin{proof}
     Let G be a  Tree-SBM model with branching factor $b$, height $h$, and $n$ nodes per community with K extra added random edges. 
 
-    We know from Corollary~\ref{cor:uni_sbm_reg} that the regret will be of the form  $\left(\frac{\rho}{\|G+G^T\|} \right)^2 \ev{\left[ \bo^T (G^T-G)(G-G^T) \bo \right]}$
+    By Corollary~\ref{cor:uni_sbm_reg}, the regret will be of the form  $\left(\frac{\rho}{\|G+G^T\|} \right)^2 \ev{\left[ \bo^T (G^T-G)(G-G^T) \bo \right]}$
     
-    First, we think about the expected norm of $\|G+G^T\|$. We can bound the eigenvalues by looking at $G$, which has two subgraphs: the core-periphery model $P$ and the Erd\H{o}s--R\'enyi noisy part $E$ (the $K$ random edges). We note that $d_{ave}(G+G^T) \leq  \|G+G^T\| \leq \|E+E^T\| + \|P+P^T\|$.
+    First, consider the expected norm of $\|G+G^T\|$. The eigenvalues can be bounded by looking at $G$, which has two subgraphs: the core-periphery model $P$ and the Erd\H{o}s--R\'enyi noisy part $E$ (the $K$ random edges). Note that $d_{ave}(G+G^T) \leq  \|G+G^T\| \leq \|E+E^T\| + \|P+P^T\|$.
     
-    By the theorem of \cite{krivelevich2003largest} we know that $\|E+E^T\|= (1+o(1)) K$. By Lemma~\ref{lem:norm_eq} we know that $\|P+P^T\| = (1+o(1)) p(n) n \| M +M^T\|$. The largest eigenvalue is controlled by whichever of these is growing faster. In particular, if P has a density of $\frac{\log n}{n}$ the average degree in the P subgraph is proportional to $\log (n)$. If K is growing faster than $\log(n)$ then the norm is dominated by the E subgraph. 
+    By the theorem of \cite{krivelevich2003largest}, $\|E+E^T\|= (1+o(1)) K$. By Lemma~\ref{lem:norm_eq}, that $\|P+P^T\| = (1+o(1)) p(n) n \| M +M^T\|$. The largest eigenvalue is controlled by whichever of these is growing faster. In particular, if P has a density of $\frac{\log n}{n}$ the average degree in the P subgraph is proportional to $\log (n)$. If K is growing faster than $\log(n)$ then the norm is dominated by the E subgraph. 
 
-    As for the ``additive'' part of the regret we directly calculate $\ex{\bo^T (G^T - G)(G-G^T) \bo} $.
+    As for the ``additive'' part of the regret, directly calculate $\ex{\bo^T (G^T - G)(G-G^T) \bo} $.
     
     \begin{align*}
         \ex{ \bo^T (G^T - G)(G-G^T) \bo } &= \sum_{i } (out_i - in_i)^2 \\ 
@@ -257,7 +257,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
     \end{align*}
 
     Suppose then that $K = O(nm \log n)$. Then the norm of G will be on the order of $O(\log n)$. 
-    In this case we have that 
+    In this case, 
     \begin{align*}
         {(\rhof)}^2 \ex{ \bo^T (G^T-G)(G-G^T) \bo } &= \Theta \left( \frac{1}{\log(n)^2 } \left( \frac{K}{m} + n \log(n) + n \log(n)^2 \right) \right)\\
         &= \Theta \left( \frac{K}{m \log(n)^2} + \frac{n}{\log(n)} + n \right) \\
@@ -278,8 +278,8 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 \subsection{Alternate proof of optimal partitioned price}
 \begin{proof} \label{proof:optPrice}
-       Suppose that we want to form prices to accommodate pricing for m groups. 
-    In this case, we can treat the price as the sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, we may write $\bp = \sum_{k=1}^m \bp_k $ where $$(p_k)_i = \begin{cases} q_k  & i\in \text{Block k} \\ 0 & Else \end{cases}$$ where $q_k$ is the price we are charged for the kth block. 
+       Suppose prices are to accommodate pricing for $m$ groups. 
+    In this case, the price can be treated as the sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, $\bp = \sum_{k=1}^m \bp_k $ where $$(p_k)_i = \begin{cases} q_k  & i\in \text{Block k} \\ 0 & Else \end{cases}$$ where $q_k$ is the price charged for the $k$th block. 
 
 
     The optimization problem can now be written via a direct substitution as:
@@ -292,7 +292,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
      From this expansion, one may rewrite the problem as: 
      $$ \max_\mathbf{q}  ( \mathcal{R}^T \mathbf{q} - c \bo )^T B (a\bo - \mathcal{R}^T \mathbf{q} ) $$
 
-    Taking the gradient with respect to $\mathbf{q}$ and equating to 0, we find that the stationary point of the objective must satisfy
+    Taking the gradient with respect to $\mathbf{q}$ and equating to 0, the stationary point of the objective must satisfy
     \begin{align*}
         a  \mathcal{R} B \bo + c \mathcal{R} B \bo &= \mathcal{R} (B+B^T) \mathcal{R}^T \mathbf{q} \\ 
         \mathbf{q} &= \left( \mathcal{R} (B+B^T) \mathcal{R}^T \right)^{-1} \left( a \mathcal{R} B + c\mathcal{R} B^T \right) \bo 
@@ -305,12 +305,12 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 \subsection{Lemma for k-level profit}
 % \begin{proof}\label{proof:kprofit}
 %      $ $\newline
-%     Throughout this section use $B = B(\G, 0)$ as shorthand and suppose we are given a partition $ R \in \mathbb{R}^{k \times n}$. Then we consider the  matrix $D \defeq  R B R^T$ and the problem of pricing 
+%     Throughout this section use $B = B(\G, 0)$ as shorthand and suppose a partition $ R \in \mathbb{R}^{k \times n}$ is given. Then consider the  matrix $D \defeq  R B R^T$ and the problem of pricing 
 %     \begin{align*}
 %         \max_{q \in \mathbb{R}^k} \frac{1}{2} (q - c1)^T D (a1 - q)
 %     \end{align*}
 
-%     Solving this k-dimensional problem is exactly solving our problem because we can interpret $q^T R^T \in \mathbb{R}^{k}$ to $p^T \in \mathbb{R}^{n}$ and $1_k^T R^T $ to $1_n^T $. 
+%     Solving this k-dimensional problem is exactly solving the original problem because one can interpret $q^T R^T \in \mathbb{R}^{k}$ to $p^T \in \mathbb{R}^{n}$ and $1_k^T R^T $ to $1_n^T $. 
 
 %     Let $\ell \defeq  (q-c1)$, then the optimal $\ell$ to charge is: 
 %     \begin{align*}
@@ -319,7 +319,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 %         0 &= (D+D^T) \ell + (a-c) D\one \\
 %         \ell &= (a-c) (D+D^T)^{-1} D \one
 %     \end{align*}
-%     Applying this to the profit, we get that the profit is:
+%     Applying this to the profit, the profit is:
 %     \begin{align*}
 %         2 \Pi(R) &= -\ell^T D \ell + (a-c)\ell^T D \one  \\ 
 %         &= (a-c)^2  \left( -\one^T D^T (D+D)^{-1} D (D+D^T)^{-1} D \one  + \one^T D^T (D+D^T)^{-1} D \one \right) \\ 
@@ -328,14 +328,14 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 %         &= \frac{(a-c)^2}{2} \one^T D^T (D+D^T)^{-1} D \one\\
 %         \Pi &= \frac{(a-c)^2}{2} \one^T B R^T (R \frac{(B+B^T)}{2} R^T)^{-1} R B \one
 %     \end{align*}
-%    Where in the last step we used $ R^T 1_k =  1_n$. As each column of $R$ sums to 1.  
+%    Where the last step used $ R^T 1_k =  1_n$. As each column of $R$ sums to 1.  
 
-%     Let $S := \left( \frac{(D+D^T)}{2}\right)^{-\frac{1}{2}}$ S exists as $(D+D^T) \succ 0$. To complete the proof, we observe that if $P$ is defined as $P \defeq H^{-1} R^T (R \frac{(B+B^T)}{2} R^T)^{-1} R H^{-1}$ then the last line simplifies to $\frac{1 }{2} u^T P u =  \frac{1}{2} u^T P P u = \frac{1}{2} \| Pu\|$ since P is a projector. 
+%     Let $S := \left( \frac{(D+D^T)}{2}\right)^{-\frac{1}{2}}$ S exists as $(D+D^T) \succ 0$. To complete the proof, observe that if $P$ is defined as $P \defeq H^{-1} R^T (R \frac{(B+B^T)}{2} R^T)^{-1} R H^{-1}$ then the last line simplifies to $\frac{1 }{2} u^T P u =  \frac{1}{2} u^T P P u = \frac{1}{2} \| Pu\|$ since P is a projector. 
 % \end{proof}
 
 % \subsection{Lemma for Theorem \ref{thm:noisy-regret}}
 % \begin{proof}
-%     Suppose that we use $\tb{p}$ and the expected B matrix at $\alpha$ is given by $B(G,\alpha)$.  Let $S = \frac{(B+B^T)}{2}, \tb{u} \defeq (a-c) S^{\frac{-1}{2}} B \one$. 
+%     Suppose the merchant uses $\tb{p}$ and the expected B matrix at $\alpha$ is given by $B(G,\alpha)$.  Let $S = \frac{(B+B^T)}{2}, \tb{u} \defeq (a-c) S^{\frac{-1}{2}} B \one$. 
 %     Let $\tb{q} \defeq \tb{p} -c\one$ and $\tb{z} = S^{\frac{1}{2}} \tb{q}$. Then the profit is 
 %     \begin{align*}
 %         2 \Pi(\tb{p}) &= \tb{q}^T \overline{B} (a\one - \tb{p}) \\
@@ -349,7 +349,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 % \subsection{Proof of Theorem \ref{thm:noisy-regret}}
 % \begin{proof}\label{proof:noisy-regret}
-%     Suppose that we use $\tb{p}$ and the expected B matrix at $\alpha$ is given by $B(G,\alpha)$.  Let $S = \frac{(B+B^T)}{2}, \tb{u} \defeq (a-c) S^{\frac{-1}{2}} B \one$. 
+%     Suppose the merchant uses $\tb{p}$ and the expected B matrix at $\alpha$ is given by $B(G,\alpha)$.  Let $S = \frac{(B+B^T)}{2}, \tb{u} \defeq (a-c) S^{\frac{-1}{2}} B \one$. 
 %     Let $\tb{q} \defeq \tb{p} -c\one$ and $\tb{z} = S^{\frac{1}{2}} \tb{q}$. Then the profit is 
 %     \begin{align*}
 %         2 \Pi(\tb{p}) &= \tb{q}^T \overline{B} (a\one - \tb{p}) \\
@@ -373,7 +373,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
             \begin{align*}
                 \max_{\theta \in \mathbb{R}^k} \frac{1}{2} {(\theta - c\one_k)}^T D (a\one_k - \theta).
             \end{align*}
-            Solving this $k$-dimensional problem is exactly solving our problem: the consumer price vector is $R^T\theta$, and since $R^T \one_k = \one_n$,
+            Solving this $k$-dimensional problem is exactly solving the original problem: the consumer price vector is $R^T\theta$, and since $R^T \one_k = \one_n$,
             \[ \frac{1}{2} {(R^T\theta - c\one_n)}^T B (a\one_n - R^T\theta) = \frac{1}{2} {(\theta - c\one_k)}^T D (a\one_k - \theta). \]
         
             Let $\boldsymbol{\ell} \defeq \theta - c\one_k$. Then $2\Pi = (a-c)\boldsymbol{\ell}^T D \one - \boldsymbol{\ell}^T D \boldsymbol{\ell}$, and setting the gradient to zero gives
@@ -381,7 +381,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
                 0 &= (a-c) D\one - (D+D^T) \boldsymbol{\ell} \\
                 \boldsymbol{\ell} &= (a-c) {(D+D^T)}^{-1} D \one.
             \end{align*}
-            Applying this to the profit, we get
+            Applying this to the profit gives
             \begin{align*}
                 2 \Pi &= (a-c)\boldsymbol{\ell}^T D \one - \boldsymbol{\ell}^T D \boldsymbol{\ell}  \\ 
                 &= {(a-c)}^2  \left( \one^T D^T {(D+D^T)}^{-1} D \one - \one^T D^T {(D+D^T)}^{-1} D {(D+D^T)}^{-1} D \one \right) \\ 
@@ -420,10 +420,10 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 \section{Proof of Theorem \ref{thm:nphard}  }
 \begin{proof}\label{proof:nphard}
 
-    We will show that if the problem of finding the best $k$-level pricing could be solved in polynomial time, then $k$-means clustering could be solved optimally in polynomial time. Suppose we are given a set of $d$-dimensional data points $(\tb{x}_1, \tb{x}_2, \cdots, \tb{x}_n)$. Let $\tb{v} \in \mathbb{R}^{nd}$ be the ``stacked'' vector of the data points, $\tb{v} = {\begin{bmatrix} \tb{x}_1^T & \tb{x}_2^T & \cdots & \tb{x}_n^T \end{bmatrix}}^T$. 
+    The proof shows that if the problem of finding the best $k$-level pricing could be solved in polynomial time, then $k$-means clustering could be solved optimally in polynomial time. Suppose there is a set of $d$-dimensional data points $(\tb{x}_1, \tb{x}_2, \cdots, \tb{x}_n)$. Let $\tb{v} \in \mathbb{R}^{nd}$ be the ``stacked'' vector of the data points, $\tb{v} = {\begin{bmatrix} \tb{x}_1^T & \tb{x}_2^T & \cdots & \tb{x}_n^T \end{bmatrix}}^T$. 
 
 
-    We can construct $B$ such that $S = 2I$ and $\tb{v} = {\left( \tfrac{1}{2} S \right)}^{-\frac{1}{2}} B \one = B\one$. In this case, the projector is $\proj{R}{B} = R^T (RR^T)^{-1}R$. This special form of $\proj{R}{B}$ is the operator that maps $\tb{x} \mapsto \boldsymbol{\mu}$, where $\boldsymbol{\mu}_i$ is the component-wise mean of the elements in the $i$th block of $\tb{x}$. The last detail is that instead of $R$ directly we should use $R' \defeq R \otimes I_d$ to ensure that each vector stays together. Under this notation we have that
+    Construct $B$ such that $S = 2I$ and $\tb{v} = {\left( \tfrac{1}{2} S \right)}^{-\frac{1}{2}} B \one = B\one$. In this case, the projector is $\proj{R}{B} = R^T (RR^T)^{-1}R$. This special form of $\proj{R}{B}$ is the operator that maps $\tb{x} \mapsto \boldsymbol{\mu}$, where $\boldsymbol{\mu}_i$ is the component-wise mean of the elements in the $i$th block of $\tb{x}$. The last detail is that instead of $R$ directly, use $R' \defeq R \otimes I_d$ to ensure that each vector stays together. Under this notation,
     \begin{align*}
         \min_{R} \norm{ \tb{v} - \proj{R'}{B} \tb{v} }^2 &= \min_{R} \sum_{j=1}^{k} \sum_{i \in C_j} \norm{ \tb{x}_i - \boldsymbol{\mu}_j}^2,
     \end{align*}
@@ -432,7 +432,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 % \section{Proof of Lemma} \TODO \label{proof:klevel-regret}
 % \begin{proof}
-%     We take the series expansion of the quadratic term $\Pi(\tb{p})$ centered at $\tb{p}^*$. This gives us 
+%     Take the series expansion of the quadratic term $\Pi(\tb{p})$ centered at $\tb{p}^*$. This gives 
 %     \begin{align*}
 %         \Pi(\tb{p}) &= \Pi(\tb{p}^*) + \nabla \Pi(\tb{p}^*)^T ( \tb{p}^* - \tb{p}) + \frac{1}{2} ( \tb{p}^* - \tb{p})^T \left( \nabla^2 \Pi(\tb{p}^*) \right) ( \tb{p}^* - \tb{p}) \\ 
 %         &= \Pi(\tb{p}^*) + \frac{1}{2} ( \tb{p}^* - \tb{p})^T \left(- (B+B^T) ) \right) ( \tb{p}^* - \tb{p}) \\ 
@@ -444,8 +444,8 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 % \textbf{Proof of Fix Ref}
 % \begin{proof}
-% We know from TODO that the profit will take the form of $\frac{(a-c)^2}{4} \one^T B^T R^T(R(B+B^T)R^T)^{-1} R B\one $. Let $W_k = G^K + (G^T)^k$ and  $X =(RR^T)^{-1}$ and $\gamma = \frac{2\rho}{\|G+G^T\|}$.
-% Then we can write the profit under perfect information as(leaving of the $\frac{(a-c)^2}{4}$ term: 
+% By TODO, the profit will take the form of $\frac{(a-c)^2}{4} \one^T B^T R^T(R(B+B^T)R^T)^{-1} R B\one $. Let $W_k = G^K + (G^T)^k$ and  $X =(RR^T)^{-1}$ and $\gamma = \frac{2\rho}{\|G+G^T\|}$.
+% Then the profit under perfect information can be written as(leaving of the $\frac{(a-c)^2}{4}$ term: 
 % \begin{align*}
 %     \one^T B^T R^T (R (B+B^T)R^T)^{-1} R B\one &= \one^T B^T R (R ( 2 I + \sum_{k=1} \gamma^k (G^k + (G^T)^k) ) R^T)^{-1}R B\one \\
 %     &= \one^T B^T R \left( (2RR^T)(I + \sum_{k=1} \gamma^k \frac{X}{2} R (G^k + (G^T)^k) ) R^T) \right)^{-1} R B \one \\
@@ -453,7 +453,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 %     &= \frac{1}{2} \one^T B^T R^T \left( \sum_{j=0}^\infty \left(-\frac{1}{2}\right)^j \left(\sum_{k=1} \gamma^k X R W_k R^T \right)^j \right) X RB\one 
 % \end{align*}
 
-% We then expand $B=\sum_{i=0}^\infty \gamma G$. We can then collect the terms of this product each have $\gamma^0, \gamma^1$ or $\gamma^2$ in their expression. The identities $\one^T R^T X R= \one , R^T X R \one = \one $ are used frequently to simplify terms. 
+% Then expand $B=\sum_{i=0}^\infty \gamma G$. Then collect the terms of this product each have $\gamma^0, \gamma^1$ or $\gamma^2$ in their expression. The identities $\one^T R^T X R= \one , R^T X R \one = \one $ are used frequently to simplify terms. 
 % \begin{align*}
 %    \one^T B^T R^T \left( \sum_{j=0}^\infty \left(-\frac{1}{2}\right)^j \left(\sum_{k=1} \gamma^k X R W_k R^T \right)^j \right) X RB\one  &=  \one^T R^T X R \one \\
 %   &+ \gamma^1 \one^T \left( G^T R^T X R \one + R^T X R G \one - \frac{R^T X R W_1 R^T X R }{2}\right) \\
@@ -479,7 +479,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 %     \sum_{i\in g}\sum_{j\not\in g} (G_{ij} - G_{ji}) \\ 
 % \end{align*}
 
-% Then we have that:
+% Then:
 % \begin{align*}
 %     \one^T (G-G^T)^T R X R^T (G-G^T) \one &= \tb{v}^T X \tb{v} \\
 %     &= \sum_{i=1}^k \sum_{j=1}^n X_{ij} \tb{v}_i \tb{v}_j \\
@@ -493,7 +493,7 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 %     &= \sum_{i=1}^k \frac{ Var(\tb{v}_i + \ex{\tb{v_i}}^2 }{|g_i|} 
 % \end{align*}
 
-% But with the assumption that noisy in the edges is independent between each pair of nodes such that the variance of edge (i,j) is $\sigma^2_{ij}$ and the expected value of the edge is $\mu_{ij}$ then we can write this as:
+% But with the assumption that noisy in the edges is independent between each pair of nodes such that the variance of edge (i,j) is $\sigma^2_{ij}$ and the expected value of the edge is $\mu_{ij}$, this can be written as:
 % \begin{align*}
 %     \sum_{i=1}^k \frac{ Var(\tb{v}_i) + \ex{\tb{v_i}}^2 }{|g_i|}  &= \sum_{i=1}^k \frac{ \left( \sum_{j\in g_i} \sum_{\ell \not\in g_i} \sigma^2_{\ell j} + \sigma^2_{j\ell} \right) + \left( \sum_{j\in g_i} \sum_{\ell \not\in g_i} \mu_{j\ell} + \mu_{\ell j} \right)^2 }{|g_i|}  
 % \end{align*}
@@ -533,7 +533,7 @@ In particular, at $\alpha=0$ this simplifies to the condition:
 \end{align*}
 
 
-We can write 
+One can write 
 \begin{align*}
     \dot{S(0)} &= \gamma B(0)^T H(0) B(0)\\
     \dot{\tb{p}(0)^*} &= WIP 
