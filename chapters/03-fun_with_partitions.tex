@@ -9,18 +9,18 @@
 
 %% ---- Paragraph 1: motivation -----------------------------------------
 
-With full knowledge of the network, the merchant charges $n$ prices~\citep{candogan2012optimal}; with no knowledge, it charges one uniform price. \Cref{ch:pricing} showed that when the network has a strong and \emph{known} community structure, one price for each community is nearly optimal.  However, real merchants rarely get an unblemished view of the network. Instead, they observe a noisy or partial version and are restricted in how many prices they may charge.  Prices computed naively from one observation of the network can be costly. Small changes can move the regret of uniform pricing from large to small or vice versa (\cref{fig:non-robust}). For this reason, this chapter works predominantly with \emph{distributions} of networks rather than deterministic realizations.  
+With full knowledge of the network, the merchant charges $n$ prices~\citep{candogan2012optimal};  and with no knowledge, it charges one uniform price. \Cref{ch:pricing} showed that when the network has a strong and \emph{known} community structure, one price for each community is nearly optimal.  However, real merchants rarely get an unblemished view of the network. Instead, they observe a noisy or partial version and are restricted in how many prices they may charge.  Prices computed naively from one observation of the network can be costly. Small changes can move the regret of uniform pricing from large to small or vice versa (\cref{fig:non-robust}). For this reason, this chapter works predominantly with \emph{distributions} of networks rather than deterministic realizations.  
 
-The core question of this chapter is \emph{In the presence of noise, how many prices should the merchant charge, and to whom?} Trusting the observed network more extracts more value when it is accurate, but also risks overfitting. This question divides into the subquestions addressed below. 
+The core question of this chapter is \emph{In the presence of noise, how many prices should the merchant charge, and to whom?} Greater trust in the observed network extracts more value when the observations are accurate, but there is also a considerable risk of overfitting. This question divides into the subquestions addressed below. 
 \begin{enumerate}
-    \item When is information valuable in general? 
-    \item What trade-offs are there in pricing cautiously with noise? 
-    \item How can information be used? 
+    \item When is information generally valuable? 
+    \item What trade-offs exist when pricing cautiously with noise? 
+    \item How should information be used in pricing with noise? 
 \end{enumerate}
 
 
 %% ---- Paragraph 3: contributions ---------------------------------------
-The contributions of this chapter are as follows. \Cref{sec:part_info} models the merchant's knowledge as a general distribution $\mathcal{F}$ over possible networks and characterizes the optimal price and expected profit in terms of the expected value of a matrix related to the network. It then characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}), i.e., when a strategy is good enough. As a corollary, this also identifies when the network information is of negligible value.  Next, a specific model is built where the merchant's uncertainty is modeled by a parameter $\alpha$.  The profit is then decomposed into a \emph{value of the partition} term, which increases as the partition fits the data more finely, and a \emph{cost of noise} term, which is a penalty whose magnitude tends to increase with over-fitted data. Partition prices are shown to be projections of the optimal prices $\tb{p}^*$ and, when the network effect is weak, the cost of noise is shown to be monotone under refinement. Numerical experiments show how the optimal number of prices decreases with $\alpha$.  A clustering-based approximation for finding good partitions is then developed, and simulations exhibit its strong performance. Finally, when the profit is analyzed through a series expansion in which only walks of length one or two contribute, the optimal partitions are shown to satisfy structural properties that reduce the complexity. 
+The contributions of this chapter are as follows. \Cref{sec:part_info} models the merchant's knowledge as a general distribution $\mathcal{F}$ over possible networks, characterizing the optimal price and expected profit in terms of the expected value of a matrix related to the network. It then characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}), i.e., when a strategy is good enough. As a corollary, this also identifies when the network information is of negligible value.  Next, a specific model is built where the merchant's uncertainty is modeled by a parameter $\alpha$.  The profit is then decomposed into a \emph{value of the partition} term, which increases as the partition fits the data more finely, and a \emph{cost of noise} term, a penalty whose magnitude tends to increase with over-fitted data. Partition prices are shown to be projections of the optimal prices $\tb{p}^*$ and, when the network effect is weak, the cost of noise is shown to be monotone under refinement. Numerical experiments show how the optimal number of prices decreases with $\alpha$.  A clustering-based approximation for finding good partitions is then developed, and simulations exhibit its strong performance. Finally, when the profit is analyzed through a series expansion, in which only walks of length one or two contribute, the optimal partitions are shown to satisfy structural properties that reduce the complexity. 
 % \paragraph{Contributions.}
 % \begin{itemize}
 %   \item \textbf{Pricing under partial information} (\cref{sec:part_info}). Model the merchant's knowledge as a distribution $\mathcal F$ over networks. The optimal price and expected profit depend on $\mathcal F$ only through $\bgen = \ex{B_\mathcal F}$. This characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}) and, as a corollary, when network information has no value.
@@ -40,7 +40,7 @@ The contributions of this chapter are as follows. \Cref{sec:part_info} models th
 % \end{itemize}
 
 %% ---- Paragraph 5: roadmap ---------------------------------------------
-\Cref{sec:part_info} develops pricing under partial network information. \Cref{sec:klevel} introduces the noise model and the $k$-level pricing problem. \Cref{sec:granularity} studies the value of granularity, first without noise and then with it. \Cref{sec:find-partitions} gives an algorithm for finding good partitions, with performance guarantees, and \cref{sec:low-order} analyzes the low-order expansion of the profit and when interval partitions are optimal. Proofs are in \cref{app:partitions}.
+The rest of this chapter is organized as follows. \Cref{sec:part_info} develops pricing under partial network information. \Cref{sec:klevel} introduces the noise model and the $k$-level pricing problem. \Cref{sec:granularity} studies the value of granularity, first without noise and then with it. \Cref{sec:find-partitions} gives an algorithm for finding good partitions, with performance guarantees, and \cref{sec:low-order} analyzes the low-order expansion of the profit and when interval partitions are optimal. Proofs are in \cref{app:partitions}.
 % [CHECK 1] app:partitions is undefined: chapters/A-proof-partitions.tex has no \label. Add \label{app:partitions}
 % after its \chapter line, and fix that heading, which says "Omitted Proofs for chapter 4" (this is Chapter 3).
 % [CHECK 2] The intro has no related-work paragraph: your "Paragraph 4" outline (commented out above) was never
@@ -73,7 +73,7 @@ To study pricing in a more robust manner, consider a sequence of random networks
     A random graph sequence $\{G_n\}$ is a sequence of graphs indexed by the number of nodes where each graph $G_n$ is a sample from some distribution. 
 \end{definition}
 
-This chapter examines a problem where the merchant has uncertainty about the network. Instead of seeing the true network, it may have only a partial or inaccurate view of it.  The merchant's view is modeled as a distribution $\mathcal{F}$ over the networks. The objective is to maximize the expected profit over this distribution. 
+This chapter examines a specific problem where the merchant has uncertainty about the network. Instead of seeing the true network, it may have only a partial or inaccurate view of it.  The merchant's view is modeled as a distribution $\mathcal{F}$ over the networks. The objective is to maximize the expected profit over this distribution. 
 
 \begin{definition}\label{def:partial_info_problem}
     The merchant's problem under partial information is to find the price $\tb{p}^*$ that solves
@@ -87,7 +87,7 @@ This expected profit depends on the expected consumption. For a given price $\tb
 % FIX: this was a second definition of the same problem, and it wrote \ex{\bgen}; \bgen already prints E[B_F],
 % so it printed E[E[B_F]].
 
-The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only needs the expected value, which may prove more tractable.  The matrix $\bgen$ represents the expected weighted sum of walks in the network over the distribution $\mathcal{F}$. Throughout, write $S_\mathcal{F} \defeq \bgen + \bgen^T$ for the symmetrized expected walk matrix. It is positive definite: for each realization, $B_\mathcal{F} + B_\mathcal{F}^T = B_\mathcal{F}\left(2I - \gamma(G+G^T)\right)B_\mathcal{F}^T$, and $\gamma\norm{G+G^T} = 2\rho < 2$. Given $\bgen$, the optimal price has an explicit form: 
+The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only needs the expected value, which may prove more tractable.  The matrix $\bgen$ represents the expected weighted sum of walks in the network over the distribution $\mathcal{F}$. Throughout, $S_\mathcal{F} \defeq \bgen + \bgen^T$ will be written for the symmetrized expected walk matrix. It is positive definite: for each realization, $B_\mathcal{F} + B_\mathcal{F}^T = B_\mathcal{F}\left(2I - \gamma(G+G^T)\right)B_\mathcal{F}^T$, and $\gamma\norm{G+G^T} = 2\rho < 2$. Given $\bgen$, the optimal price has an explicit form: 
 
 \begin{proposition}\label{prop-info-price}
     Given a distribution $\mathcal{F}$ of networks, the price to charge that maximizes the expected profit is
@@ -96,7 +96,7 @@ The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only ne
   \end{align*}
  \end{proposition}
 
- \textit{Proof idea.} The objective function is a concave quadratic function of $\tb{p}$. The first-order conditions give that the optimal price satisfies $S_{\mathcal{F}} \tb{p} = (a\bgen + c\bgen^T)\one$; writing $a\bgen + c\bgen^T = \frac{a+c}{2}S_\mathcal{F} + \frac{a-c}{2}(\bgen-\bgen^T)$ gives the stated form. See \cref{proof:info-price}.
+ \textit{Proof idea.} The objective function is a concave quadratic function of $\tb{p}$. The first-order conditions give that the optimal price vector satisfies $S_{\mathcal{F}} \tb{p} = (a\bgen + c\bgen^T)\one$; writing $a\bgen + c\bgen^T = \frac{a+c}{2}S_\mathcal{F} + \frac{a-c}{2}(\bgen-\bgen^T)$ gives the stated form. See \cref{proof:info-price}.
 
  This price consists of a flat rate for everyone, $\frac{a+c}{2}\one$, adjusted for each consumer according to how influential they are in the network. This adjustment term can be positive or negative. The expected profit using this price is given by: 
 
@@ -109,7 +109,7 @@ The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only ne
      where $\tb{v} = S_\mathcal{F}^{-1} (\bgen - \bgen^T) \one$.
  \end{proposition}
 
- The proof follows from expanding the profit function in terms of the profit the merchant would experience if a particular network were selected and then calculating the expected value over these possible profits. Details can be found in \cref{proof:partial_info}.
+ The proof follows from expanding the profit function in terms of the profit the merchant would experience if a particular network were selected and then calculating the expected value over these possible profits. Further details on this proof can be found in \cref{proof:partial_info}.
 
 Compare this with the profit of the same price in a single realization of the network,
  \begin{equation*}
@@ -119,7 +119,7 @@ Compare this with the profit of the same price in a single realization of the ne
 
 \subsection{Expected Regret}
 
-The comparative performance of pricing strategies for random networks can be evaluated using expected regret. Writing $\Pi(\tb{p})$ for the expected profit of price vector $\tb{p}$, define the regret of $\tb{p}$ compared to $\tb{q}$ as $\mathrm{Reg}(\tb{p}, \tb{q}) \defeq \Pi(\tb{q}) - \Pi(\tb{p})$. Likewise, define the fractional regret as $\mathrm{Reg}_F(\tb{p}, \tb{q}) \defeq 1 - \frac{\Pi(\tb{p})}{\Pi(\tb{q})}$. When $\tb{q}$ is omitted, the comparison is to the optimal price $\tb{p}^*$.
+The comparative performance of pricing strategies for random networks can be evaluated using expected regret. Writing $\Pi(\tb{p})$ for the expected profit of price vector $\tb{p}$, define the regret of $\tb{p}$, the regret of $\tb{p}$ compared to $\tb{q}$ is defined as $\mathrm{Reg}(\tb{p}, \tb{q}) \defeq \Pi(\tb{q}) - \Pi(\tb{p})$. Likewise, the fractional regret is defined as $\mathrm{Reg}_F(\tb{p}, \tb{q}) \defeq 1 - \frac{\Pi(\tb{p})}{\Pi(\tb{q})}$. When $\tb{q}$ is omitted, the comparison is to the optimal price $\tb{p}^*$.
 
 The following definition introduces negligible fractional regret over a sequence of graphs to capture the idea of the expected fractional regret going to zero. 
 \begin{definition}\label{def:negligible}
@@ -149,15 +149,14 @@ At one extreme of the information spectrum, the merchant has no information abou
 
 In this proposition, the price does not require that the merchant have any knowledge about the network, but the profit does still depend on the network even when the merchant does not observe it. This profit form, like the optimal profit, is also a weighted sum of walks in the network, with walks of length $\ell$ weighted by $\gamma^\ell$. With partial information, the merchant can do better by exploiting additional structure in the network.
 
-
-More generally, the question is when information matters. Consider a family of random networks, $\{G_n\}$, each with a price, perhaps based on some partial information about the network. The following result characterizes when such prices achieve negligible fractional regret. 
+When in general is information valuable? Consider a family of random networks, $\{G_n\}$, each with a price, perhaps based on some partial information about the network. The following result characterizes when such prices achieve negligible fractional regret. 
 \begin{theorem}\label{thm:info_suff}
     A random graph sequence $\{G_n\}$ with prices $\tb{p}_n$ has negligible fractional regret if and only if \[ \frac{ \norm{\tb{p}_n - \tb{p}_n^*}_{S_{\mathcal{F}_n}}^2 }{ \Pi_n(\tb{p}_n^*) } \to 0 . \]
 \end{theorem}
 
 \textit{Proof idea.} The expected profit is a quadratic function of $\tb{p}$ with Hessian $-\frac12 S_\mathcal{F}$, maximized at $\tb{p}^*$, so the regret of any price $\tb{p}$ is exactly $\frac{1}{4} \norm{\tb{p} - \tb{p}^*}_{S_\mathcal{F}}^2$. Dividing by the optimal profit yields the result. See \cref{proof:info_suff}.
 
-In words, the fractional regret vanishes exactly when the squared $S_\mathcal{F}$-distance between the prices charged and the optimal prices grows asymptotically slower than the optimal profit. Applied to uniform pricing, it identifies when any network information is needed at all.
+In other words, the fractional regret vanishes exactly when the squared $S_\mathcal{F}$-distance between the prices charged and the optimal prices grows asymptotically slower than the optimal profit. Applied to uniform pricing, it identifies when any network information is needed at all.
 
 \begin{corollary}\label{cor:uniform_regret}
     A random graph sequence has negligible fractional regret under uniform pricing if and only if \[ \frac{ \tb{v}^T S_{\mathcal{F}}^{-1} \tb{v} }{ \one^T \bgen \one } \to 0, \quad \text{where } \tb{v} =  (\bgen - \bgen^T) \one. \]
@@ -486,4 +485,16 @@ Let $G = \begin{bmatrix}
 \end{example}
 
 \section{Conclusions}\label{sec:ch3:conclusions}
-% [CHECK 8] Still empty.
+This chapter began by asking how many merchant should, and to whom, when its view of the network is noisy. It addressed the three main questions posed in \cref{sec:ch3:intro}. 
+
+This chapter asked how many prices a merchant should charge, and to whom, when its view of the network is noisy. It addressed the three questions posed in \cref{sec:ch3:intro}.
+
+\emph{When is information valuable?} The merchant's knowledge is modeled as a general distribution over networks $\mathcal{F}$. The optimal price given this information and expected profit only depend on $\mathcal{F}$  through the expected walks in the network respresented by $\bgen$. The regret of any price is proportional to the square of its $S_\mathcal{F}$-distance from the optimal price. It followed then that a sequence of prices has negligible fractional regret exactly when this distance grows slower than the optimal profit (\cref{thm:info_suff}). This result applied to uniform pricing gives a condtion for when the network is not worth learning about. 
+
+
+
+\emph{What trade-offs arise when pricing under noise? }When the true network is a convex combinatin of the observed network and  Erd\H{o}s--R\'enyi noise at level $\alpha$, the profit of a partition splits into two terms: \emph{value of the partition} and a \emph{cost of noise} (\cref{thm:noisy-regret}). In the absence of noise, using a finer partition never hurts and a closed form of the change in profit from merging two blocks is given. For small values of $\rho$ the cost of noise is monotone under refinement of blocks (\cref{prop:monotone_refine}). Numerically, the best number of prices falls steadily from four to one as $\alpha$ increases. A merchant too trusting of their observations overfits and one that trusts too little losses potential profits. 
+
+\emph{How should information be used?} Partitions should group consumers by their influence, not neccessarily by their location to eachother in the network. Clustering the unconstrained optimal price reduces partititioning to a one-diminensional $k$-means clustering problem. This can be solved in $O(n^2 k)$ time and is within a factor of $\kappa(S)$ of the optimal $k$-level partition (\cref{thm:alg_bound}). In experiments it recovered the optimal partition over $90\%$ of th time. In second order in $\rho$, the every optimal partition is an optimal an interval partition(\cref{thm:2nd_interval}), and the clusting method is then exactly optimal(\cref{cor:alg_optimal_low_order}). 
+
+There are several possible future directions to study.  How analytically showed $k$ be choosen as a function of $\alpha$ and the observe question remains an open question. The $\kappa(S)$ bound on the clustering method experimentally was very loose which suggests that a sharper analysis could tighten this bound. Finally, the experiments use small networks so that the optimal partition can be found by brute-force. Evaluating how the clustering method's performance scales on large networks and against stronger competition than community detection algorithms would be valuable. 

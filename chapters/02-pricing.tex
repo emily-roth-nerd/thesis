@@ -264,3 +264,10 @@ Another key step in the proofs of this section is expanding the inverses that ma
 
 
 \section{Conclusions}
+
+\section{Conclusions}\label{sec:pricing:conclusions}
+This chapter asked if there exist random networks in which learning the structure of the network is valuable to the merchant and if so what information does it need to know as the network grows. If so, how much of the network the merchant needs to know. For Erd\H{o}s--R\'enyi and power-law networks, \citet{huang2022value} showed that the value of network information vanishes asymptotically.  This chapter shows that stochastic block models don't follow this pattern. When the community structure persists as the network grows, the the regret of the uniform pricing grows linearly with the size of the network. Ignoring the network yields a non-vanishing fractional regret. 
+
+The full network is not neccessary to recover a near-optimal profit.  Charging one price per community requires only the block matrix and each consumer's community, has a regret that grows sublinearly and a fractional regre that vanishes.  This is demonstrated in numerical examples. 
+
+There are questions that this chapter leaves open. First, how does the analysis that considers that the number of communities may grow as a function of $n$ itself? Could there be a threshold function such that if the number of commnities grows slowly then it behaves like the stochastic block model with a fixed number of blocks but faster it behaves more like an  Erd\H{o}s--R\'enyi network? Second, what happens when the communities are not fully specificied or inaccurately misspecificied to the merchant? In this case this most determine communities themselves but there will be some cost of misallocation of consumers into incorrect blocks. \Cref{ch:03_fun_with} takes on a relation question of the cost of noise more generally. 

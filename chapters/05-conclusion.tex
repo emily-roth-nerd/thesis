@@ -1,15 +1,62 @@
+% \chapter{Conclusion}
+% \label{ch:conclusion}
+
+% % Target length: roughly 1,500--3,000 words.
+
+% \section{Summary of findings}
+% \label{sec:conclusion:summary}
+
+% \section{Common themes}
+% \label{sec:conclusion:themes}
+
+% \TODO{What do the pricing and misinformation results say together that neither says alone?}
+
+% \section{Limitations and future work}
+% \label{sec:conclusion:future}
+% % 
+
 \chapter{Conclusion}
 \label{ch:conclusion}
-
-% Target length: roughly 1,500--3,000 words.
+This thesis's focused on the descions made on networks when the information is coarse or noisy. In chapters two and three, a merchant had the task of pricing a divisble good to consumer with peer effects while not fully knowing the network structure. In the fourth chapter, users on a social media platform make sharing decisions of content whose veractity they do not observe. These sharing decisions then influenced the proportion of true content seen across the whole network. In both settings, individual decisions, how much to purchase or whether to share or not, is coupled into a larger network effect.  
+tructure of the network as a whole.
 
 \section{Summary of findings}
 \label{sec:conclusion:summary}
 
+\paragraph{The value of community information (\cref{ch:pricing}).}  Prior work showed that, in Erd\H{o}s--R\'enyi and power-law networks, the value of network information for pricing vanishes as the network grows. \Cref{ch:pricing} showed that this is not true for other classes of random network. In a stochastic block model with a constant community structure, uniform pricing had non-vanishing fractional regret, so some network information remains valuable. But the merchant does not need full information of the network. Instead, charging one price per community is sufficient and achieves a vanishing fractional regret. 
+
+
+\paragraph{Granularity under noise (\cref{ch:03_fun_with}).} \Cref{ch:03_fun_with} continued this pricing setting but considered a general class of uncertainty over networks. It characterizes when a pricing strategy will yield vanishing fractional regret. It then considered an approach to noise of partitioning the network into $k$-bocks. The profit can then be split into the value of the partition, and the cost of noise. As the partition becomes finer, the cost of noise increases but the value of the partition increases. The best number of prices to use decreases as the amount of uncertainty increases. A heuristic method is proposed of clustering based on the optimal unconstrained price. A performance guarantee is established, and it is shown that for small networks this algorithm algorithm is optimal. Numerical experiments show that it frequently recovers the optimal solution. 
+
+
+\paragraph{Peer filtering of misinformation (\cref{ch:misinfo}).} \Cref{ch:misinfo} considers the effect of collective decision making on the network. Heterogeneous Bayesian users reiceve private signal about each piece of content in their feed and must choose to share or not share it. Their prior belief about veracity is found to be endogenous to network. It is the proportion of true content observed in the network. Different types of equilibria are characterized and it is shown that the network acts as a filter. Content observed in the network is more likely to be true than incoming content. This leads to the \emph{peer filtering} effect and the network's effectiveness as a filter is quantified experimentally throught it's sensitivity and specificity. In addition, the chapter studied how different compositions of users and spread factors influenced the resulting equilibrium. 
+
 \section{Common themes}
 \label{sec:conclusion:themes}
 
-\TODO{What do the pricing and misinformation results say together that neither says alone?}
+% \paragraph{Coarse information captures most of the value.}  In each chapter, a partial view or summary statistic captures most of the value. In \cref{ch:pricing}, community structure and membership suffice for near-optimal pricing on the stochastic block mode3l. In \cref{ch:03_fun_with} aggregating consumers into blocks to get a coarser view is show to reduce the impact of noise. In $\cref{ch:misinfo}$, users only need the aggregate statistic $\delta$, the average veracity of content in the network for peer filtering to emerge.
+
+% In each chapter, a small summary of the network does most of the work. In \cref{ch:pricing}, community structure and membership, $\Theta(m^2 + nm)$ numbers rather than $\Theta(n^2m^2)$, suffice for near-optimal pricing. In \cref{ch:03_fun_with}, a few well-chosen prices perform nearly as well as $n$ prices and better than them under noise. In \cref{ch:misinfo}, users condition on a single aggregate statistic, the average veracity of content in the network, and peer filtering still emerges. Across very different models, a decision-maker does not need a detailed picture of the network to act well, provided the coarse summary captures the right feature.
+
+% \paragraph{Asymmetry is what information is worth.} The feature that matters is an asymmetry. In the pricing chapters, a network in which every node has as many incoming as outgoing walks has a uniform optimal price, and network information is worthless. The regret of uniform pricing in \cref{ch:pricing} is driven by differences between in- and out-degrees, and to second order the optimal partitions of \cref{ch:03_fun_with} depend on the network only through the net degree $(G - G^T)\one$. In \cref{ch:misinfo}, filtering arises from an asymmetry between true and false content: true content is shared with higher probability, and the branching process amplifies this difference. When the asymmetry disappears, for example in a population of partisan fabulists who ignore veracity, the filter disappears with it.
+
+% \paragraph{How much to trust noisy information.} Each model asks the decision-maker to weigh specific but noisy information against a coarse but reliable baseline. The merchant weighs the observed network against uniform pricing; a coarser partition shrinks prices toward the uniform price and protects against overfitting. Each user weighs a private signal against the prior belief $\delta$, and the Bayesian posterior gives the signal more weight when true and false content are comparably common, which is when the crowd's independent judgments filter best. In both cases, relying on specific information is valuable only when that information is accurate enough. Too much trust leads to overfitting (\cref{ch:03_fun_with}), and too little trust wastes information that is available.
+
+% \paragraph{Centralized and dispersed information.} The chapters differ in who holds the information, and this is what they show together that neither shows alone. In \cref{ch:pricing,ch:03_fun_with}, one decision-maker gathers information about the network and must decide how much of it to use. In \cref{ch:misinfo}, no individual knows enough to judge a piece of content, yet the network aggregates their dispersed signals through equilibrium sharing behavior. The pricing chapters show that a central planner facing noise should often use \emph{less} of what it observes. The misinformation chapter shows that, even when no single agent is well informed, the network as a whole can extract more than any individual.
+% [?] Decide whether this last paragraph is the headline. It is the strongest answer to "what do they say
+%     together that neither says alone", and could also be stated up front in Ch. 1.
+
+% \paragraph{Community structure cuts both ways.} Community structure recurs throughout. It is the source of the value of information in \cref{ch:pricing} and the structure that good partitions approximate in \cref{ch:03_fun_with}, though \cref{ch:03_fun_with} also shows that grouping consumers by network location rather than by influence prices poorly. In \cref{ch:misinfo}, community structure appears as homophily among like-minded users, which changes what content each user sees and therefore how well the network filters (\cref{sec:homophil}).
+% [?] Add one sentence stating the direction of the homophily result once you've settled it.
 
 \section{Limitations and future work}
 \label{sec:conclusion:future}
+
+% \paragraph{Richer models of uncertainty.} The noise models in \cref{ch:pricing,ch:03_fun_with} add unstructured random edges. Real observations are more likely to be missing edges, mismeasured weights, or noise that is itself correlated with communities. The general framework of \cref{sec:part_info} accommodates any distribution over networks, but the granularity results have been established only for the Erd\H{o}s--R\'enyi mixture. In addition, the balanced regime of \cref{thm:noise}, where noise and structure grow at the same rate, has not been resolved in the asymptotic setting of \cref{ch:pricing}.
+
+\paragraph{Acquiring and estimating information.} Throughout \cref{ch:pricing,ch:03_fun_with} the merchant's information is given to it. A natural extension is to consider a problem where the merchant must choose to learn about the network at some cost. One question this leads to is, "How to operationalize the merchant's online learning decisions and when should they stop learning?". 
+
+\paragraph{Computation.} The heuristic method proposed in \cref{ch:03_fun_with} as a bound that is loose in practice. Further analysis could tighten this bound or dervive more complex algorithms that take better account of the impact of longer walks.  This would improve the practical aspects of the clustering method. 
+
+\paragraph{Malious user types and Excitment} \cref{ch:misinfo} considered a model of users who all weakly preferred true content over false. But there is much concern about how bots or bad actors especially if working together strategically to shape a narrative could dampen the peer filtering effect. False content in practice is often shared because it is more sensational. A future model could include a new parameter where content that is more interesting is more likely to be spread.  
+% \paragraph{Local information and platform design in misinformation.} Users in \cref{ch:misinfo} condition on the global average veracity rather than on what their own neighbors share. Combining the peer filtering mechanism with local learning, as in much of the social learning literature, would test whether filtering survives when beliefs differ across the network. The model also suggests levers for a platform, such as the spread factor and exposure to like-minded users. Studying these as design choices, and checking the predicted filtering effect against data, are natural next steps.
