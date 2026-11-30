@@ -21,7 +21,7 @@
 \caption{Group pricing by 1D clustering of the optimal prices}
 \label{alg:cluster-pricing}
 \DontPrintSemicolon
-\Input{Network $G\in\mathbb R_{\ge 0}^{n\times n}$, coupling $\gamma$, parameters $a>c>0$, number of groups $k\le n$}
+\Input{ Network $G\in\mathbb R_{\ge 0}^{n\times n}$, coupling $\gamma$, parameters $a>c>0$, number of groups $k\le n$}
 \Output{Groups $\mathcal G_1,\dots,\mathcal G_k$ and group prices $\bar p_1,\dots,\bar p_k$}
 \BlankLine
 \Fn{\Main{$G,\gamma,a,c,k$}}{
@@ -36,7 +36,7 @@
   $x_i \leftarrow p^{*}_{\sigma_i}$ for $i=1,\dots,n$\;
   \BlankLine
   \tcc{\textbf{Step 3.}\ Cluster the sorted prices into $k$ contiguous groups}
-  $(b_0,b_1,\dots,b_k) \leftarrow$ \KM{$x,\,k$} \Comment*[r]{$0=b_0<b_1<\dots<b_k=n$}
+  $(b_0,b_1,\dots,b_k) \leftarrow$ \KM{$x,\,k \, n$} \Comment*[r]{$0=b_0<b_1<\dots<b_k=n$}
   \BlankLine
   \tcc{\textbf{Step 4.}\ Form the groups and their optimal prices}
   $\mathcal G_j \leftarrow \{\sigma_{b_{j-1}+1},\dots,\sigma_{b_j}\}$ for $j=1,\dots,k$\;
@@ -48,22 +48,22 @@
 
 \newpage
 \begin{algorithm}[H]
-\caption{Exact 1D $k$-means on sorted values: $O(n^2k)$ time, $O(nk)$ space}
+\caption{Exact 1D $k$-means on sorted values: $O(n^2k)$ time, $O(nk)$ space, $n$ number of nodes}
 \label{alg:1d-kmeans}
 \DontPrintSemicolon
 \Input{Sorted values $x_1\le\dots\le x_n$, number of groups $k\le n$}
 \Output{Cut points $0=b_0<b_1<\dots<b_k=n$ minimizing $\sum_{j=1}^{k}\wss(b_{j-1},b_j)$}
 \BlankLine
-\Fn{\KM{$x,k$}}{
+\Fn{\KM{$x,k, n$}}{
   \BlankLine
-  \tcc{Prefix sums, so any block cost takes $O(1)$}
+  \tcc{\textbf{Step 1.}\ Prefix sums, so any block cost takes $O(1)$}
   $P_0\leftarrow 0$,\ $P^{(2)}_0\leftarrow 0$\;
   \For{$i=1$ \KwTo $n$}{
     $P_i \leftarrow P_{i-1}+x_i$,\quad $P^{(2)}_i \leftarrow P^{(2)}_{i-1}+x_i^2$\;
   }
   $\wss(l,i) := \big(P^{(2)}_i-P^{(2)}_l\big)-\dfrac{(P_i-P_l)^2}{i-l}$ \Comment*[r]{within-block sum of squares of $x_{l+1},\dots,x_i$}
   \BlankLine
-  \tcc{$V(i,j)$ = least cost of splitting $x_1,\dots,x_i$ into $j$ contiguous blocks}
+  \tcc{\textbf{Step 2.}\ $V(i,j)$ = least cost of splitting $x_1,\dots,x_i$ into $j$ contiguous blocks}
   $V(0,0)\leftarrow 0$;\quad $V(i,0)\leftarrow+\infty$ for $i\ge1$\;
   \For{$j=1$ \KwTo $k$}{
     \For{$i=j$ \KwTo $n$}{
@@ -72,7 +72,7 @@
     }
   }
   \BlankLine
-  \tcc{Backtrack the cut points}
+  \tcc{\textbf{Step 3.}\ Backtrack the cut points}
   $b_k\leftarrow n$\;
   \For{$j=k$ \KwTo $1$ \textbf{step} $-1$}{
     $b_{j-1}\leftarrow \mathrm{cut}(b_j,\,j)$\;
@@ -81,13 +81,14 @@
 }
 \end{algorithm}
 
-\medskip\small
+\medskip{\small
 \noindent\textbf{Remarks.}
 Step~3 is exact for the 1D $k$-means cost: optimal 1D clusters are contiguous in sorted order, and the cost is additive across blocks.
 It is a surrogate for the true regret $\mathrm{Reg}(R)=\tfrac14\min_{x}\|p^*-R^\top x\|_S^2$, which couples the groups through $S$.
 With $\wss^*$ the optimal $k$-means value,
 \[
-\tfrac14\lambda_{\min}(S)\,\wss^*\;\le\;\mathrm{Reg}(\text{best $k$-partition of any shape})\;\le\;\mathrm{Reg}(\text{Algorithm 1})\;\le\;\tfrac14\lambda_{\max}(S)\,\wss^*,
+\tfrac14\lambda_{\min}(S)\,\wss^*\;\le\;\mathrm{Reg}(\text{best $k$-partition of any shape})\;\le\;\mathrm{Reg}(\text{\cref{alg:cluster-pricing}})\;\le\;\tfrac14\lambda_{\max}(S)\,\wss^*,
 \]
-so Algorithm~1 is within a factor $\lambda_{\max}(S)/\lambda_{\min}(S)$ of optimal, and the left-hand side is a computable certificate.
-The total cost is $O(n^3)$ for Step~1, $O(n\log n)$ for Step~2, $O(n^2k)$ for Step~3 and $O(n^2k+k^3)$ for Step~4.
+so that means that \cref{alg:cluster-pricing} is within a factor $\lambda_{\max}(S)/\lambda_{\min}(S)$ of optimal, and the left-hand side is a computable certificate.
+The total cost is $O(n^3)$ for Step~1, $O(n\log n)$ for Step~2, $O(n^2k)$ for Step~3 and $O(n^2k+k^3)$ for Step~4.\par
+}

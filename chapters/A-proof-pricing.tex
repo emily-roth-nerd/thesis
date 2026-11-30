@@ -1,15 +1,11 @@
-% Pricing appendix, Chapter 2 proofs (proposed v3, 2026-11-24).
-% Verbatim copy of the Ch. 2 part of chapters/A-pricing-proofs.tex (old lines 21-276); no changes yet.
-% Known issues are listed in proposed-edits-appendix-pricing-review.md, items A1-A6 and B.
-% v2's Ch. 2 rewrites remain in proposed-A-pricing-proofs-v2.tex for later.
 
-\section{Proofs for Section \ref{sec:sbm}}
+\chapter{Proofs for Chapter \ref{ch:pricing}}\label{app:pricing}
 
-\subsection{Proof of Proposition \ref{prop:group_pricing}}
+\section{Proof of Theorem \ref{thm:group_pricing}}
 \begin{proof} 
     
-    Suppose prices are to accommodate pricing for $m$ groups.
-    In this case the price can be treated as a sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, $\bp = \sum_{k=1}^m \bp_k $ where \[(\bp_k)_i = \begin{cases} q_k  & i\in \text{block } k \\ 0 & \text{else} \end{cases}\] and $q_k$ is the price charged to the $k$th block.
+    Suppose the merchant charges one price to each of the $m$ communities.
+    Then the price can be treated as a sum of orthogonal vectors, where each of these sub-vectors represents just the price charged to a particular community. That is, $\bp = \sum_{k=1}^m \bp_k $ where \[(\bp_k)_i = \begin{cases} q_k  & i\in \text{block } k \\ 0 & \text{otherwise} \end{cases}\] and $q_k$ is the price charged to the $k$th block.
 
 
     The optimization problem can now be written via a direct substitution as:
@@ -22,7 +18,7 @@
      Dropping the constant factor $\frac{1}{2}$, the problem becomes:
      \[ \max_\mathbf{q}  ( R^T \mathbf{q} - c \bo )^T B (a\bo - R^T \mathbf{q} ) \]
 
-    Taking the gradient with respect to $\mathbf{q}$ and equating to 0, the stationary point of the objective must satisfy
+    Taking the gradient with respect to $\mathbf{q}$ and setting it to zero, the stationary point of the objective must satisfy
     \begin{align*}
         a  R B \bo + c R B^T \bo &= R (B+B^T) R^T \mathbf{q} \\
         \mathbf{q} &= {\left( R (B+B^T) R^T \right)}^{-1} \left( a R B + c R B^T \right) \bo
@@ -30,9 +26,9 @@
 
      In addition, the Hessian is $-R (B+B^T) R^T$. Since $B+B^T$ is positive definite and $R$ has full row rank, the Hessian is negative definite, and therefore the stationary point is the maximum of this objective function.
 \end{proof}
-\subsection{Proof of Theorem \ref{thm:sbm_opt}}
+\section{Proof of Theorem \ref{thm:sbm_opt}}
 \begin{proof}
-    The idea of this proof is to expand the price and profit into their series expansion. The series to expand is $(I - A)^{-1} = \sum_{k=0}^\infty A^k$. 
+    The idea of this proof is to expand the price and profit as series. The series to expand is $(I - A)^{-1} = \sum_{k=0}^\infty A^k$. 
 
     The optimal price is $\bp = \frac{a+c}{2} \bo + \frac{a-c}{2} \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo $. Denote $\mathbf{u} \defeq \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo$, so that $\bp = \frac{a+c}{2}\bo + \frac{a-c}{2}\mathbf{u}$.
 
@@ -45,9 +41,9 @@
         &- \mathbf{u}^T (I -2 \rhof G)^{-1} \mathbf{u} \biggr) \\ 
     \end{align*}
 
-    The first term, $\bo^T (I - 2\rhof G)^{-1} \bo $ is not expanded because it is exactly the uniform profit being compared against; the other terms in this expansion are expanded, keeping only the parts that are second order or below. 
+    The first term, $\bo^T (I - 2\rhof G)^{-1} \bo $, is not expanded because it is exactly the uniform profit being compared against; the other terms in this expansion are expanded, keeping only the parts that are second order or below. 
 
-    Next, expand the terms, starting with the 2nd and 3rd terms. 
+    Next, expand the terms, starting with the second and third terms. 
     \begin{align*}
         &\bo^T  ((I - 2\rhof G^T)^{-1} - (I - 2\rhof G)^{-1}) \mathbf{u}  \\
         &\approx \bo^T \biggl( I + 2\rhof G^T + 4\rhof^2 (G^T)^2 \\
@@ -58,7 +54,7 @@
         &= 2 \rhof^2 \bo^T (G^T-G) (G-G^T) \bo + o(\rhof^3)
     \end{align*}
 
-    The 4th term is:
+    The fourth term is:
     \begin{align*}
         \mathbf{u}^T (I - 2\rhof G)^{-1} \mathbf{u} &= {\left( \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo\right)}^T\\
         &\cdot \left(\sum_{k} {(2\rhof G)}^k \right) \left( \rhof (G-G^T) {(I - \rhof(G+G^T))}^{-1} \bo \right) \\
@@ -72,7 +68,7 @@
     
 
 \end{proof} 
-\subsection{Proof of Theorem \ref{thm:sbm_block}}
+\section{Proof of Theorem \ref{thm:sbm_block}}
 \begin{proof}
     Let $\mathbf{u} := \rho (M-M^T) (I - \rho (M+M^T))^{-1} \bo$. Expand the inverse terms by their series expansion, i.e., $(I-2\rho G)^{-1} = \sum_{k=0}^\infty (2\rho G)^k$. 
 \begin{align*}
@@ -105,14 +101,14 @@ The fourth term expands as:
     &= n (\frac{\rho}{\|M+M^T\|})^2 \bo^T (M^T- M) (M - M^T) \bo 
 \end{align*}
 
-But now by Lemma~\ref{lem:norm_eq}, $\ex{\rhof} = \frac{\rho}{\| (M+M^T) \otimes 1_{n,n} \|} = \frac{r}{\|M+M^T\| n} = \frac{1}{n}\sigma  $
+By \cref{lem:norm_eq}, $\ex{\rhof} = \frac{\rho}{\| (M+M^T) \otimes 1_{n,n} \|} = \frac{r}{\|M+M^T\| n} = \frac{1}{n}\sigma  $
 
 In this case, the expected optimal block profit can be expressed as: 
 \begin{align*}
     (\frac{a-c}{2})^2 (\bo^T (I - 2\rhof G)^{-1} \bo + n (\frac{\rho}{\|M+M^T\|})^2 \bo^T (M^T -M )(M-M^T) \bo) + o(\|M+M^T\|^{-3})
 \end{align*}
 \end{proof}
-\subsection{Proof of Theorem \ref{prop:var_expression}}
+\section{Proof of Theorem \ref{prop:var_expression}}
 \begin{proof}
     The proof takes the difference between Theorems~\ref{thm:sbm_opt} and~\ref{thm:sbm_block}. This difference is 
     \begin{equation}
@@ -127,7 +123,7 @@ In this case, the expected optimal block profit can be expressed as:
     \begin{align*}
         \bo^T \left( (\ev{G^T G} - \ev{G^T}\ev{G}) - (\ev{G^T G^T}-\ev{G^T}^2) - (\ev{G^2}-\ev{G}^2) + (\ev{G G^T} - \ev{G}\ev{G^T}) \right) \bo
     \end{align*}
-    But $G \bo$ is the vector of out-degrees, and $G^T \bo$ is the vector of in-degrees. Making these substitutions gives: 
+    Note that $G \bo$ is the vector of out-degrees, and $G^T \bo$ is the vector of in-degrees. Making these substitutions gives: 
     \begin{align*}
         \bo^T  G^T G \bo &= \sum_{i=1}^{nm} out_i^2 \\ 
         \bo^T G^T G^T \bo &= \sum_{i=1}^{nm} out_i\, in_i \\
@@ -142,12 +138,12 @@ In this case, the expected optimal block profit can be expressed as:
           &=\sum_{i=1}^{nm} \left( \Var(out_i) + \Var(in_i ) \right) \\ 
           &= n \sum_{j=1}^m  \left( \Var(out_j) + \Var(in_j) \right)
     \end{align*}
-    where the last step follows from noting that two nodes in the same community have the same distribution of in and out degree. 
+    where the last step follows from noting that two nodes in the same community have the same distribution of in- and out-degree. 
 \end{proof} 
 
-\subsection{Proof of Lemma \ref{lem:norm_eq}}\label{proof:norm_eq}
+\section{Proof of Lemma \ref{lem:norm_eq}}\label{proof:norm_eq}
 \begin{proof}
-    Let $\mathbf{u}$ be the largest eigenvector of $G+G^T$. Then the norm is equal to:
+    Let $\mathbf{u}$ be a unit leading eigenvector of $G+G^T$. Then the norm is equal to:
     \begin{align*}
         \| G +G^T \| &= \mathbf{u}^T (G+G^T) \mathbf{u} \\
         &= \sum_{i,j} \mathbf{u}_i \mathbf{u}_j (G+G^T)_{ij}
@@ -158,7 +154,7 @@ In this case, the expected optimal block profit can be expressed as:
       \mathbf{u}^T (\ev{G} + \ev{G^T}) \mathbf{u} &= \sum_{ij}\mathbf{u}_i \mathbf{u}_j \ev{(G+G^T)_{ij}  } 
   \end{align*}
 
- Nodes in the same community will have a concentrated leading factor of $\mathbf{u}_i \mathbf{u}_j$ because the edges of each community are concentrated. Also, $\ev{G} = p(n) M \otimes 1_{n,n}$, where $\otimes$ is the Kronecker product.  Combining these facts, $\|\ev{G}  + \ev{G^T}\| = (1 + o(1)) \| G+G^T \| $ and also have that $\|\ev{G}  + \ev{G^T}\| = \| p(n) (M+M^T) \otimes 1_{n,n} \| = n p(n) \| M+M^T \| $. 
+ Nodes in the same community will have a concentrated leading factor of $\mathbf{u}_i \mathbf{u}_j$ because the edges of each community are concentrated. Also, $\ev{G} = p(n) M \otimes 1_{n,n}$, where $\otimes$ is the Kronecker product.  Combining these facts, $\|\ev{G}  + \ev{G^T}\| = (1 + o(1)) \| G+G^T \| $ and also $\|\ev{G}  + \ev{G^T}\| = \| p(n) (M+M^T) \otimes 1_{n,n} \| = n p(n) \| M+M^T \| $. 
 \end{proof}
 
 % \noindent\textbf{Proof of Lemma \ref{core-norm}}
@@ -166,11 +162,11 @@ In this case, the expected optimal block profit can be expressed as:
 %     It is known that for a network $d_{ave} (G) \leq \lambda_1 (G) \leq d_{max} (G)$ where $d_{ave} (G)$ is the average degree, $\lambda_1 (G)$ is the largest eigenvalue and $d_{max} (G)$ is the largest degree. In the core periphery structure, all nodes have a self-loop connection probability of $p_1$. In addition, root and internal nodes have a $b p_2$ outgoing connections. Internal  and leaf nodes have $p_2$ incoming edges. Therefore, the max degree is bounded by the internal nodes with $(b+1) p_2 + 2 p_1$ edges. Therefore, the norm is bounded by a constant times the branching factor as both the average and maximum degrees of this network are. 
 % \end{proof}
 
-\subsection{Proof of Theorem \ref{thm:core_regret}}\label{proof:core_regret}
+\section{Proof of Theorem \ref{thm:core_regret}}\label{proof:core_regret}
 \begin{proof}
-Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grow at a rate of $b n p(n)$. By Lemma~\ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
+Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of $b$, height $h$, $n$ nodes per community, and a density of $p(n)$.  The variances of the in- and out-degrees grow at a rate of $b n p(n)$. By Lemma~\ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
-With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
+With $m$ communities, by \cref{prop:var_expression}, the leading term of the regret is
 \begin{align*}
      \frac{ n \rho^2}{ (n p(n) \|M+M^T\|)^2 } \sum_{i =1 }^{m} \left(\Var( in_i ) + \Var(out_i)\right) &\leq   \frac{ n \rho^2}{ (n b p(n) )^2 } \left(2 b  n p(n) m \right) \\
      &= \frac{2 b m n^2 \rho^2  p(n)}{n^2 b^2 p(n)^2} \\
@@ -183,9 +179,9 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 
 % \subsection{Proof of Theorem \ref{thm:core_regret}}\label{proof:core_regret2}
 % \begin{proof}
-% Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grows at a rate of $b n p(n)$. By Lemma \ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $ noting the largest eigvenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
+% Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of $b$, height $h$, $n$ nodes per community, and a density of $p(n)$.  The variance of the in and out degrees grows at a rate of $b n p(n)$. By Lemma \ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $ noting the largest eigvenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
-% With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
+% With $m$ communities, by \cref{prop:var_expression}, the leading term of the regret is
 % \begin{align*}
 %      \frac{ n \rho^2}{ (n p(n) \|M+M^T\|)^2 } \sum_{i =1 }^{m} \left(\Var( in_i ) + \Var(out_i)\right) &\leq   \frac{ n \rho^2}{ (n b p(n) )^2 } \left(2 b  n p(n) m \right) \\
 %      &= \frac{2 b m n^2 \rho^2  p(n)}{n^2 b^2 p(n)^2} \\
@@ -196,12 +192,12 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 % \end{align*}
 % \end{proof}
 
-\subsection{Proof of Theorem \ref{thm:core_regret_uni}}\label{proof:core_regret_uni}
+\section{Proof of Theorem \ref{thm:core_regret_uni}}\label{proof:core_regret_uni}
 \begin{proof} 
-Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of b, height h, n nodes per community, and a density of $p(n)$. The uncentered second moment is bounded by $n m \rho^2 + nm \rho^2 = n \frac{b^{h+1} -1}{b-1} + n \rho^2 \frac{b^{h+1} -1}{b-1}$ 
+Let $G(b,h, n, p(n))$ be a tree-SBM with a branching factor of $b$, height $h$, $n$ nodes per community, and a density of $p(n)$. The uncentered second moment is bounded by $n m \rho^2 + nm \rho^2 = n \frac{b^{h+1} -1}{b-1} + n \rho^2 \frac{b^{h+1} -1}{b-1}$ 
 of the in and out degrees grow at a rate of $b n p(n)$. By Lemma~\ref{lem:norm_eq}, $\| G(b,h,n,p(n)) + G(b,h,n,p(n))^T\| = (1+o(1)) n b p(n) $, noting the largest eigenvalue of a tree with branching factor $b$ is bounded by $b+1$. 
 
-With $m$ communities, Theorem \ref{prop:var_expression} says that the leading term of the regret will take the form of:
+With $m$ communities, by \cref{prop:var_expression}, the leading term of the regret is
 \begin{align*}
      \frac{ n \rho^2}{ (n p(n) \|M+M^T\|)^2 } \sum_{i =1 }^{m} \left(\Var( in_i ) + \Var(out_i)\right) &\leq   \frac{ n \rho^2}{ (n b p(n) )^2 } \left(2 b  n p(n) m \right) \\
      &= \frac{2 \rho^2 n^3 m b^2 p(n)^2}{n^2 p(n)^2 b^2} \\
@@ -211,17 +207,17 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
 \end{proof}
 
 
-\subsection{Proof of Theorem \ref{thm:noise}}\label{proof:noise}
+\section{Proof of Theorem \ref{thm:noise}}\label{proof:noise}
 \begin{proof}
-    Let G be a  Tree-SBM model with branching factor $b$, height $h$, and $n$ nodes per community with K extra added random edges. 
+    Let $G$ be a tree-SBM with branching factor $b$, height $h$, and $n$ nodes per community, with $K$ random edges added. 
 
     By Corollary~\ref{cor:uni_sbm_reg}, the regret will be of the form  $\left(\frac{\rho}{\|G+G^T\|} \right)^2 \ev{\left[ \bo^T (G^T-G)(G-G^T) \bo \right]}$
     
-    First, consider the expected norm of $\|G+G^T\|$. The eigenvalues can be bounded by looking at $G$, which has two subgraphs: the core-periphery model $P$ and the Erd\H{o}s--R\'enyi noisy part $E$ (the $K$ random edges). Note that $d_{ave}(G+G^T) \leq  \|G+G^T\| \leq \|E+E^T\| + \|P+P^T\|$.
+    First, consider the expected norm of $\|G+G^T\|$. The eigenvalues can be bounded by looking at $G$, which has two subgraphs: the tree-SBM part $P$ and the Erd\H{o}s--R\'enyi noisy part $E$ (the $K$ random edges). Note that $d_{ave}(G+G^T) \leq  \|G+G^T\| \leq \|E+E^T\| + \|P+P^T\|$.
     
-    By the theorem of \cite{krivelevich2003largest}, $\|E+E^T\|= (1+o(1)) K$. By Lemma~\ref{lem:norm_eq}, that $\|P+P^T\| = (1+o(1)) p(n) n \| M +M^T\|$. The largest eigenvalue is controlled by whichever of these is growing faster. In particular, if P has a density of $\frac{\log n}{n}$ the average degree in the P subgraph is proportional to $\log (n)$. If K is growing faster than $\log(n)$ then the norm is dominated by the E subgraph. 
+    By the theorem of \cite{krivelevich2003largest}, $\|E+E^T\|= (1+o(1)) K$. By \cref{lem:norm_eq}, $\|P+P^T\| = (1+o(1)) p(n) n \| M +M^T\|$. The largest eigenvalue is controlled by whichever of these is growing faster. In particular, if $P$ has a density of $\frac{\log n}{n}$ the average degree in the $P$ subgraph is proportional to $\log (n)$. If $K$ is growing faster than $\log(n)$, then the norm is dominated by the $E$ subgraph. 
 
-    As for the ``additive'' part of the regret, directly calculate $\ex{\bo^T (G^T - G)(G-G^T) \bo} $.
+    As for the ``additive'' part of the regret, consider $\ex{\bo^T (G^T - G)(G-G^T) \bo} $.
     
     \begin{align*}
         \ex{ \bo^T (G^T - G)(G-G^T) \bo } &= \sum_{i } (out_i - in_i)^2 \\ 
@@ -241,16 +237,16 @@ With $m$ communities, Theorem \ref{prop:var_expression} says that the leading te
         &= \Theta( \frac{K}{m} + n \log(n) + n \log(n)^2 )
     \end{align*}
 
-    Suppose then that $K = O(nm \log n)$. Then the norm of G will be on the order of $O(\log n)$. 
+    Suppose then that $K = O(nm \log n)$. Then the norm of $G$ is on the order of $O(\log n)$. 
     In this case, 
     \begin{align*}
         {(\rhof)}^2 \ex{ \bo^T (G^T-G)(G-G^T) \bo } &= \Theta \left( \frac{1}{\log(n)^2 } \left( \frac{K}{m} + n \log(n) + n \log(n)^2 \right) \right)\\
         &= \Theta \left( \frac{K}{m \log(n)^2} + \frac{n}{\log(n)} + n \right) \\
         &= O(n)
     \end{align*}
-    This is sufficient to establish that a constant fraction of profits are lost. 
+    This is sufficient to establish that a constant fraction of the profit is lost. 
 
-    Now suppose that instead $K = \Omega ( mn \log n) $. Now, the order of $\|G+G^T\| = (1 + o(1)) \frac{K}{nm}$. This leads to a regret of: 
+    Suppose instead that $K = \Omega ( mn \log n) $. Then $\|G+G^T\| = (1 + o(1)) \frac{K}{nm}$. This leads to a regret of: 
     \begin{align*}
         {(\rhof)}^2 \ex{ \bo^T (G^T-G)(G-G^T) \bo } &= \Theta \left( \frac{n^2 m^2}{K^2 } \left( \frac{K}{m} + n \log(n) + n \log(n)^2 \right) \right)\\
         &= o(n) + o(n) + \frac{n^2 m}{K} \\

@@ -1,9 +1,7 @@
-\chapter{Introduction}
-\label{ch:intro}
+\chapter{Introduction}\label{ch:intro}
 % Target length: roughly 3,000--5,000 words.
 
-\section{Motivation}
-\label{sec:intro:motivation}
+\section{Motivation}\label{sec:intro:motivation}
 
 % Unifying question (draft wording, revise freely):
 %   "When decisions are made on a network, how much does the decision-maker
@@ -20,70 +18,80 @@
 %   \item \textbf{Common thread.} In both, information is partial. Network externalities then couple individual decisions into an equilibrium, so the \emph{value} of information depends on structure. Coarse information (communities, a few prices, a global average veracity) can capture most of the value, or none of it. [?] Decide whether ``coarse vs.\ fine information'' or ``value of information under network externalities'' is the headline phrase. It should match the thesis title.
 % \end{itemize}
 
-Networks play a vital role in a variety of economic and information rich situations. These range from the adoption of products, consumption behavior with peer effects, and the spread of misinformation. Therefore understanding the how information interacts with networks is an imporrtant topic this thesis addresses. 
+Networks play a vital role in many economic and information-rich settings, including the adoption of products, consumption with peer effects, and the spread of misinformation. This thesis studies how information interacts with networks in these settings. 
 
-Typically models assume that the network structure is fully known but in practice a firm may only see a partial or noisy glimpse of the network. Acting naively on this coarse-grained resolution of the network may be worse than not ignoring it altogether. 
+Models typically assume that the network structure is fully known, but in practice a firm may only see a partial or noisy glimpse of the network. Acting naively on this coarse view may be worse than ignoring the network altogether. 
 
-\Cref{ch:pricing} and \cref{ch:03_fun_with} deal with a pricing setting where the merchant has limited information about network. How much is knowledge of the network worth and how finely should prices be differentiated in the context of noise are core questions addressed. In \cref{ch:misinfo} each user in a social network has limited information about the veracity of content. The question there is to what extent can the network itself aggregate private signals and sharing behaviors so that the content that goes viral is more truthful on the whole compared to the incoming content. 
+\Cref{ch:pricing} and \cref{ch:03_fun_with} deal with a pricing setting where the merchant has limited information about the network. The core questions are how much knowledge of the network is worth and how finely prices should be differentiated when that knowledge is noisy. In \cref{ch:misinfo} each user in a social network has limited information about the veracity of content. The question there is to what extent the network itself can aggregate private signals and sharing behaviors so that the content that goes viral is more truthful on the whole compared to the incoming content. 
 
 In both settings, information is incomplete, and the network couples individual decisions. A consumer's consumption depends on how much their peers consume, and a user's decision to share determines what their peers see next. Outcomes are therefore equilibria of the whole network, and the value of information depends on the structure of the network rather than on any single decision in isolation. The settings differ in who holds the information. In \cref{ch:pricing,ch:03_fun_with}, a single decision-maker, the merchant, decides how much information about the network to acquire and how to use it. In \cref{ch:misinfo}, information is dispersed across many users, none of whom sees enough to judge a piece of content alone, and it is the network that aggregates it.
 
-A second common thread is that coarse information can capture most of the value of full information. In \cref{ch:pricing}, knowing only the community structure and each consumer's community suffices to price near-optimally in stochastic block models, while the remaining detail of the network adds little. In \cref{ch:03_fun_with}, a few prices charged to well-chosen groups of consumers are more robust to noise than a separate price for every consumer. In \cref{ch:misinfo}, users condition only on a single aggregate statistic, the average veracity of content in the network, and peer filtering emerges nonetheless. Community structure recurs throughout: it is the source of the value of information in \cref{ch:pricing}, the structure that partitions approximate in \cref{ch:03_fun_with}, and, as homophily among like-minded users, a force whose effect on misinformation \cref{ch:misinfo} examines. Finally, each chapter asks how robust its conclusions are to noise: random edges that blur community structure in \cref{ch:pricing}, uncertainty about the true network in \cref{ch:03_fun_with}, and noisy private signals about veracity in \cref{ch:misinfo}.
+A second common thread is that coarse information can capture most of the value of full information. In \cref{ch:pricing}, knowing only the community structure and each consumer's community suffices to price near-optimally in stochastic block models, while the remaining detail of the network adds little. In \cref{ch:03_fun_with}, a few prices charged to well-chosen groups of consumers are more robust to noise than a separate price for every consumer. In \cref{ch:misinfo}, users condition only on a single aggregate statistic, the average veracity of content in the network, and peer filtering emerges nonetheless. Community structure recurs throughout: it is the source of the value of information in \cref{ch:pricing}, the structure that partitions approximate in \cref{ch:03_fun_with}, and, as homophily among like-minded users, a force whose effect on misinformation is examined in \cref{ch:misinfo}. Finally, each chapter asks how robust its conclusions are to noise: random edges that blur community structure in \cref{ch:pricing}, uncertainty about the true network in \cref{ch:03_fun_with}, and noisy private signals about veracity in \cref{ch:misinfo}.
 
-\section{Overview of contributions}
-\label{sec:intro:contributions}
+\section{Overview of contributions}\label{sec:intro:contributions}
 
 This thesis makes the following contributions:
 \begin{enumerate}
   \item \textbf{The value of community information for network pricing} (\cref{ch:pricing}).
   \begin{itemize}
-    \item This chapter considers a merchant selling a divisible good where consumers have utility with peer effects. This chapter shows that there are random classes of network, stochastic block network, where the value of network information does \emph{not} vanish asymptotically, in constrast to  Erd\H{o}s--R\'enyi and power law networks \cite{huang2022value}.
-    \item It demonstrates that pricing on the level of each block achieves vanishing fractional regret, so community membership plus the block matrix suffices whereas uniform pricing with no information does not. 
-    \item The chapter concludes by considering how the addition of noise in the form of adding random edges and shows there is a threshold. Below this threshold of amount of randomness information of the network is neccessary and above it information is of additional value compared to uniform pricing. 
+    \item This chapter considers a merchant selling a divisible good to consumers whose utility exhibits peer effects. It shows that there is a class of random networks, stochastic block models, in which the value of network information does \emph{not} vanish asymptotically, in contrast to Erd\H{o}s--R\'enyi and power-law networks~\citep{huang2022value}.
+    \item It shows that charging one price per block achieves vanishing fractional regret, so the block matrix and community membership suffice, whereas uniform pricing, which uses no network information, does not. 
+    \item Finally, the chapter adds noise in the form of random edges and shows that there is a threshold: below it, network information remains valuable, and above it, uniform pricing is asymptotically as good. 
   \end{itemize}
   \item \textbf{How many prices? Granularity and noise} (\cref{ch:03_fun_with}).
   \begin{itemize}
-    \item This chapter starts with general uncertainty as a distribution over networks. Optimal price and profit are stated as expectations of walks on the network. A characterization of when prices have negligible fractional regret is given. 
-    \item Pricing strategies where $k$-distinct prices are charged are consider for an approach to price strategically under noise. This corresponds to partitioning the consumers into $k$ groups.  The profit is found to decompose into the \emph{value of the partition} and the \emph{cost of noise}. Finer partitions are better when noise is low and but worsen as noise increases. 
-    \item This chapter also examines a projection view of $k$-level pricing and dervives an exact formula for how the profit changes under a merge of two blocks.
-    \item A heuristic algorithm to find suitable partitions based on one-dimensional clustering. A perforamnce guarantee is shown in terms of the condition number of a network based on the underlying network. It is then shown that at a low-order expansion that a certain class of partitions must be optimal. 
+    \item This chapter models general uncertainty as a distribution over networks, expresses the optimal price and profit in terms of expected walks in the network, and characterizes when prices have negligible fractional regret. 
+    \item To price under noise, it considers strategies that charge $k$ distinct prices, which corresponds to partitioning the consumers into $k$ groups.  The profit is found to decompose into the \emph{value of the partition} and the \emph{cost of noise}. Finer partitions are better when noise is low but worse as noise increases. 
+    \item This chapter also examines a projection view of $k$-level pricing and derives an exact formula for how the profit changes under a merge of two blocks.
+    \item It proposes a heuristic for finding good partitions based on one-dimensional clustering, with a performance guarantee in terms of the condition number of a matrix derived from the network. Finally, it shows that, to second order, every optimal partition is an interval partition. 
   \end{itemize}
   \item \textbf{Peer filtering of misinformation} (\cref{ch:misinfo}).
   \begin{itemize}
-    \item This chapter introduces a model with heterogeneous Bayesian users (truthtellers/fabulists, impartial/partisan) making sharing decsions about content on social networks. Users recieve a private signal about each piece of content's veractity to inform their decision. Prior beliefs about veracity are  endogenous to the network.
-    \item Different types of equilibrium are established in this mdoel and a  characterization of the equilibria beliefs is given.
-    \item The network as a whole filters out false content than true, so that true content is more likely to be seen and more likely to go viral. This effect is named \emph{Peer filtering} and numerical simulations show this effect as well as specificity and sensitivity of the filter.  
-    \item The effects of differing user composition, polaziation in the network, and number of shares are discussed and numerical simulations are provided. 
+    \item This chapter introduces a model with heterogeneous Bayesian users (truthtellers/fabulists, impartial/partisan) making sharing decisions about content on social networks. Users receive a private signal about each piece of content's veracity to inform their decision. Prior beliefs about veracity are endogenous to the network.
+    \item The chapter establishes which types of equilibria exist and characterizes the equilibrium beliefs.
+    \item The network as a whole filters out more false content than true content, so that true content is more likely to be seen and more likely to go viral. This effect is called \emph{peer filtering}, and numerical simulations show this effect as well as the sensitivity and specificity of the filter.  
+    \item The effects of differing user composition, polarization in the network, and number of shares are discussed and numerical simulations are provided. 
   \end{itemize}
 \end{enumerate}
 
-\section{Related literature}
-\label{sec:intro:literature}
-
-
+\section{Related literature}\label{sec:intro:literature}
 
 This section surveys the literature shared across the chapters. Each chapter then compares its results with the work closest to it.
 
-\paragraph{Network effects.} Network effects shape critical outcomes in social networks, such as the spread of information, ideas, and disease (see, e.g.,~\citealp{banerjee2013diffusion, pastor2001epidemic, muchnik2013social, chamley2004rational}), and the adoption of products (see, e.g.,~\citealp{bapna2015your, rogers1976new, wang2016consumer}). Using social network information to harness these peer effects has been an active research topic. A broad literature studies positive network externalities~\citep{farrell1985standardization, katz1985network}, and in particular marketing in their presence. This literature can be divided into two streams: one maximizes adoption through \emph{influence maximization}, and the other maximizes revenue through pricing decisions.
 
-\paragraph{Influence maximization and the value of network information.} Influence maximization, introduced by~\citet{domingos2001mining}, aims to identify the best \emph{seeds} to trigger cascades of influence that maximize the overall spread of adoption in a social network.  Subsequent literature has studied influence maximization in various settings (see, e.g.,~\citealp{richardson2002mining, banerjee2013diffusion}).~\cite{kempe2003maximizing} showed that this problem is computationally hard, but approximationalgorithms provide good performance with provable guarantees. \citet{akbarpour2018} studied the value of network information for influence maximization and showed that for a class of random networks, random seeding strategies with a few more seeds can lead to  larger cascades than optimal seed selection. Follow-up work by~\citet{Jackson-Storms-2017} has shown that this may not be the case for all networks and uncertainty structures.  \Cref{ch:pricing,ch:03_fun_with} ask an analogous question for pricing: when is knowledge of the network worth acquiring?
+\paragraph{Network effects.} Network effects shape critical outcomes in social networks, such as the spread of information, ideas, and disease (see, e.g.,~\citealp{banerjee2013diffusion, pastor2001epidemic, muchnik2013social, chamley2004rational}), and the adoption of products (see, e.g.,~\citealp{bapna2015your, rogers1976new, wang2016consumer}). A broad literature studies positive network externalities~\citep{farrell1985standardization, katz1985network}. When agents' payoffs are linear--quadratic in their own and their neighbors' actions, equilibrium actions are proportional to Bonacich centrality~\citep{bonacich1987power, ballester2006s}, a weighted count of walks in the network. The same walk-counting structure underlies the consumption model of \cref{ch:pricing,ch:03_fun_with}. Using social network information to harness peer effects in marketing has been an active research topic, and this literature divides into two streams: maximizing adoption through \emph{influence maximization}, and maximizing revenue through pricing.
 
-\paragraph{Pricing with network effects} 
+\paragraph{Influence maximization and the value of network information.} Influence maximization, introduced by~\citet{domingos2001mining}, aims to identify the best \emph{seeds} to trigger cascades of influence that maximize the overall spread of adoption in a social network. Subsequent literature has studied influence maximization in various settings (see, e.g.,~\citealp{richardson2002mining, banerjee2013diffusion}). \citet{kempe2003maximizing} showed that this problem is computationally hard, but approximation algorithms provide good performance with provable guarantees. \citet{akbarpour2018} studied the value of network information for influence maximization and showed that for a class of random networks, random seeding strategies with a few more seeds can lead to larger cascades than optimal seed selection. Follow-up work by~\citet{Jackson-Storms-2017} has shown that this may not be the case for all networks and uncertainty structures. \Cref{ch:pricing,ch:03_fun_with} are in the same spirit as this follow-up work and ask the analogous question for pricing: when is knowledge of the network worth acquiring?
 
-% Shared literature only; chapter-specific literature stays in each chapter.
-% Proposal: move the general paragraphs of Ch.2 §2.1 here and keep only the
-% closest-work comparison in Ch.2.
-% \begin{itemize}
-%   \item \textbf{Games on networks and peer effects.} Linear-quadratic network games, Bonacich centrality \cite{bonacich1987power}; positive network externalities \cite{farrell1985standardization, katz1985network}.
-%   \item \textbf{Pricing and revenue maximization with network effects.} \cite{candogan2012optimal, bloch2013pricing, fainmesser2015pricing, huang2022value}; influence maximization as the contrasting stream \cite{domingos2001mining, kempe2003maximizing}.
-%   \item \textbf{Value of network information.} \cite{akbarpour2018, Jackson-Storms-2017, huang2019value, huang2022value}. This is the closest conceptual link between Chs.~2--3 and the theme.
-%   \item \textbf{Social learning and misinformation on networks.} \cite{acemoglu2021model, jackson2022learning, mostagir2022learning, dasaratha2019aggregative}.
-%   \item \textbf{Random graphs and spectral tools.} SBMs, spectral norms of random graphs \cite{krivelevich2003largest, chung2004spectra}, walk counting \cite{fiol2009number}.
-%   \item [?] Community detection / clustering (modularity, Louvain \cite{blondel2008fast}, 1D $k$-means \cite{wang2011ckmeans}). Include here only if you want Ch.~3's algorithmic angle in the intro framing.
-% \end{itemize}
+\paragraph{Pricing with network effects.} Revenue maximization problems aim at maximizing revenue through pricing. There is a large body of research on pricing under network effects, both in the setting of sequential purchase decisions (see, e.g.,~\citealp{hartline2008optimal, arthur2009pricing, haghpanah2013optimal, crapis2016monopoly, zhou2018optimal}) and in the setting of simultaneous purchase decisions (see, e.g.,~\citealp{campbell2013word, du2016optimal, chen2018competitive, cohen2013designing}). Such problems are often computationally hard, and most of this literature focuses on their computational aspects.
 
-\section{Common preliminaries}
-\label{sec:intro:prelims}
+
+\Cref{ch:pricing,ch:03_fun_with} are most closely related to the static problem of selling a divisible product to consumers with positive network externalities~\citep{candogan2012optimal, bloch2013pricing, fainmesser2015pricing, Baron-2022, huang2019value, huang2022value}. These works consider a two-stage game in which the merchant first chooses prices and then the consumers, embedded in a social network, make purchasing decisions simultaneously. Prices may differ across consumers according to their positions in the network. \citet{candogan2012optimal} and \citet{bloch2013pricing} assume full network information and characterize optimal prices and profits, together with the complexity of computing them. \citet{fainmesser2015pricing} and \citet{Baron-2022} study pricing when the merchant has incomplete information about the network. \citet{huang2019value, huang2022value} quantify the value of network information for pricing in Erd\H{o}s--R\'enyi networks and in power-law networks under the configuration model, and show that in both, the value of network information vanishes asymptotically in the size of the network. \Cref{ch:pricing} gives a class of random networks for which it does not, and \cref{ch:03_fun_with} studies how to price when the network is observed with noise.
+
+\paragraph{Community structure and clustering.} Stochastic block models, including the degree-corrected variant of~\citet{karrer2011stochastic}, are standard generative models of networks with communities. Communities are commonly detected by maximizing modularity~\citep{newman2004finding}, for example with the Louvain method~\citep{blondel2008fast}.  \Cref{ch:03_fun_with} instead groups consumers by clustering on a single feature, their optimal price. This is a $k$-means problem~\citep{lloyd1982least, arthur2006k}, which in one dimension can be solved exactly by dynamic programming~\citep{wang2011ckmeans}. 
+
+
+\paragraph{Random graphs and spectral tools.} The asymptotic analysis of \cref{ch:pricing,ch:03_fun_with} draws on the literature on counting walks of different lengths in a network (see, e.g.,~\citealp{fiol2009number, levin2017counting}), spectral graph theory (see, e.g.,~\citealp{krivelevich2003largest, chung2004spectra, preciado2017moment}), and network centrality~\citep{bonacich1987power}.
+
+\paragraph{Misinformation on social networks.} Recent literature has explored strategic models to study the spread of misinformation in networks~\citep{sikder2020minimalistic, acemoglu2021model, jackson2022learning,mostagir2023social,bloch2018rumors, kranton2024social}. The closest to \cref{ch:misinfo} are~\citet{jackson2022learning} and~\citet{acemoglu2021model}. In particular,~\cite{acemoglu2021model} presents a model of agents homogeneous in prior beliefs and preferences to study the extent of misinformation in networks. In~\cite{jackson2022learning}, content is shared but mutates with each exchange, and users observing the history of its spread seek to learn about the veracity of the mutated content. \citet{kranton2024social} studies a two-stage information sharing setting where a seller chooses to share high-quality or low-quality information about its product and consumers then choose to share this information with their peers. The consumers decide to share after forming a belief about the quality given the information from the seller. As in \cref{ch:misinfo}, the true quality of the information is hidden, and consumers must make inferences.
+
+\paragraph{Social learning on networks.} 
+Other recent work explores how groups in networks learn about the state of the world.~\cite{huang2024learning} studied a setting where users repeatedly and strategically share information with their peers about the state of the world. They studied how the speed of learning is affected by the network structure.~\cite{dasaratha2019aggregative} studied a setting where agents express how likely it is that a particular piece of content is true, based on a private signal and the actions of their neighbors. They found that there was a confounding effect, where one agent can have an outsized impact on another by influencing multiple peers. These works consider Bayesian agents taking sequential actions in a social network, with homogeneous populations. \citet{mostagir2022learning} consider a model with heterogeneous agents for whom the alignment and veracity of content matter. Their model has simple and sophisticated agent types, and they study when one type learns better than the other. In all of these works, agents learn from a local context (the actions of their neighbors).
+
+% \paragraph{Pricing with network effects} 
+
+% % Shared literature only; chapter-specific literature stays in each chapter.
+% % Proposal: move the general paragraphs of Ch.2 §2.1 here and keep only the
+% % closest-work comparison in Ch.2.
+% % \begin{itemize}
+% %   \item \textbf{Games on networks and peer effects.} Linear-quadratic network games, Bonacich centrality \cite{bonacich1987power}; positive network externalities \cite{farrell e2003maximizing}.
+% %   \item \textbf{Value of network information.} \cite{akbarpour2018, Jackson-Storms-2017, huang2019value, huang2022value}. This is the closest conceptual link between Chs.~2--3 and the theme.
+% %   \item \textbf{Social learning and misinformation on networks.} \cite{acemoglu2021model, jackson2022learning, mostagir2022learning, dasaratha2019aggregative}.
+% %   \item \textbf{Random graphs and spectral tools.} SBMs, spectral norms of random graphs \cite{krivelevich2003largest, chung2004spectra}, walk counting \cite{fiol2009number}.
+% %   \item [?] Community detection / clustering (modularity, Louvain \cite{blondel2008fast}, 1D $k$-means \cite{wang2011ckmeans}). Include here only if you want Ch.~3's algorithmic angle in the intro framing.
+% % \end{itemize}
+
+\section{Common preliminaries}\label{sec:intro:prelims}
 
 % Keep only what BOTH pricing chapters use; misinformation shares almost no
 % notation with them, so consider renaming this "Network and notation
@@ -103,6 +111,5 @@ $\spec(\cdot)$ the spectral radius. For $\gamma\,\spec(\Gnet) < 1$ the matrix
 \end{equation}
 is well defined and entrywise nonnegative.
 
-\section{Outline of the thesis}
-\label{sec:intro:outline}
-\Cref{ch:pricing} studies the value of community information for pricing in stochastic block models and demonstrates that there are random classes of networks in which information is valuable. \Cref{ch:03_fun_with} studies how many prices to charge, and how grouping consumers together to charge fewer distinct prices improves performance vs. noise. \Cref{ch:misinfo} studies how the sharing decisions themselves of users filter the spread of information on networks.  \Cref{ch:conclusion} provides concluding remarks. Proofs omitted from the main text are found in \cref{app:proofs}.
+\section{Outline of the thesis}\label{sec:intro:outline}
+\Cref{ch:pricing} studies the value of community information for pricing in stochastic block models and demonstrates that there are random classes of networks in which information is valuable. \Cref{ch:03_fun_with} studies how many prices to charge, and how grouping consumers together to charge fewer distinct prices improves robustness to noise. \Cref{ch:misinfo} studies how users' sharing decisions themselves filter the spread of information on networks.  \Cref{ch:conclusion} provides concluding remarks. Proofs omitted from the main text are in the appendices.

@@ -1,5 +1,3 @@
-% PROPOSED (2026-11-25, review v3): drop-in replacement for chapters/03-fun_with_partitions.tex.
-% Based on your 2026-11-24 22:49 version. See proposed-edits-ch3-review-v3.md. Search "[CHECK" for open decisions.
 \chapter{How Many Prices? Granularity and Noise in Network Pricing}\label{ch:03_fun_with}
 
 \section{Introduction}\label{sec:ch3:intro}
@@ -9,18 +7,20 @@
 
 %% ---- Paragraph 1: motivation -----------------------------------------
 
-With full knowledge of the network, the merchant charges $n$ prices~\citep{candogan2012optimal};  and with no knowledge, it charges one uniform price. \Cref{ch:pricing} showed that when the network has a strong and \emph{known} community structure, one price for each community is nearly optimal.  However, real merchants rarely get an unblemished view of the network. Instead, they observe a noisy or partial version and are restricted in how many prices they may charge.  Prices computed naively from one observation of the network can be costly. Small changes can move the regret of uniform pricing from large to small or vice versa (\cref{fig:non-robust}). For this reason, this chapter works predominantly with \emph{distributions} of networks rather than deterministic realizations.  
+With full knowledge of the network, the merchant charges $n$ prices~\citep{candogan2012optimal}, and with no knowledge, it charges one uniform price. \Cref{ch:pricing} showed that when the network has a strong and \emph{known} community structure, one price for each community is nearly optimal.  However, real merchants rarely get an unblemished view of the network. Instead, they observe a noisy or partial version and are restricted in how many prices they may charge.  Prices computed naively from one observation of the network can be costly. Small changes can move the regret of uniform pricing from large to small or vice versa (\cref{fig:non-robust}). For this reason, this chapter works predominantly with \emph{distributions} of networks rather than deterministic realizations.  
 
-The core question of this chapter is \emph{In the presence of noise, how many prices should the merchant charge, and to whom?} Greater trust in the observed network extracts more value when the observations are accurate, but there is also a considerable risk of overfitting. This question divides into the subquestions addressed below. 
+The core question of this chapter is: \emph{in the presence of noise, how many prices should the merchant charge, and to whom?} Trusting the observed network extracts more value when the observations are accurate but risks overfitting when they are not. This question divides into three subquestions: 
 \begin{enumerate}
     \item When is information generally valuable? 
-    \item What trade-offs exist when pricing cautiously with noise? 
+    \item What trade-offs arise when pricing under noise? 
     \item How should information be used in pricing with noise? 
 \end{enumerate}
 
 
 %% ---- Paragraph 3: contributions ---------------------------------------
-The contributions of this chapter are as follows. \Cref{sec:part_info} models the merchant's knowledge as a general distribution $\mathcal{F}$ over possible networks, characterizing the optimal price and expected profit in terms of the expected value of a matrix related to the network. It then characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}), i.e., when a strategy is good enough. As a corollary, this also identifies when the network information is of negligible value.  Next, a specific model is built where the merchant's uncertainty is modeled by a parameter $\alpha$.  The profit is then decomposed into a \emph{value of the partition} term, which increases as the partition fits the data more finely, and a \emph{cost of noise} term, a penalty whose magnitude tends to increase with over-fitted data. Partition prices are shown to be projections of the optimal prices $\tb{p}^*$ and, when the network effect is weak, the cost of noise is shown to be monotone under refinement. Numerical experiments show how the optimal number of prices decreases with $\alpha$.  A clustering-based approximation for finding good partitions is then developed, and simulations exhibit its strong performance. Finally, when the profit is analyzed through a series expansion, in which only walks of length one or two contribute, the optimal partitions are shown to satisfy structural properties that reduce the complexity. 
+The contributions of this chapter are as follows. \Cref{sec:part_info} models the merchant's knowledge as a general distribution $\mathcal{F}$ over possible networks, characterizing the optimal price and expected profit in terms of the expected walk matrix. It then characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}), i.e., when a strategy is good enough. As a corollary, this also identifies when the network information is of negligible value.  Next, a specific noise model is introduced, in which the merchant's uncertainty is measured by a parameter $\alpha$.  The profit is then decomposed into a \emph{value of the partition} term, which increases as the partition fits the data more finely, and a \emph{cost of noise} term, which tends to increase as the partition becomes finer. Partition prices are shown to be projections of the optimal prices $\tb{p}^*$ and, when the network effect is weak, the cost of noise is shown to be monotone under refinement. Numerical experiments show how the optimal number of prices decreases with $\alpha$.  A clustering-based approximation for finding good partitions is then developed, and simulations exhibit its strong performance. Finally, when the profit is analyzed through a series expansion, in which only walks of length one or two contribute, the optimal partitions are shown to satisfy structural properties that reduce the complexity. 
+
+\paragraph{Related work.} The literature this chapter builds on is surveyed in \cref{sec:intro:literature}. A brief description of how this chapter compares to related work is given here. \citet{huang2019value,huang2022value} and \cref{ch:pricing} ask when network information is valuable when a merchant is free to charge any vector of prices. This chapter adds two constraints: the network is observed in a noisy manner, and the merchant is restricted to charging $k$ distinct prices. \citet{candogan2012optimal} studied a related restriction under full network information. There, with two fixed price levels, choosing which consumers receive the discount is computationally hard. Here, the price levels and the partition are chosen together.  Work on network pricing under incomplete information~\citep{fainmesser2015pricing, fainmesser2016pricing, fainmesser2020pricing, Baron-2022} allows a separate price for each consumer, whereas this chapter treats the number of prices as a decision that trades the value of a finer partition against the cost of noise. Finally, standard community-detection methods~\citep{newman2004finding, blondel2008fast} group consumers by their location in the network. \Cref{sec:find-partitions} shows that for pricing it is better to group consumers by their optimal price, which reduces the problem to one-dimensional $k$-means and can be solved exactly~\citep{wang2011ckmeans}.
 % \paragraph{Contributions.}
 % \begin{itemize}
 %   \item \textbf{Pricing under partial information} (\cref{sec:part_info}). Model the merchant's knowledge as a distribution $\mathcal F$ over networks. The optimal price and expected profit depend on $\mathcal F$ only through $\bgen = \ex{B_\mathcal F}$. This characterizes when a sequence of prices has negligible fractional regret (\cref{thm:info_suff}) and, as a corollary, when network information has no value.
@@ -40,11 +40,7 @@ The contributions of this chapter are as follows. \Cref{sec:part_info} models th
 % \end{itemize}
 
 %% ---- Paragraph 5: roadmap ---------------------------------------------
-The rest of this chapter is organized as follows. \Cref{sec:part_info} develops pricing under partial network information. \Cref{sec:klevel} introduces the noise model and the $k$-level pricing problem. \Cref{sec:granularity} studies the value of granularity, first without noise and then with it. \Cref{sec:find-partitions} gives an algorithm for finding good partitions, with performance guarantees, and \cref{sec:low-order} analyzes the low-order expansion of the profit and when interval partitions are optimal. Proofs are in \cref{app:partitions}.
-% [CHECK 1] app:partitions is undefined: chapters/A-proof-partitions.tex has no \label. Add \label{app:partitions}
-% after its \chapter line, and fix that heading, which says "Omitted Proofs for chapter 4" (this is Chapter 3).
-% [CHECK 2] The intro has no related-work paragraph: your "Paragraph 4" outline (commented out above) was never
-% written as prose. Paragraph numbering also skips 2.
+The rest of this chapter is organized as follows. \Cref{sec:part_info} develops pricing under partial network information. \Cref{sec:klevel} introduces the noise model and the $k$-level pricing problem. \Cref{sec:granularity} studies the value of granularity, first without noise and then with it. \Cref{sec:find-partitions} gives an algorithm for finding good partitions, with performance guarantees, and \cref{sec:low-order} analyzes the low-order expansion of the profit and when interval partitions are optimal. Proofs are in \cref{app:parts}.
 % \Cref{sec:part_info} develops pricing under partial network information and defines partitions.
 % \Cref{sec:klevel} introduces the noise model and the $k$-level pricing problem.
 % \Cref{sec:granularity} studies the value of granularity with and without noise.
@@ -73,24 +69,24 @@ To study pricing in a more robust manner, consider a sequence of random networks
     A random graph sequence $\{G_n\}$ is a sequence of graphs indexed by the number of nodes where each graph $G_n$ is a sample from some distribution. 
 \end{definition}
 
-This chapter examines a specific problem where the merchant has uncertainty about the network. Instead of seeing the true network, it may have only a partial or inaccurate view of it.  The merchant's view is modeled as a distribution $\mathcal{F}$ over the networks. The objective is to maximize the expected profit over this distribution. 
+This chapter examines a specific problem where the merchant has uncertainty about the network. Instead of seeing the true network, it may have only a partial or inaccurate view of it.  The merchant's view is modeled as a distribution $\mathcal{F}$ over networks. The objective is to maximize the expected profit over this distribution. 
 
 \begin{definition}\label{def:partial_info_problem}
     The merchant's problem under partial information is to find the price $\tb{p}^*$ that solves
     \[ \max_{\tb{p}}  {\left(\tb{p} - c \one \right)}^T \ex{\tb{x}(\tb{p})}.\]
 \end{definition}
 
-This expected profit depends on the expected consumption. For a given price $\tb{p}$, the consumption is a random variable  \[\tb{x}(\tb{p}) = \frac{1}{2} B_\mathcal{F} (a\one -\tb{p}), \mbox{ where } B_\mathcal{F} \defeq {\left(I - \gamma G \right)}^{-1} \mbox{ and } \gamma \defeq \frac{2\rho}{\|G + G^T\|}.\] Since $(a\one -\tb{p})$ is deterministic, all the randomness lies in $B_{\mathcal{F}}$. This represents the weighted sum of walks for a specific random instance of the network. By linearity of expectation, the merchant's problem can therefore be written as
+This expected profit depends on the expected consumption. For a given price $\tb{p}$, the consumption is a random variable  \[\tb{x}(\tb{p}) = \frac{1}{2} B_\mathcal{F} (a\one -\tb{p}), \mbox{ where } B_\mathcal{F} \defeq {\left(I - \gamma G \right)}^{-1} \mbox{ and } \gamma \defeq \frac{2\rho}{\|G + G^T\|}.\] Since $(a\one -\tb{p})$ is deterministic, all the randomness lies in $B_{\mathcal{F}}$. $B_\mathcal{F}$ is the weighted sum of walks for a specific random instance of the network. By linearity of expectation, the merchant's problem can therefore be written as
 \begin{equation}\label{eq:partial_info_problem}
     \max_{\tb{p}} \frac{1}{2} (\tb{p}-c\one)^T \bgen ( a\one - \tb{p}).
 \end{equation}
 % FIX: this was a second definition of the same problem, and it wrote \ex{\bgen}; \bgen already prints E[B_F],
 % so it printed E[E[B_F]].
 
-The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only needs the expected value, which may prove more tractable.  The matrix $\bgen$ represents the expected weighted sum of walks in the network over the distribution $\mathcal{F}$. Throughout, $S_\mathcal{F} \defeq \bgen + \bgen^T$ will be written for the symmetrized expected walk matrix. It is positive definite: for each realization, $B_\mathcal{F} + B_\mathcal{F}^T = B_\mathcal{F}\left(2I - \gamma(G+G^T)\right)B_\mathcal{F}^T$, and $\gamma\norm{G+G^T} = 2\rho < 2$. Given $\bgen$, the optimal price has an explicit form: 
+The distribution of $B_\mathcal{F}$ can be complicated, but the merchant only needs the expected value, which may prove more tractable.  The matrix $\bgen$ represents the expected weighted sum of walks in the network over the distribution $\mathcal{F}$. Throughout, write $S_\mathcal{F} \defeq \bgen + \bgen^T$ for the symmetrized expected walk matrix. It is positive definite: for each realization, $B_\mathcal{F} + B_\mathcal{F}^T = B_\mathcal{F}\left(2I - \gamma(G+G^T)\right)B_\mathcal{F}^T$, and $\gamma\norm{G+G^T} = 2\rho < 2$. Given $\bgen$, the optimal price has an explicit form: 
 
 \begin{proposition}\label{prop-info-price}
-    Given a distribution $\mathcal{F}$ of networks, the price to charge that maximizes the expected profit is
+    Given a distribution $\mathcal{F}$ of networks, the price that maximizes the expected profit is
     \begin{align*}
         \tb{p}^* = \frac{a+c}{2} \one + \frac{a-c}{2} S_\mathcal{F}^{-1} (\bgen - \bgen^T) \one
   \end{align*}
@@ -119,7 +115,7 @@ Compare this with the profit of the same price in a single realization of the ne
 
 \subsection{Expected Regret}
 
-The comparative performance of pricing strategies for random networks can be evaluated using expected regret. Writing $\Pi(\tb{p})$ for the expected profit of price vector $\tb{p}$, define the regret of $\tb{p}$, the regret of $\tb{p}$ compared to $\tb{q}$ is defined as $\mathrm{Reg}(\tb{p}, \tb{q}) \defeq \Pi(\tb{q}) - \Pi(\tb{p})$. Likewise, the fractional regret is defined as $\mathrm{Reg}_F(\tb{p}, \tb{q}) \defeq 1 - \frac{\Pi(\tb{p})}{\Pi(\tb{q})}$. When $\tb{q}$ is omitted, the comparison is to the optimal price $\tb{p}^*$.
+The comparative performance of pricing strategies for random networks can be evaluated using expected regret. Writing $\Pi(\tb{p})$ for the expected profit of price vector $\tb{p}$, the regret of $\tb{p}$ compared to $\tb{q}$ is $\mathrm{Reg}(\tb{p}, \tb{q}) \defeq \Pi(\tb{q}) - \Pi(\tb{p})$. Likewise, the fractional regret is defined as $\mathrm{Reg}_F(\tb{p}, \tb{q}) \defeq 1 - \frac{\Pi(\tb{p})}{\Pi(\tb{q})}$. When $\tb{q}$ is omitted, the comparison is to the optimal price $\tb{p}^*$.
 
 The following definition introduces negligible fractional regret over a sequence of graphs to capture the idea of the expected fractional regret going to zero. 
 \begin{definition}\label{def:negligible}
@@ -128,15 +124,13 @@ The following definition introduces negligible fractional regret over a sequence
         \mathrm{Reg}_F(\tb{p}_n) = \frac{ \Pi_n(\tb{p}_n^*) - \Pi_n(\tb{p}_n)}{\Pi_n(\tb{p}_n^*)} \to 0 .
     \]
 \end{definition}
-% FIX: the old version used \Pi^* (never defined) and an outer E[.] around quantities that are already
-% expectations over F. [CHECK 3] If you meant the prices p_n to be random too (e.g. computed from a sampled
-% observation), keep an outer expectation but say what it is over.
+
 
 \subsection{Pricing under No Network Information}
 
 At one extreme of the information spectrum, the merchant has no information about the network at all, so all network topologies are equally likely. Then $G$ and $G^T$ have the same distribution, and since $B_\mathcal{F}(G^T) = B_\mathcal{F}(G)^T$, the matrix $\bgen$ is symmetric. The adjustment term in \cref{prop-info-price} then vanishes, and the optimal price is uniform: all consumers are charged the same price. This mirrors the deterministic condition of \citet{huang2022value}: for a fixed network, the optimal price is uniform when ${({G^T})}^{\ell} \one = G^\ell \one$ for all integers $\ell > 0$, that is, when every node has as many incoming as outgoing walks of each length. The uniform price and its profit are as follows.
 
-\begin{proposition}[Uniform Price, \citealp{candogan2012optimal}, Corollary 1]\label{prop:uniform}
+\begin{proposition}[Uniform Price, {\citealp[Corollary~1]{candogan2012optimal}}]\label{prop:uniform}
         The optimal uniform price is
     \begin{equation}
         \tb{p}_0 = \frac{a+c}{2} \one 
@@ -149,14 +143,14 @@ At one extreme of the information spectrum, the merchant has no information abou
 
 In this proposition, the price does not require that the merchant have any knowledge about the network, but the profit does still depend on the network even when the merchant does not observe it. This profit form, like the optimal profit, is also a weighted sum of walks in the network, with walks of length $\ell$ weighted by $\gamma^\ell$. With partial information, the merchant can do better by exploiting additional structure in the network.
 
-When in general is information valuable? Consider a family of random networks, $\{G_n\}$, each with a price, perhaps based on some partial information about the network. The following result characterizes when such prices achieve negligible fractional regret. 
+When is information valuable in general? Consider a family of random networks, $\{G_n\}$, each with a price, perhaps based on some partial information about the network. The following result characterizes when such prices achieve negligible fractional regret. 
 \begin{theorem}\label{thm:info_suff}
     A random graph sequence $\{G_n\}$ with prices $\tb{p}_n$ has negligible fractional regret if and only if \[ \frac{ \norm{\tb{p}_n - \tb{p}_n^*}_{S_{\mathcal{F}_n}}^2 }{ \Pi_n(\tb{p}_n^*) } \to 0 . \]
 \end{theorem}
 
 \textit{Proof idea.} The expected profit is a quadratic function of $\tb{p}$ with Hessian $-\frac12 S_\mathcal{F}$, maximized at $\tb{p}^*$, so the regret of any price $\tb{p}$ is exactly $\frac{1}{4} \norm{\tb{p} - \tb{p}^*}_{S_\mathcal{F}}^2$. Dividing by the optimal profit yields the result. See \cref{proof:info_suff}.
 
-In other words, the fractional regret vanishes exactly when the squared $S_\mathcal{F}$-distance between the prices charged and the optimal prices grows asymptotically slower than the optimal profit. Applied to uniform pricing, it identifies when any network information is needed at all.
+In other words, the fractional regret vanishes exactly when the squared $S_\mathcal{F}$-distance between the prices charged and the optimal prices grows asymptotically slower than the optimal profit. Applied to uniform pricing, the theorem identifies when any network information is needed at all.
 
 \begin{corollary}\label{cor:uniform_regret}
     A random graph sequence has negligible fractional regret under uniform pricing if and only if \[ \frac{ \tb{v}^T S_{\mathcal{F}}^{-1} \tb{v} }{ \one^T \bgen \one } \to 0, \quad \text{where } \tb{v} =  (\bgen - \bgen^T) \one. \]
@@ -164,7 +158,7 @@ In other words, the fractional regret vanishes exactly when the squared $S_\math
 
 \textit{Proof idea.} Substitute $\tb{p}=\tb{p}_0$ into \cref{thm:info_suff}: $\tb{p}_0 - \tb{p}^* = -\frac{a-c}{2} S_\mathcal{F}^{-1}\tb{v}$, so the regret is $\frac{(a-c)^2}{16}\tb{v}^T S_\mathcal{F}^{-1}\tb{v}$. Since $\Pi(\tb{p}^*) = \Pi(\tb{p}_0) + \mathrm{Reg}(\tb{p}_0)$, dividing by $\Pi(\tb{p}_0) = \frac{(a-c)^2}{8}\one^T\bgen\one$ instead of $\Pi(\tb{p}^*)$ gives an equivalent condition.
 
-If this condition is met, then there is no value of information on the network. When no information is known about the network, it is best to charge one uniform price. When given access to the full network, it is best to charge $n$ prices. These are two extremes. What motivates this chapter is the question ``What should the merchant do given partial information?'' In particular, the rest of this chapter studies charging an intermediate number of prices and analyzes the trade-offs between finer and coarser prices as well as methods to determine these prices.
+If this condition is met, then network information has no value. When no information is known about the network, it is best to charge one uniform price. When given access to the full network, it is best to charge $n$ prices. These are two extremes. What motivates this chapter is the question ``What should the merchant do given partial information?'' In particular, the rest of this chapter studies charging an intermediate number of prices and analyzes the trade-offs between finer and coarser partitions as well as methods to determine these prices.
 
 \subsection{Partitions}\label{sec:partitions}
 
@@ -185,9 +179,9 @@ If this condition is met, then there is no value of information on the network. 
             \caption{All partitions of the elements $\{1,2,3,4,5\}$. Each node is a partition, and an edge between two partitions indicates that merging two blocks of the higher partition yields the lower partition. }\label{fig:03-example}
         \end{figure}
 
-        \Cref{fig:03-example} enumerates all the partitions of $[5]$ and places them in a Hasse diagram. To showcase the above definitions, first consider the partition $P = \{(1,2), (3,4), (5)\}$. For this partition, $\commidx{P}{1}=1$, $\commidx{P}{4}=2$, and so on. Likewise, $\comblock{P}{1}= \{ 1,2\}$ and $\comblock{P}{2}=\{3,4\}$.
+        \Cref{fig:03-example} enumerates all the partitions of $[5]$ and places them in a Hasse diagram. To illustrate these definitions, first consider the partition $P = \{(1,2), (3,4), (5)\}$. For this partition, $\commidx{P}{1}=1$, $\commidx{P}{4}=2$, and so on. Likewise, $\comblock{P}{1}= \{ 1,2\}$ and $\comblock{P}{2}=\{3,4\}$.
 
-        Consider three other partitions: $Q = \{(1,2), (3),(4), (5)\}, U=\{(1,3),(2,4),(5)\}, V=\{(1),(2), (3), (4), (5)\}$. In the nomenclature above, $P \leatom Q$, as $P$ can be formed by merging the $(3)$ and $(4)$ blocks of $Q$. Also $P < V$, as it takes two merge operations on $V$ to form $P$. In particular, $P \leatom Q \leatom V$. Finally, $U$ and $P$ are not comparable: neither $P < U$ nor $U < P$ is true.
+        Consider three other partitions: $Q = \{(1,2), (3),(4), (5)\}, U=\{(1,3),(2,4),(5)\}, V=\{(1),(2), (3), (4), (5)\}$. In this notation, $P \leatom Q$, as $P$ can be formed by merging the $(3)$ and $(4)$ blocks of $Q$. Also $P < V$, as it takes two merge operations on $V$ to form $P$. In particular, $P \leatom Q \leatom V$. Finally, $U$ and $P$ are not comparable: neither $P < U$ nor $U < P$ is true.
 
         The matrix representation of $P$ is $\begin{bmatrix}
             1 & 1 & 0 & 0 & 0 \\
@@ -200,22 +194,22 @@ If this condition is met, then there is no value of information on the network. 
 The partial-information model is now made explicit. The true network $H$ is modeled as a combination of what the merchant observes, $G$, and unobserved noise $N$: 
 \[ H(\alpha) \defeq (1-\alpha) G + \alpha N,\]
 
-where $\alpha \in [0,1]$ is the level of uncertainty. Take $N$ to be an Erd\H{o}s--R\'enyi network with the same density as the observed network. Also define $\Bkalpha \defeq  \left( I - \gamma_\alpha H(\alpha) \right)^{-1}$, where $\gamma_\alpha \defeq \frac{2\rho}{\|H(\alpha)+H(\alpha)^T\|}$.  At $\alpha = 0$ the network is the observed network $G$, so write $B \defeq B(0)$ and $\gamma \defeq \gamma_0$. Also write $S(\alpha) \defeq \Bkalpha + \Bkalpha^T$ and $S \defeq S(0) = B + B^T$. As in \cref{sec:part_info}, $S(\alpha) = \Bkalpha\left(2I - \gamma_\alpha(H(\alpha)+H(\alpha)^T)\right)\Bkalpha^T$ is positive definite, so $\norm{\tb{x}}_{S(\alpha)}^2 \defeq \tb{x}^T S(\alpha) \tb{x}$ and $\inner{\tb{x}, \tb{y}}_{S(\alpha)} \defeq \tb{x}^T S(\alpha) \tb{y}$ define a norm and an inner product.  This noise model is a particular distribution $\mathcal{F}_{\alpha}$, so all the results of \cref{sec:part_info} apply. 
+where $\alpha \in [0,1]$ is the level of uncertainty. Take $N$ to be an Erd\H{o}s--R\'enyi network with the same density as the observed network. Also define $\Bkalpha \defeq  \left( I - \gamma_\alpha H(\alpha) \right)^{-1}$, where $\gamma_\alpha \defeq \frac{2\rho}{\|H(\alpha)+H(\alpha)^T\|}$.  At $\alpha = 0$ the network is the observed network $G$,  which can also be expressed as $B \defeq B(0)$, $\gamma \defeq \gamma_0$,  $S(\alpha) \defeq \Bkalpha + \Bkalpha^T$, and $S \defeq S(0) = B + B^T$. As in \cref{sec:part_info}, $S(\alpha) = \Bkalpha\left(2I - \gamma_\alpha(H(\alpha)+H(\alpha)^T)\right)\Bkalpha^T$ is positive definite, therefore $\norm{\tb{x}}_{S(\alpha)}^2 \defeq \tb{x}^T S(\alpha) \tb{x}$ and $\inner{\tb{x}, \tb{y}}_{S(\alpha)} \defeq \tb{x}^T S(\alpha) \tb{y}$ define a norm and an inner product.  This noise model is a particular distribution $\mathcal{F}_{\alpha}$, so all the results of \cref{sec:part_info} apply. 
 
-The merchant needs to partition the network and compute prices for each block. One important decision in partitioning is the granularity of the partition, which is discussed later in this chapter.
+The merchant needs to partition the network and compute prices for each block. One important decision in partitioning is the granularity of the partition, which is studied in \cref{sec:granularity}.
 
 If the merchant knows $\alpha$ and is restricted to $k$ prices, then its problem is: 
 \begin{definition}[The $k$-level pricing problem]\label{def:klevel}
     Given an observed network $G$ and a known noise level $\alpha$, the $k$-level pricing problem is
      \[ \max_{R \in \mathcal{P}_{n,k} } \max_{\theta \in \mathbb{R}^k} \frac{1}{2} ( R^T \theta - c\one)^T \ex{\Bkalpha} (a\one - R^T \theta ),\]
      where $R$ is the partition matrix of \cref{sec:partitions}.
-\end{definition} The merchant has to make two decisions: the partition of the consumers into blocks, $R$, and the price of each block, $\theta$. The inner problem of finding the optimal block prices once the partition has been selected has an explicit form based on \cref{thm:group_pricing}. For a fixed partition $R$, denote this optimal $k$-level price by
+\end{definition} The merchant has to make two decisions: how to partition the consumers into blocks, expressed as $R$, and the price of each block, expressed as a vector $\theta$. The inner problem of finding the optimal block prices once the partition has been selected has an explicit form based on \cref{thm:group_pricing}. For a fixed partition $R$, denote this optimal $k$-level price given by
 \[
   \pricealpha \defeq R^T \left( R\, \ex{S(\alpha)}\, R^T \right)^{-1} R \left( a\,\ex{\Bkalpha} + c\,\ex{\Bkalpha}^T \right) \one ,
 \]
 where $\ex{S(\alpha)} = \ex{\Bkalpha} + \ex{\Bkalpha}^T$. In particular, $\pricezero = R^T (R S R^T)^{-1} R (aB + cB^T)\one$ is the optimal $k$-level price for the observed network, and $\tb{p}(0, I) = \tb{p}^*$.
 
-The merchant rarely knows $\alpha$ in practice, so assume it prices as if there were no noise and charges $\pricezero$, the optimal partitioned price for the observed network. To state the resulting profit, let $\Pi(\alpha, \tb{p})$ denote the expected profit obtained over the random network $H(\alpha)$ using price $\tb{p}$. Define the random vector $\tb{u}(\alpha,R) \defeq R \Bkalpha \one$. This is the weighted sum of walks ending in each block. The error in pricing from uncertainty is $\delta \tb{p}(\alpha,R) \defeq \pricealpha - \pricezero $. For ease of notation, the dependence on $G$ is suppressed.
+The merchant rarely knows $\alpha$ in practice, so it is more practical to assume it prices as if there were no noise and charges $\pricezero$, the optimal partitioned price for the observed network. To state the resulting profit, let $\Pi(\alpha, \tb{p})$ denote the expected profit obtained over the random network $H(\alpha)$ using price $\tb{p}$. Define the random vector $\tb{u}(\alpha,R) \defeq R \Bkalpha \one$. This is the weighted sum of walks ending in each block. The error in pricing from uncertainty is $\delta \tb{p}(\alpha,R) \defeq \pricealpha - \pricezero $. For ease of notation, the dependence on $G$ is suppressed.
 
 \begin{theorem}\label{thm:noisy-regret}
       Let $R$ be a fixed partition and assume the noise level is $\alpha$.
@@ -228,22 +222,22 @@ The merchant rarely knows $\alpha$ in practice, so assume it prices as if there 
 % FIX: delta p(alpha,R) is deterministic (both prices are built from expectations), so
 % E[ ||delta p||^2_{S(alpha)} ] = ||delta p||^2_{E[S(alpha)]}. The new form says this directly.
 
-\textit{Proof idea.} The proof has two parts: first, deriving the noise-free profit of using $R$; second, showing that, since $\pricealpha$ is optimal among prices of the form $R^T\theta$ and $\delta\tb{p}(\alpha,R)$ is of this form, the loss from charging $\pricezero$ is exactly $\frac14$ times the squared $\ex{S(\alpha)}$-norm of the pricing error. See \cref{proof:noisy-regret}.
+\textit{Proof idea.} The proof has two parts: first, the noise-free profit of using $R$ is derived; second, since $\pricealpha$ is optimal among prices of the form it is easy to show that $R^T\theta$ and $\delta\tb{p}(\alpha,R)$ is of this form, the loss from charging $\pricezero$ is exactly $\frac14$ times the squared $\ex{S(\alpha)}$-norm of the pricing error. See \cref{proof:noisy-regret}.
 
-The profit thus has two parts. The first term is the \emph{value of the partition}: the profit the partition $R$ would earn if the merchant priced with the correct noise level. It decreases as $R$ becomes coarser. The second term is the \emph{cost of noise}: the loss from pricing as if the observed network were exact, which depends on the difference between the price that accounts for the noise and the price actually charged. A partition with a smaller second term is more robust to noise. Together the two terms create a trade-off between optimality and robustness. If the merchant relies too heavily on the observed network $G$, using a fine partition, it overfits and loses profit when noise levels are high. If it is too cautious, it misses out on profit when noise levels are low.
+Thus, the  profit thus has two parts. The first term is the \emph{value of the partition}: the profit the partition $R$ would earn if the merchant priced with the correct noise level. It decreases as $R$ becomes coarser. The second term is the \emph{cost of noise}: the loss from pricing as if the observed network were exact, which depends on the difference between the price that accounts for the noise and the price actually charged. A partition with a smaller second term is more robust to noise. Together the two terms create a trade-off between optimality and robustness. If the merchant relies too heavily on the observed network $G$, using a fine partition, it overfits, losing profit when noise levels are high. However, if it is too cautious, it misses out on potential profit when noise levels are low.
 
 \section{The Value of Granularity}\label{sec:granularity}
 \subsection{Without Noise}
 
-By \cref{thm:noisy-regret} the merchant's expected profit depends upon the quality and granularity of the partition. In the absence of noise, this section quantifies the performance of partitions of different granularities. This performance is completely governed by the first term of the expected profit in \cref{thm:noisy-regret}.
+\cref{thm:noisy-regret} implies the merchant's expected profit depends on the quality and granularity of the partition. This section first quantifies, in the absence of noise, the performance of partitions of different granularities. Such performance is completely governed by the first term of the expected profit in \cref{thm:noisy-regret}.
 
-To compare partitions, use the refinement order $R' < R$ and the covering relation $R' \leatom R$ from \cref{sec:partitions}. Recall that the finest partition is $R = I$ and the coarsest is $R = \one^T$. The optimal price for the coarsest partition is the optimal uniform price, $\tb{p}_0 = \frac{a+c}{2} \one$.
+To compare partitions, use the refinement order $R' < R$ and the covering relation $R' \leatom R$ from \cref{sec:partitions}. Recall that the finest partition is $R = I$ and the coarsest is $R = \one^T$. Thus, optimal price for the coarsest partition is the optimal uniform price, $\tb{p}_0 = \frac{a+c}{2} \one$.
 
-In the absence of noise, using a finer-grained partition never hurts as it expands the space of feasible prices. When $R$ covers $R'$, the change in profit can be stated exactly.
+In the absence of noise, using a finer-grained partition expands the space of feasible prices. When $R$ covers $R'$, the change in profit can be stated exactly.
 
 For block labels $i, j \in [k]$, let $\mathbf{e}_{i,j} \in \mathbb{R}^k$ be defined by $(\mathbf{e}_{i,j})_m = \begin{cases} 1 & \text{ if } m=i \\
 -1 & \text{ if } m=j \\
-0 & \text{ else. }
+0 & \text{ otherwise. }
 \end{cases}$
 \begin{theorem}\label{thm:refinement}
     Let $R' < R$.
@@ -255,10 +249,10 @@ For block labels $i, j \in [k]$, let $\mathbf{e}_{i,j} \in \mathbb{R}^k$ be defi
 
     where $\theta \in \mathbb{R}^k$ is the vector of optimal block prices of $R$, so that $\pricezero = R^T\theta$.
 \end{theorem}
-\textit{Proof idea.} Monotonicity follows because the space of feasible prices under $R'$ is contained in the space of feasible prices under $R$. For the equality, merging blocks $i$ and $j$ adds the single linear constraint $\mathbf{e}_{i,j}^T\theta = 0$ to a concave quadratic in $\theta$ with Hessian $-\frac12 RSR^T$; the loss from imposing one linear constraint on such a quadratic has the stated closed form. See \cref{proof:refinement}.
+\textit{Proof idea.} Monotonicity follows because the space of feasible prices under $R'$ is contained in the space of feasible prices under $R$. For the equality, merging blocks $i$ and $j$ adds the single linear constraint $\mathbf{e}_{i,j}^T\theta = 0$ to a concave quadratic in $\theta$ with Hessian $-\frac12 RSR^T$; thus the loss from imposing one linear constraint on such a quadratic has the stated closed form. See \cref{proof:refinement}.
 
 
-Every $k$-level price is a projection of the optimal price onto a subspace determined by the partition and the network. Define $\proj{R}{S} \defeq R^T {\left( R S R^T \right)}^{-1} R S$. Some properties of this matrix are listed below.
+Every $k$-level price is a projection of the optimal price onto a subspace determined by the partition and the network. Define $\proj{R}{S} \defeq R^T {\left( R S R^T \right)}^{-1} R S$, whose properties are subsequently listed below. 
 \begin{proposition}\label{prop:idem_proj}
     $\proj{R}{S}$ is idempotent, i.e., $(\proj{R}{S})^2 = \proj{R}{S}$.
 \end{proposition}
@@ -268,7 +262,7 @@ This follows by direct algebra (\cref{proof:proj_price}). Furthermore, the follo
     Let $R' < R$ be two partitions. Then $\proj{R}{S} \proj{R'}{S} = \proj{R'}{S} \proj{R}{S} = \proj{R'}{S} $
 \end{proposition}
 
-Both $\proj{R}{S}$ and $\proj{R'}{S}$ are projections that are orthogonal in the $S$-inner product, and the range of $\proj{R'}{S}$ is contained in the range of $\proj{R}{S}$. So applying both, in either order, gives the same result as applying the more constraining one directly.
+Both $\proj{R}{S}$ and $\proj{R'}{S}$ are projections that are orthogonal in the $S$-inner product, and the range of $\proj{R'}{S}$ is contained in the range of $\proj{R}{S}$. This menas that applying both projections, in either order, gives the same result as applying the more constraining one directly.
 
 This projection matrix view clarifies how prices and profits relate between various partitions. 
 \begin{lemma}\label{lem:proj_price}
@@ -294,55 +288,42 @@ The regrets can then be written as follows:
     When $\alpha=1$, the optimal price is the uniform price $\frac{a+c}{2}\one$. Every partition can charge it, so all partitions attain the same optimal profit in the $k$-level problem. A merchant who charges $\pricezero$ attains this profit with the coarsest partition $R = \one^T$, and with any other partition only if $\pricezero$ happens to be uniform.
 \end{proposition}
 
-\textit{Proof idea.} When $\alpha=1$, $\ex{B(1)}$ is symmetric, so by~\cite{huang2022value} the optimal price is uniform. The regret of $\pricezero$ is then $\frac{1}{4}\norm{\pricezero - \frac{a+c}{2}\one}_{\ex{S(1)}}^2$, which vanishes exactly when $\pricezero$ is uniform. See \cref{proof:alpha_1}. 
+\textit{Proof idea.} When $\alpha=1$, $\ex{B(1)}$ is symmetric, Therefore by the condition of~\citet{huang2022value}, the optimal price is uniform. The regret of $\pricezero$ is then $\frac{1}{4}\norm{\pricezero - \frac{a+c}{2}\one}_{\ex{S(1)}}^2$, which vanishes exactly when $\pricezero$ is uniform. See \cref{proof:alpha_1} for further details. 
 
-From \cref{thm:noisy-regret}, take the second term and define $L(\alpha, R ) \defeq \ex{ \norm{\delta \tb{p}(\alpha,R)}_{S(\alpha)}^2 }$. Up to the factor $\frac14$, this term is the expected regret due to uncertainty in the network. The next result gives an indication of how this regret changes as a function of the partition. 
 
-\begin{proposition}\label{prop:monotone_refine}
-    Let $R' \leatom R$ be obtained by merging blocks $i$ and $j$ of $R$, and suppose the average of $(G-G^T)\one$ differs on blocks $i$ and $j$. Then there exists $\overline{\rho} > 0$ such that for all $\rho < \overline{\rho}$, $L(\alpha, R) \geq  L(\alpha, R')$ for all $\alpha \in [0,1]$.
-% [CHECK 4] Confirm the appendix proof gives a rho-bar that does not depend on alpha (uniform in alpha),
-% as the statement claims. Near alpha = 0 both sides vanish, so uniformity is not automatic.
-\end{proposition}
-The proof of this proposition, which may be found in \cref{proof:monotone_refine}, expands the regret into the contributions of walks of each length, shows that the result holds for the lowest-order terms, and bounds the remaining higher-order terms in terms of the lower-order terms. This result validates the intuition that choosing a finer pricing structure comes at the cost of higher regret due to noise. The hypothesis on the merged blocks is needed: if the two blocks have the same average net degree, the lowest-order terms of $L(\alpha,R)$ and $L(\alpha,R')$ coincide and the comparison is decided by longer walks. 
-
-These results are next illustrated numerically. The observed network is a directed binary tree of height 4.
-% [CHECK 5] Still open from earlier passes: say how the partition for each k is chosen (by tree level,
-% by the clustering method, or by brute force), and give n.  The noise is entry-wise i.i.d. and normalized to have the same density as the observed network, so that only the level of uncertainty changes. For each sampled $\alpha \in [0,1]$, 1,000 samples of the noise are drawn and used to report the average fractional regret of one-, two-, three-, and four-level pricing. Parameters are set to $\rho=0.9, a=6, c=4$. \cref{fig:klevel_numbies} shows the trade-offs predicted by \cref{thm:noisy-regret}. When there is no noise, four-level pricing is best. But as noise increases, the best partition drops to three levels, then to two, then to one. This is because finer prices are more sensitive to noise and lose their advantage earlier. Note also that the fractional regret need not be monotonically increasing, as seen in the behavior of two-level pricing. \Cref{fig:klevel_numbies_b} abstracts away details and shows only how the best pricing level changes on average. This curve takes non-integer values because it averages over samples; in each individual sample, the best pricing level is an integer.
+These results are next illustrated numerically. The observed network is a directed binary tree of height 4. The noise is entry-wise i.i.d. and normalized to have the same density as the observed network, so that only the level of uncertainty changes. For each sampled $\alpha \in [0,1]$, 1,000 samples of the noise are drawn and used to report the average fractional regret of one-, two-, three-, and four-level pricing. Parameters are set to $\rho=0.9, a=6, c=4$. \Cref{fig:klevel_numbies} shows the trade-offs predicted by \cref{thm:noisy-regret}. When there is no noise, four-level pricing is best. But as noise increases, the best partition drops to three levels, then to two, then to one. This is because finer prices are more sensitive to noise and lose their advantage earlier. Note also that the fractional regret need not be monotonically increasing, as seen in the behavior of two-level pricing. \Cref{fig:klevel_numbies_b} abstracts away details and shows only how the best pricing level changes on average. This curve takes non-integer values because it averages over samples; in each individual sample, the best pricing level is an integer.
 
 \begin{figure}
     \centering
     \subfloat[\label{fig:klevel_numbies_a}]{\includegraphics[width=0.45\textwidth]{Figures/Pricing/klevel/out2.png}}
     \hfill
     \subfloat[\label{fig:klevel_numbies_b}]{\includegraphics[width=0.45\textwidth]{Figures/Pricing/klevel/out1.png}}
-    \caption{(a) Fractional regret vs.\ noise level $\alpha$ for one- to four-level pricing (lower is better). (b) Average best pricing level vs.\ $\alpha$.}
-    \label{fig:klevel_numbies}
+    \caption{(a) Fractional regret vs.\ noise level $\alpha$ for one- to four-level pricing (lower is better). (b) Average best pricing level vs.\ $\alpha$.}\label{fig:klevel_numbies}
 \end{figure}
 
 \section{How to Find Good Partitions}\label{sec:find-partitions}
 
 
-One practical problem for the merchant is to find the best partition. \citet{candogan2012optimal} studied a related problem of choosing which customers receive the discounted pricing in a two-price system where the high and low prices were fixed.  No polynomial-time algorithm is known for finding the optimal partition. The number of $k$-partitions grows exponentially in $n$, and the profit of a partition couples all of its blocks through $S$. Instead of exact computation, the merchant must turn to heuristics with performance guarantees.  
+Another practical problem for the merchant is to find the best partition. \citet{candogan2012optimal} studied a related problem of choosing which consumers receive the discounted pricing in a two-price system where the high and low prices were fixed.  No polynomial-time algorithm is known for finding the optimal partition. The number of $k$-partitions grows exponentially in $n$, and the profit of a partition couples all of its blocks through $S$. Instead of exact computation, the merchant must turn to heuristics with performance guarantees.  
 
-One natural heuristic to partition the network is by separating the network into communities, typically by maximizing the modularity~\citep{newman2004finding}.
-% [CHECK 6] The old citations were karrer2011stochastic (degree-corrected SBMs) and ball2011efficient (a
-% likelihood method), neither of which is about modularity. Keep them if you meant "community detection" in general. While modularity maximization is NP-hard, several approximation algorithms have been used successfully, such as the Louvain algorithm~\citep{blondel2008fast}. However, these partitions perform poorly for price differentiation. Examples are given in \cref{tab:cluster_regret_2,tab:cluster_regret_4}. Community detection algorithms produce partitions with dense internal connections, based on where nodes sit in the network. Nodes that are nearby can get grouped together even if they differ drastically in their level of influence. This is why they perform poorly.
+One natural heuristic to partition the network is by separating the network into communities, typically by maximizing the modularity~\citep{newman2004finding}. While modularity maximization is NP-hard, several approximation algorithms have been used successfully, such as the Louvain algorithm~\citep{blondel2008fast}. However, these partitions perform poorly for price differentiation. Examples are given in \cref{tab:cluster_regret_2,tab:cluster_regret_4}. Community detection algorithms produce partitions with dense internal connections, based on where nodes sit in the network. Nodes that are nearby can get grouped together even if they differ drastically in their level of influence. This is why they perform poorly.
 
 
-Instead, consumers are grouped by their influence in the network rather than their location. The simplest measure of a consumer's influence is their unconstrained optimal price. Partitioning then reduces to clustering the $n$ numbers $\{ p^*_1, \dots, p_n^*\}$ on a line: 
+This chapter instead groups consumers by their influence in the network rather than their location. The simplest measure of a consumer's influence is their unconstrained optimal price. Partitioning then reduces to clustering the $n$ numbers $\{ p^*_1, \dots, p_n^*\}$ on a line: 
 
 \begin{definition}\label{def:interval_problem}
-    Given an integer $k$ and a vector $\tb{p}^*$ the clustering problem is to find a partition $R^{\mathrm{clust}}$ of $[n]$ such that $R^{\mathrm{clust}} =  \argmin_{R \in \mathcal{P}_{n,k}} \sum_{j=1}^k \sum_{i \in \comblock{R}{j}} ( p^*_i - \overline{p^*}_j )^2 $ 
+    Given an integer $k$ and a vector $\tb{p}^*$, the clustering problem is to find a partition $R^{\mathrm{clust}}$ of $[n]$ such that $R^{\mathrm{clust}} =  \argmin_{R \in \mathcal{P}_{n,k}} \sum_{j=1}^k \sum_{i \in \comblock{R}{j}} ( p^*_i - \overline{p^*}_j )^2 $ 
     where $\overline{p^*}_j \defeq \sum_{i \in \comblock{R}{j}} \frac{p^*_i}{|\comblock{R}{j} | }  $
 \end{definition}
 
 While this problem could be attacked with Lloyd's $k$-means heuristic~\citep{lloyd1982least}, which need not find the optimum, the optimal solution to~\cref{def:interval_problem} can be found in polynomial time~\citep{wang2011ckmeans}. \Cref{alg:cluster-pricing} describes the full algorithm. This algorithm uses dynamic programming and precomputed prefix sums to solve the problem in $O(n^2 k)$ time. A high-level view of the algorithm is shown in \cref{fig:03-pipeline}.
 
-One desirable property of the prices found by clustering is that the partitions are ``intervals,'' in the sense that the blocks can be labeled and sorted such that every price in the first block is smaller than every price in the second, which is smaller than every price in the third, and so on. Such a pricing structure is called an interval partition.
+One desirable property of the partitions found by clustering is that they are ``intervals,'' in the sense that the blocks can be labeled and sorted such that every price in the first block is smaller than every price in the second, which is smaller than every price in the third, and so on. Such a partition is called an interval partition.
 \begin{definition}
     A partition is said to be an \textbf{interval partition} with respect to $\tb{p}$ if, for all $i,j,\ell \in [n]$ with $p_i > p_j > p_\ell$, whenever $i$ and $\ell$ are in the same block, $j$ is as well.
 \end{definition}
 
-This method performs well on random networks in practice (\cref{tab:cluster_regret_2,tab:cluster_regret_4}): on the test networks its regret is never more than $1.14$ times that of the optimal partition. It is not guaranteed to be optimal in general. For small $\rho$, it is exactly optimal whenever the clustering problem has a unique solution (\cref{cor:alg_optimal_low_order}). \Cref{tab:counter_example} gives a counterexample in which the optimal partition is not even an interval partition. However, \cref{sec:low-order} shows that the interval property does hold for the low-order terms of the profit. This suggests that it is the interactions from longer walks that break the interval property. 
+This method performs well on random networks in practice (\cref{tab:cluster_regret_2,tab:cluster_regret_4}): on the test networks its regret is never more than $1.14$ times that of the optimal partition. It is not generally guaranteed to be optimal. For smaller values of $\rho$, it is exactly optimal whenever the clustering problem has a unique solution (\cref{cor:alg_optimal_low_order}). \Cref{tab:counter_example} gives a counterexample in which the optimal partition is not even an interval partition. However, \cref{sec:low-order} shows that the interval property does hold for the low-order terms of the profit. This suggests that it is the interactions from longer walks that break the interval property. 
 
 
 
@@ -351,8 +332,7 @@ This method performs well on random networks in practice (\cref{tab:cluster_regr
     \resizebox{\textwidth}{!}{
         \input{chapters/latex_figures/pricing-pipeline.tex}
     }
-    \caption{Overview of the major steps of \cref{alg:cluster-pricing}.}
-    \label{fig:03-pipeline} 
+    \caption{Overview of the major steps of \cref{alg:cluster-pricing}.}\label{fig:03-pipeline} 
 \end{figure}
 
 \input{chapters/03-help-psuedocode.tex}
@@ -365,11 +345,11 @@ A coarse bound on the performance of this algorithm follows.
     Furthermore, the additive regret relative to $R^{\mathrm{opt}}$ satisfies
     \[ \Pi(0, \tb{p}(0,R^{\mathrm{opt}})) - \Pi(0, \tb{p}(0,R^{\mathrm{alg}})) \leq \frac{1}{16} (\lambda_{\max}(S) - \lambda_{\min}(S) ) \frac{n}{k^2} ( \max(\tb{p}^* ) - \min(\tb{p}^*))^2 \] 
 \end{theorem}
-\textit{Proof idea.} For any partition $R$, $\mathrm{Reg}(\tb{p}(0,R)) = \frac14\min_\theta\norm{\tb{p}^* - R^T\theta}_S^2$, which lies between $\frac14\lambda_{\min}(S)\,\mathrm{SS}(R)$ and $\frac14\lambda_{\max}(S)\,\mathrm{SS}(R)$, where $\mathrm{SS}(R)$ is the within-block sum of squares of $\tb{p}^*$. The algorithm minimizes $\mathrm{SS}$ over all $k$-partitions, so $\mathrm{Reg}(R^{\mathrm{alg}}) \leq \frac14\lambda_{\max}\mathrm{SS}(R^{\mathrm{alg}}) \leq \frac14\lambda_{\max}\mathrm{SS}(R^{\mathrm{opt}}) \leq \kappa(S)\,\mathrm{Reg}(R^{\mathrm{opt}})$. The same chain gives an additive gap of at most $\frac14(\lambda_{\max}-\lambda_{\min})\,\mathrm{SS}(R^{\mathrm{alg}})$. Finally, $\mathrm{SS}(R^{\mathrm{alg}}) \leq \frac{n}{4k^2}(\max\tb{p}^* - \min\tb{p}^*)^2$, since splitting the price range into $k$ equal-width intervals puts every price within $\frac{1}{2k}$ of the range from its interval's midpoint. See \cref{proof:alg_bound}.
+\textit{Proof idea.} For any partition $R$, $\mathrm{Reg}(\tb{p}(0,R)) = \frac14\min_\theta\norm{\tb{p}^* - R^T\theta}_S^2$, which lies between $\frac14\lambda_{\min}(S)\,\mathrm{SS}(R)$ and $\frac14\lambda_{\max}(S)\,\mathrm{SS}(R)$, where $\mathrm{SS}(R)$ is the within-block sum of squares of $\tb{p}^*$. The algorithm minimizes $\mathrm{SS}$ over all $k$-partitions, so that $\mathrm{Reg}(R^{\mathrm{alg}}) \leq \frac14\lambda_{\max}\mathrm{SS}(R^{\mathrm{alg}}) \leq \frac14\lambda_{\max}\mathrm{SS}(R^{\mathrm{opt}}) \leq \kappa(S)\,\mathrm{Reg}(R^{\mathrm{opt}})$. The same chain gives an additive gap of at most $\frac14(\lambda_{\max}-\lambda_{\min})\,\mathrm{SS}(R^{\mathrm{alg}})$. Finally, $\mathrm{SS}(R^{\mathrm{alg}}) \leq \frac{n}{4k^2}(\max\tb{p}^* - \min\tb{p}^*)^2$, since splitting the price range into $k$ equal-width intervals puts every price within $\frac{1}{2k}$ of the range from its interval's midpoint. See \cref{proof:alg_bound} for the full proof.
 
-The first bound says that the algorithm is within a factor of $\kappa(S)$ of the optimal solution. In practice, this bound is far from tight. On the test networks of \cref{tab:cluster_regret_2,tab:cluster_regret_4}, $\kappa(S)$ averages $2.30$ (at most $2.61$), while $\mathrm{Reg}(\tb{p}(0,R^{\mathrm{alg}}))/\mathrm{Reg}(\tb{p}(0,R^{\mathrm{opt}}))$ averages $1.002$ and never exceeds $1.14$ with two prices or $1.11$ with four, which is at most $48\%$ of $\kappa(S)$. The additive bound is looser still: the realized gap is at most $5\%$ of the bound, and it is zero whenever the method recovers an optimal partition. The second result says that the (additive) regret grows with the eigenvalue spread of $S$, network size, and the range of the optimal prices but shrinks at a rate of $\frac{1}{k^2}$.
+The first bound says that the algorithm is within a factor of $\kappa(S)$ of the optimal solution. In practice, this bound is far from tight. On the test networks of \cref{tab:cluster_regret_2,tab:cluster_regret_4}, $\kappa(S)$ averages $2.30$ (at most $2.61$), while $\mathrm{Reg}(\tb{p}(0,R^{\mathrm{alg}}))/\mathrm{Reg}(\tb{p}(0,R^{\mathrm{opt}}))$ averages $1.002$ and never exceeds $1.14$ with two prices or $1.11$ with four, which is at most $48\%$ of $\kappa(S)$. The additive bound is looser still: the realized gap is at most $5\%$ of the bound, and it is zero whenever the method recovers an optimal partition. The second result says that the (additive) regret grows with the eigenvalue spread of $S$, network size, and the range of the optimal prices, but shrinks at a rate of $\frac{1}{k^2}$.
 
-Next, the performance of this clustering method is compared with the Louvain algorithm~\citep{blondel2008fast}, a widely used algorithm for finding communities of nodes that are densely connected to each other. The test uses 300 random weighted directed acyclic networks on $n=8$ nodes: for every pair $i<j$ there is an edge from $i$ to $j$ whose weight is drawn independently and uniformly from $[0,1]$, and there are no other edges. The networks are small enough that the optimal partition can be found by brute force over all $k$-partitions. Louvain is run on both $G+G^T$ and $B+B^T$ as the input network. Since Louvain does not fix the number of communities, its resolution parameter is swept and the highest-modularity partition with exactly $k$ communities is kept; if no resolution gives exactly $k$, the partition with the fewest communities above $k$ is merged greedily by modularity. For each method, the tables report the average fractional regret, how often the method recovers an optimal partition (Accuracy), and the mean and maximum of $\mathrm{Reg}(R)/\mathrm{Reg}(R^{\mathrm{opt}})$, the method's regret relative to the optimal $k$-partition. Parameters are set as $a=7, c=2, \rho=0.5$.
+Next, the performance of this clustering method is compared with the Louvain algorithm~\citep{blondel2008fast}, a widely used algorithm for finding communities of nodes that are densely connected to each other. The test uses 300 random weighted directed acyclic networks on $n=8$ nodes: for every pair $i<j$ there is an edge from $i$ to $j$ whose weight is drawn independently and uniformly from $[0,1]$, and there are no other edges. The networks are small enough that the optimal partition can be found by brute force over all $k$-partitions. Louvain is run on both $G+G^T$ and $B+B^T$ as the input network. Since Louvain does not fix the number of communities, its resolution parameter is swept and the highest-modularity partition with exactly $k$ communities is kept; if no resolution gives exactly $k$, the partition with the fewest communities above $k$ is merged greedily by modularity. For each method, the tables report the average fractional regret, how often the method recovers an optimal partition (Accuracy), and the mean and maximum of $\mathrm{Reg}(R)/\mathrm{Reg}(R^{\mathrm{opt}})$, the method's regret relative to the optimal $k$-partition. Parameters are set as $a=7, c=2$  and $\rho=0.5$.
 
 \begin{table}
     \centering
@@ -377,7 +357,7 @@ Next, the performance of this clustering method is compared with the Louvain alg
         \toprule
         & Average & & \multicolumn{2}{c}{$\mathrm{Reg}(R)/\mathrm{Reg}(R^{\mathrm{opt}})$} \\
         \cmidrule(lr){4-5}
-        Method & fractional regret (\%) & Accuracy & mean & max \\
+        Method & Fractional Regret (\%) & Accuracy & Mean & Max \\
         \midrule
         Clustering method & $4.56$ & $284/300$ & $1.002$ & $1.14$ \\
         Community ($G+G^T$) & $15.43$ & $0/300$ & $3.64$ & $11.02$ \\
@@ -395,7 +375,7 @@ Next, the performance of this clustering method is compared with the Louvain alg
         \toprule
         & Average & & \multicolumn{2}{c}{$\mathrm{Reg}(R)/\mathrm{Reg}(R^{\mathrm{opt}})$} \\
         \cmidrule(lr){4-5}
-        Method & fractional regret (\%) & Accuracy & mean & max \\
+        Method & Fractional Regret (\%) & Accuracy & Mean & Max \\
         \midrule
         Clustering method & $0.57$ & $282/300$ & $1.002$ & $1.11$ \\
         Community ($G+G^T$) & $11.26$ & $0/300$ & $28.65$ & $407.70$ \\
@@ -411,7 +391,7 @@ The clustering method is better at finding profit-maximizing partitions. With tw
 
 \section{Low-Order Results}\label{sec:low-order}
 
-The exact price and profit use walks of all lengths. A series expansion with respect to $\rho$ isolates the impact of walks of each length. Truncating at second order gives a tractable approximation. In particular, this gives better insight into when interval partitions are optimal. 
+The exact price and profit use walks of all lengths. A series expansion with respect to $\rho$ isolates the impact of walks of each length. Truncating at second order gives a tractable approximation. In particular, it shows when interval partitions are optimal. 
 
 The series expansions of the price and profit are as follows. 
 
@@ -424,7 +404,7 @@ The series expansions of the price and profit are as follows.
         &+ O(\rho^3 )
     \end{align*}
 \end{theorem}
-\textit{Proof idea.} Expand $B = \sum_{\ell \geq 0}\gamma^\ell G^\ell$, and expand $(RSR^T)^{-1}$ as a Neumann series around $(2RR^T)^{-1}$; collecting terms through $\gamma^2$ gives the result. See \cref{proof:2nd_price}.
+\textit{Proof idea.} Expand $B = \sum_{\ell \geq 0}\gamma^\ell G^\ell$, and then expand $(RSR^T)^{-1}$ as a series; collecting terms through $\gamma^2$ gives the result. See \cref{proof:2nd_price} for the complete proof.
 
 \begin{theorem}\label{thm:2nd_profit}
     Given a partition $R$, as $\rho \to 0$ the profit is approximated by
@@ -437,20 +417,20 @@ The series expansions of the price and profit are as follows.
     where, as before, $\gamma = \frac{2\rho}{\|G+G^T\|}$.
 \end{theorem}
 
-\textit{Proof idea.} Applying the same expansion to the profit $\frac{(a-c)^2}{4}\tb{u}^T(RSR^T)^{-1}\tb{u}$, with $\tb{u} = RB\one$, and simplifying yields this result. See \cref{proof:2nd_profit}.
+\textit{Proof idea.} Applying the same expansion to the profit $\frac{(a-c)^2}{4}\tb{u}^T(RSR^T)^{-1}\tb{u}$, with $\tb{u} = RB\one$, and simplifying yields this result. See \cref{proof:2nd_profit} for a complete proof.
 
 Only the second-order term depends on $R$, and it does so only through $(G-G^T)\one$. Longer walks only contribute terms at order $\rho^3$ and higher, so when $\rho$ is small the best partition is an interval partition with respect to $(G-G^T)\one$. 
 
 \begin{theorem}\label{thm:2nd_interval}
     There exists $\overline{\rho} > 0$ such that for all $\rho < \overline{\rho}$, every optimal partition into $k$ parts is an interval partition with respect to $(G-G^T)\one$.
 \end{theorem}
-\textit{Proof idea.} The core of this proof is based on the low-order profit expression. Take the only term that depends upon the partition; the proof shows that if the optimal partition were not an interval partition, then there would be an improving swap of two nodes, and thus the partition would not be optimal. See \cref{proof:2nd_interval}.
+\textit{Proof idea.} The proof uses the low-order profit expression. Only one term depends on the partition; the proof shows that if the optimal partition were not an interval partition, then there would be an improving swap of two nodes, and thus the partition would not be optimal. See \cref{proof:2nd_interval} for the proof.
 
 At low order, the clustering method of \cref{sec:find-partitions} is therefore not only within a factor $\kappa(S)$ of optimal but exactly optimal.
 \begin{corollary}\label{cor:alg_optimal_low_order}
     Let $\mathbf{w} = (G-G^T)\one$, and suppose the clustering problem of \cref{def:interval_problem} applied to $\mathbf{w}$ has a unique optimal partition $R_{\mathbf{w}}$. Then there exists $\overline{\rho} > 0$ such that for all $\rho < \overline{\rho}$, \cref{alg:cluster-pricing} returns $R_{\mathbf{w}}$, and $R_{\mathbf{w}}$ is the optimal $k$-level partition.
 \end{corollary}
-\textit{Proof idea.} By \cref{thm:2nd_price} with $R = I$, $\tb{p}^* = \frac{a+c}{2}\one + \frac{\gamma(a-c)}{4}\mathbf{w} + O(\rho^2)$, so clustering $\tb{p}^*$ is, to leading order, clustering $\mathbf{w}$. By the proof of \cref{thm:2nd_interval}, the profit-optimal partition also minimizes the clustering cost of $\mathbf{w}$ when $\rho$ is small. See \cref{proof:alg_optimal_low_order}.
+\textit{Proof idea.} By \cref{thm:2nd_price} with $R = I$, $\tb{p}^* = \frac{a+c}{2}\one + \frac{\gamma(a-c)}{4}\mathbf{w} + O(\rho^2)$, which means that  clustering $\tb{p}^*$ is, to leading order, clustering $\mathbf{w}$. By the proof of \cref{thm:2nd_interval}, the profit-optimal partition also minimizes the clustering cost of $\mathbf{w}$ when $\rho$ is small. See \cref{proof:alg_optimal_low_order} for the completed proof.
 
 The counterexample below has $\rho = 0.7$. It shows that once longer walks matter, neither the interval property nor the exactness of the clustering method is guaranteed to hold. 
 
@@ -478,23 +458,20 @@ Let $G = \begin{bmatrix}
         $\{(1),(2,3,4) \}$ & $0.05908$ & Yes \\
         \bottomrule
     \end{tabular}
-    \caption{Fractional regret of each two-part partition of the network above, and whether it is an interval partition. Lower is better.}
-    \label{tab:counter_example}
+    \caption{Fractional regret of each two-part partition of the network above, and whether it is an interval partition. Lower is better.}\label{tab:counter_example}
 \end{table}
-\Cref{tab:counter_example} shows that the best-performing interval partition is to place nodes $1$ and $2$ together and $3$ and $4$ together. But placing nodes $1$ and $3$ together and $2$ and $4$ together performs better. 
+\Cref{tab:counter_example} shows that the best-performing interval partition is to place nodes $1$ and $2$ together and nodes $3$ and $4$ together. That said, placing nodes $1$ and $3$ together and nodes $2$ and $4$ together performs best.  
 \end{example}
 
 \section{Conclusions}\label{sec:ch3:conclusions}
-This chapter began by asking how many merchant should, and to whom, when its view of the network is noisy. It addressed the three main questions posed in \cref{sec:ch3:intro}. 
-
 This chapter asked how many prices a merchant should charge, and to whom, when its view of the network is noisy. It addressed the three questions posed in \cref{sec:ch3:intro}.
 
-\emph{When is information valuable?} The merchant's knowledge is modeled as a general distribution over networks $\mathcal{F}$. The optimal price given this information and expected profit only depend on $\mathcal{F}$  through the expected walks in the network respresented by $\bgen$. The regret of any price is proportional to the square of its $S_\mathcal{F}$-distance from the optimal price. It followed then that a sequence of prices has negligible fractional regret exactly when this distance grows slower than the optimal profit (\cref{thm:info_suff}). This result applied to uniform pricing gives a condtion for when the network is not worth learning about. 
+\emph{When is information valuable?} The merchant's knowledge is modeled as a general distribution over networks $\mathcal{F}$. The optimal price and expected profit depend on $\mathcal{F}$ only through the expected walk matrix $\bgen$. The regret of any price is proportional to the square of its $S_\mathcal{F}$-distance from the optimal price. It follows that a sequence of prices has negligible fractional regret exactly when this distance grows slower than the optimal profit (\cref{thm:info_suff}). This result applied to uniform pricing gives a condition for when the network is not worth learning about. 
 
+\emph{What trade-offs arise when pricing under noise?} When the true network is a convex combination of the observed network and  Erd\H{o}s--R\'enyi noise at level $\alpha$, the profit of a partition splits into two terms: a \emph{value of the partition} and a \emph{cost of noise} (\cref{thm:noisy-regret}). In the absence of noise, using a finer partition never hurts, and a closed form of the change in profit from merging two blocks is given. Numerically, the best number of prices falls steadily from four to one as $\alpha$ increases. A merchant that trusts its observations too much overfits, and one that trusts them too little loses potential profit. 
 
+% \emph{What trade-offs arise when pricing under noise? }When the true network is a convex combinatin of the observed network and  Erd\H{o}s--R\'enyi noise at level $\alpha$, the profit of a partition splits into two terms: \emph{value of the partition} and a \emph{cost of noise} (\cref{thm:noisy-regret}). In the absence of noise, using a finer partition never hurts and a closed form of the change in profit from merging two blocks is given. For small values of $\rho$ the cost of noise is monotone under refinement of blocks (\cref{prop:monotone_refine}). Numerically, the best number of prices falls steadily from four to one as $\alpha$ increases. A merchant too trusting of their observations overfits and one that trusts too little losses potential profits. 
 
-\emph{What trade-offs arise when pricing under noise? }When the true network is a convex combinatin of the observed network and  Erd\H{o}s--R\'enyi noise at level $\alpha$, the profit of a partition splits into two terms: \emph{value of the partition} and a \emph{cost of noise} (\cref{thm:noisy-regret}). In the absence of noise, using a finer partition never hurts and a closed form of the change in profit from merging two blocks is given. For small values of $\rho$ the cost of noise is monotone under refinement of blocks (\cref{prop:monotone_refine}). Numerically, the best number of prices falls steadily from four to one as $\alpha$ increases. A merchant too trusting of their observations overfits and one that trusts too little losses potential profits. 
+\emph{How should information be used?} Partitions should group consumers by their influence, not necessarily by their location relative to each other in the network. Clustering the unconstrained optimal price reduces partitioning to a one-dimensional $k$-means clustering problem. This can be solved in $O(n^2 k)$ time and is within a factor of $\kappa(S)$ of the optimal $k$-level partition (\cref{thm:alg_bound}). In experiments, it recovered an optimal partition in $95\%$ of test networks. To second order in $\rho$, every optimal partition is an interval partition (\cref{thm:2nd_interval}), and the clustering method is then exactly optimal (\cref{cor:alg_optimal_low_order}). 
 
-\emph{How should information be used?} Partitions should group consumers by their influence, not neccessarily by their location to eachother in the network. Clustering the unconstrained optimal price reduces partititioning to a one-diminensional $k$-means clustering problem. This can be solved in $O(n^2 k)$ time and is within a factor of $\kappa(S)$ of the optimal $k$-level partition (\cref{thm:alg_bound}). In experiments it recovered the optimal partition over $90\%$ of th time. In second order in $\rho$, the every optimal partition is an optimal an interval partition(\cref{thm:2nd_interval}), and the clusting method is then exactly optimal(\cref{cor:alg_optimal_low_order}). 
-
-There are several possible future directions to study.  How analytically showed $k$ be choosen as a function of $\alpha$ and the observe question remains an open question. The $\kappa(S)$ bound on the clustering method experimentally was very loose which suggests that a sharper analysis could tighten this bound. Finally, the experiments use small networks so that the optimal partition can be found by brute-force. Evaluating how the clustering method's performance scales on large networks and against stronger competition than community detection algorithms would be valuable. 
+There are several possible future directions to study.  How to choose $k$ analytically as a function of $\alpha$ and the observed network remains an open question. The $\kappa(S)$ bound on the clustering method was very loose in experiments, which suggests that a sharper analysis could tighten this bound. Finally, the experiments use small networks so that the optimal partition can be found by brute force. Evaluating how the clustering method's performance scales on large networks and against stronger competition than community detection algorithms would be valuable. 

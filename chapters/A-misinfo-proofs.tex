@@ -1,28 +1,18 @@
-\chapter{Omitted Proofs}
-\label{app:proofs}
+\chapter{Proofs for Chapter \ref{ch:misinfo}}\label{app:misinfo}
 
-\section{Proofs for \texorpdfstring{\cref{ch:pricing}}{Chapter 2}}
-\label{app:proofs:pricing}
 
-\begin{proofof}{\cref{thm:pricing:optimal}}
-[Proof.]
-\end{proofof}
-
-\section{Proofs for \texorpdfstring{\cref{ch:misinfo}}{Chapter 3}}
-\label{app:proofs:misinfo}
-
-\subsection{Proof of Theorem \ref{thm:threshold} }
+\subsection{Proof of Theorem \ref{thm:threshold} }\label{proof:threshold}
 \begin{proof}
-    Frequent use is made of the observation that $2 \hat{\delta}(x) -1>0$ if and only if $x > 1 -\delta$. This follows from simple algebra. 
+    The proof repeatedly uses the fact that $2 \hat{\delta}(x) -1>0$ if and only if $x > 1 -\delta$. This follows from simple algebra. 
     \begin{enumerate}
         \item{\textbf{Case 1: User is an impartial truthteller}} 
-         Here the expected payoff regardless of alignment is $2 \hat{\delta}(x) -1$ so they will share if and only if $s_i > 1-\delta$.  
-         \item{\textbf{Case 2: User is an partisan truthteller}} 
-         Here the payoff for sharing misaligned news is -1 so a partisan truthteller will never share misaligned news. But they will share aligned news if and only if $2 \hat{\delta}(x) -1>0$ which is true if and only if $s_i > 1 -\delta$. 
+         Here the expected payoff regardless of alignment is $2 \hat{\delta}(x) -1$, so they share if and only if $x > 1-\delta$.  
+         \item{\textbf{Case 2: User is a partisan truthteller}} 
+         Here the payoff for sharing misaligned content is $-1$, so a partisan truthteller never shares misaligned content. They share aligned content if and only if $2 \hat{\delta}(x) -1>0$, that is, if and only if $x > 1 -\delta$. 
          \item{\textbf{Case 3: User is an impartial fabulist}} 
-         Here the payoff for sharing aligned news is +1 so an impartial fabulist will always share aligned news. But they will share misaligned news if and only if $2 \hat{\delta}(x) -1>0$ which is true if and only if $s_i > 1 -\delta$. 
-        \item{\textbf{Case 4: User is an partisan fabulist}} 
-         Here the payoff for sharing aligned news is 1 so a partisan fabulist will always share aligned news. Their payoff for sharing misaligned news is -1 so it will never be shared.
+         Here the payoff for sharing aligned content is $+1$, so an impartial fabulist always shares aligned content. They share misaligned content if and only if $2 \hat{\delta}(x) -1>0$, that is, if and only if $x > 1 -\delta$. 
+        \item{\textbf{Case 4: User is a partisan fabulist}} 
+         Here the payoff for sharing aligned content is $+1$, so a partisan fabulist always shares aligned content. The payoff for sharing misaligned content is $-1$, so it is never shared.
     \end{enumerate}
      
 
@@ -34,9 +24,10 @@
 
 
 
-\subsection{Proof of Theorem \ref{thm:delta_geq_p}}
+\subsection{Proof of Theorem \ref{thm:delta_geq_p}}\label{proof:delta_geq_p}
 
 
+\begin{proof}
 In any equilibrium, since $\delta = \Phi(\beta^\true(\delta), \beta^\false(\delta))$, $\delta \geq p$ holds if and only if $\Phi(\beta^\true(\delta), \beta^\false(\delta)) \geq p$. Using the definition~\eqref{eq:proportion-true} for $\Phi$, this is true in any bust equilibrium, since $\beta^\true(\delta) \geq \beta^\false(\delta)$ as shown in Proposition~\ref{prop:beta-monotonicity}. 
 
 Similarly, in a boom equilibrium, $\delta \geq p$ holds if and only if $q^\true(\delta) \geq q^\false(\delta)$. To see why the latter condition holds, fix a boom equilibrium $\delta$. (Hereafter, the dependence on $\delta$ is suppressed in the notation.) Define $f_\alpha(x) = 1 - \beta^\alpha + \beta^\alpha x^\kappa$ for $x \in [0,1]$ and $\alpha \in \{\true, \false\}$. Then, by definition $1- q^\alpha$ is the smallest fixed point of $f_\alpha$. Moreover, since $\beta^\true \geq \beta^\false$ from Proposition~\ref{prop:beta-monotonicity}, $f_\true \leq f_\false$. Thus,
@@ -44,29 +35,30 @@ Similarly, in a boom equilibrium, $\delta \geq p$ holds if and only if $q^\true(
     1 - q^\false = f_\false(1 - q^\false) \geq f_\true(1 - q^\false).
 \end{align*}
 The result then follows from the fact that $x < f_\true(x)$ for all $x < 1 - q^\true$, implying that $1 - q^\false \geq 1 -q^\true$, and hence $q^\true \geq q^\false$.
+\end{proof}
 
 
 
 \subsection{Proof of Theorem \ref{thm:kappa-thresholds}}\label{proof:kappa_thresholds}
-\begin{proof}{Proof}
+\begin{proof}
     For a boom equilibrium, it must be the case that $\kappa \beta^\true > 1$. From the expression for $\beta^\true$, for any $\delta \in [0,1]$, $\beta^\true(\delta) \leq \beta^\true(1)  \leq \frac{1+\tm}{2}$. Thus, if $\kappa < \frac{2}{1 +\tm}$, $\kappa \beta^\true < 1$, implying that there cannot be a boom equilibrium. Similarly, $\beta^\false(\delta) \geq \beta^\false(0) = \frac{1-\tt}{2}$. Thus, if $\kappa > \frac{2}{1-\tt}$, $\kappa \beta^\false > 1$, implying that there cannot be a bust equilibrium. 
 \end{proof}
 
-\subsection{Proof of Theorem \ref{thm:equilibria-existence} }
+\subsection{Proof of Theorem \ref{thm:equilibria-existence} }\label{proof:equilibria_existence}
 
-This theorem is broken into 3 separate lemmas. The Lemmas together form the proof of the theorem. The proofs of the lemmas follow. The first lemma gives a condition for the boom equilibrium to exist. 
+The proof is split into three lemmas, each proved below. The first lemma gives a condition for the boom equilibrium to exist. 
 
 
 \noindent \begin{lemma}\label{lemma:boom_exists}
     When $\kappa > \frac{2}{1+\tm}$ there exists a boom equilibrium. 
 \end{lemma}
 \subsubsection{Proof of Lemma \ref{lemma:boom_exists}}
-\begin{proof}{Proof}
-This proof is divided into two cases $\kappa > \frac{2}{1-\tt}$ and $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$. 
+\begin{proof}
+This proof is divided into two cases: $\kappa > \frac{2}{1-\tt}$ and $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$. 
 
 \noindent\textbf{Case 1.} $\kappa > \frac{2}{1-\tt}$ 
 
-By Equation \eqref{eq:share-probabilities}, $\beta^\true(\delta) \geq \beta^\false(\delta) \geq \frac{1-\tt}{2}$ for all $\delta \in [0,1]$, and hence $\kappa \beta^\false(\delta) > 1$. In turn, this implies that for all $\delta \in [0,1]$, there exists positive solutions $q^\alpha(\delta)$ for $\alpha \in \{ \false, \true\}$ to \eqref{eq:viral-prob}.  Thus, by \eqref{eq:proportion-true}, $\Pi(\delta) = \Phi(\beta^\false(\delta), \beta^\true(\delta)) = \frac{p q^\true(\delta) }{p q^\true(\delta) + (1-p)q^\false(\delta)}$ for all $\delta \in [0,1]$. Furthermore, it is straightforward to show that $q^\alpha(\delta)$ is continuous in $\delta$ for $\alpha \in \{\true, \false\}$. Thus, $\Pi(\delta)$ is continuous, and furthermore, $\Pi(0) \geq 0$ and $\Pi(1) \leq 1$. Hence, by the intermediate value theorem, there exists a $\delta^* \in [0,1]$ such that $\Pi(\delta^*) = \delta^*$, and thus corresponds to an equilibrium. That this is a boom equilibrium follows from the fact that $\kappa \beta^\false(\delta^*) >1$.
+By Equation \eqref{eq:share-probabilities}, $\beta^\true(\delta) \geq \beta^\false(\delta) \geq \frac{1-\tt}{2}$ for all $\delta \in [0,1]$, and hence $\kappa \beta^\false(\delta) > 1$. In turn, this implies that for all $\delta \in [0,1]$, there exist positive solutions $q^\alpha(\delta)$ for $\alpha \in \{ \false, \true\}$ to \eqref{eq:viral-prob}.  Thus, by \eqref{eq:proportion-true}, $\Pi(\delta) = \Phi(\beta^\false(\delta), \beta^\true(\delta)) = \frac{p q^\true(\delta) }{p q^\true(\delta) + (1-p)q^\false(\delta)}$ for all $\delta \in [0,1]$. Furthermore, it is straightforward to show that $q^\alpha(\delta)$ is continuous in $\delta$ for $\alpha \in \{\true, \false\}$. Thus, $\Pi(\delta)$ is continuous, and furthermore, $\Pi(0) \geq 0$ and $\Pi(1) \leq 1$. Hence, by the intermediate value theorem, there exists a $\delta^* \in [0,1]$ such that $\Pi(\delta^*) = \delta^*$, which corresponds to an equilibrium. That this is a boom equilibrium follows from the fact that $\kappa \beta^\false(\delta^*) >1$.
 
 \noindent \textbf{Case 2. $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$.}
 
@@ -82,7 +74,7 @@ Then,
     &> 1 - \tt + (\tt + \tm ) \bar{\delta} - \frac{1}{\kappa} \eqdef h(\kappa) 
 \end{align*}
 
-Define $\underline{q}^{\alpha}$ to be the value of $q^\alpha$ when $\overline{\delta}$ is the value of the prior belief Thus, $\kappa \beta^\false(\bar{\delta}) = 1 + \epsilon \kappa$ and $\kappa \beta^\true(\bar{\delta}) > \kappa h(\kappa) > 1$. To see this, note that 
+Define $\underline{q}^{\alpha}$ to be the value of $q^\alpha$ when $\overline{\delta}$ is the value of the prior belief. Thus, $\kappa \beta^\false(\bar{\delta}) = 1 + \epsilon \kappa$ and $\kappa \beta^\true(\bar{\delta}) > \kappa h(\kappa) > 1$. To see this, note that 
 \begin{align*}
     \kappa h(\kappa) = \kappa (1- \tt) - 1 + (\tt+\tm) \sqrt{\frac{2 \kappa}{\tt + \tm} - \frac{\kappa^2 (1-\tt)}{\tt + \tm} + \epsilon  } 
 \end{align*}
@@ -97,7 +89,7 @@ So, $\kappa h(\kappa) > 1$ is equivalent to asking that
 Division by $2 - \kappa ( 1- \tt) $ is valid because it is positive under the assumption that $\kappa > \frac{2}{1-\tt}$. 
 
 
-Given $\kappa \beta^\alpha(\bar{\delta}) > 1$, there exists positive solutions $q^\alpha(\bar{\delta})$ to \eqref{eq:viral-prob}.
+Given $\kappa \beta^\alpha(\bar{\delta}) > 1$, there exist positive solutions $q^\alpha(\bar{\delta})$ to \eqref{eq:viral-prob}.
 \begin{align*}
 q^\alpha(\bar{\delta}) &= \beta^\alpha(\bar{\delta}) \left( 1 - (1 - q^\alpha(\bar{\delta}))^\kappa \right) \\   
 &= \beta^\alpha(\bar{\delta}) \left(  \kappa  q^\alpha(\bar{\delta}) - \frac{\kappa (\kappa -1)}{2} q^\alpha(\bar{\delta})^2  + O(q^\alpha(\bar{\delta})^3)\right).
@@ -154,7 +146,7 @@ Thus, by choosing a small enough $\epsilon >0$, $\Pi(\bar{\delta}) = 1 - O(\epsi
 
 % The thing that must be checked carefully is that $\kappa \beta^\true (\bar{\delta}) > 1$. One can check that this is equivalent to asking that $\epsilon > 0 $ and that $\tm + \tt > 0$ i.e. both aren't 0. In this case, the rest of the proof should go through.
 
-% In the case where $\tm = \tt = 0$, then everyone in the population is an partisan fabulist. Note, that this is a simplified case. In order for content to go viral, it must be that $\kappa > 2$. As a condition for this lemma, it was assumed that $\kappa > \frac{2}{1+\tm} = 2$. The last equality is specific to this case.  
+% In the case where $\tm = \tt = 0$, then everyone in the population is a partisan fabulist. Note, that this is a simplified case. In order for content to go viral, it must be that $\kappa > 2$. As a condition for this lemma, it was assumed that $\kappa > \frac{2}{1+\tm} = 2$. The last equality is specific to this case.  
 % } 
 
 
@@ -171,25 +163,24 @@ Thus, by choosing a small enough $\epsilon >0$, $\Pi(\bar{\delta}) = 1 - O(\epsi
 
 
 
-The next establishes the conditions needed for a bust equilibrium to exist.  
+The next lemma establishes the conditions needed for a bust equilibrium to exist.  
 
 \noindent \begin{lemma}\label{lem:bust-necessary} A fixed point $\delta$ of $\Pi$ constitutes a bust equilibrium if and only if
 \begin{align*}
     f(\delta) &\defeq \gamma ( \frac{\kappa}{2}-1 - \frac{\kappa \tt}{2})  
     + \delta \left(1 + \gamma - \frac{\kappa}{2}  - \frac{\gamma \kappa}{2}  + \frac{\kappa \tt}{2}  + \frac{\gamma \kappa \tt}{2} \right)  \\
-     &+ \delta^2 \left( \frac{\gamma \kappa (\tm + \tt}{2} - \kappa ( \tt + \tm))\right) + \delta^3 \left( \frac{\kappa (\tm + \tt)}{2} - \frac{\gamma \kappa (\tm + \tt)}{2}\right) \\
+     &+ \delta^2 \left( \frac{\gamma \kappa (\tm + \tt)}{2} - \kappa ( \tt + \tm))\right) + \delta^3 \left( \frac{\kappa (\tm + \tt)}{2} - \frac{\gamma \kappa (\tm + \tt)}{2}\right) \\
      &= 0
 \end{align*}
 and 
-$$g(\delta) \defeq  4 - \kappa \left( 2 (1-\tt) + 2 (\tm + \tt) ( 1- (1-\delta)^2) \right) > 0 $$
+\[g(\delta) \defeq  4 - \kappa \left( 2 (1-\tt) + 2 (\tm + \tt) ( 1- (1-\delta)^2) \right) > 0 \] 
 where $\gamma = \frac{p}{1-p} \geq 0$.
 \end{lemma}
 \subsubsection{Proof of Lemma \ref{lem:bust-necessary}}
-\noindent Next is the proof of Lemma~\ref{lem:bust-necessary}.
 
-\begin{proof}{Proof}
+\begin{proof}
     Suppose that $\delta$ constitutes a bust equilibrium. This means that $\kappa \beta^\true < 1$ and $\Pi(\delta) = \delta$.  Algebra yields that $\kappa \beta^\true < 1$ is equivalent to $4 - \kappa \left( 2 (1-\tt) + 2 (\tm + \tt) ( 1- (1-\delta)^2) \right) > 0 $, and hence $g(\delta)  >0$.
-    Taking $\frac{\delta}{1-\delta}$ gives the following derivation
+    Computing $\frac{\delta}{1-\delta}$ gives
     \begin{align*}
         \frac{\delta}{1-\delta} &= \frac{p}{1-p}  \frac{1 - \kappa \beta^\false}{1 - \kappa \beta^\true} \\
         \delta (1- \kappa \beta^\true) &=  \gamma (1-\delta) (1 - \kappa \beta^\false) \\ 
@@ -199,37 +190,36 @@ where $\gamma = \frac{p}{1-p} \geq 0$.
      \delta \left(1 + \gamma - \frac{\kappa}{2}  - \frac{\gamma \kappa}{2}  + \frac{\kappa \tt}{2}  + \frac{\gamma \kappa \tt}{2} \right)  \\
      &+ \delta^2 ( \frac{\gamma \kappa (\tm + \tt)}{2} - \kappa ( \tt + \tm)) + \delta^3 ( \frac{\kappa (\tm + \tt)}{2} - \frac{\gamma \kappa (\tm + \tt)}{2})
     \end{align*}
-And hence $f(\delta) = 0$?
+Hence $f(\delta) = 0$.
 
 Conversely, assume that $g(\delta)>0$ and $f(\delta)=0$. Then $g(\delta) > 0$ yields $\kappa \beta^\true < 1$. Since $f(\delta) =0$, $\frac{\delta}{1-\delta} = \frac{p (1+\kappa \beta^\false)}{(1-p) (1+\kappa \beta^\true)}$. Rearrangement yields that $\delta = \frac{ \frac{p}{1-\kappa \beta^\true}}{\frac{p}{1-\kappa \beta^\true} + \frac{1-p}{1-\kappa \beta^\false}} $ as desired.  
 \end{proof}
 
-Finally, the proof of Lemma \ref{lem:bust-equilibrium} shows when a bust equilibrium exists. 
+ 
 
 
 
-Finally, this lemma shows that conditions need for a bust equilibrium to exist by Lemma \ref{lem:bust-necessary} in terms of the parameters of the system. 
+The last lemma restates the conditions of \cref{lem:bust-necessary} in terms of the parameters of the system. 
 
-\begin{lemma}\label{lem:bust-equilibrium} For $\kappa  <  \frac{2}{1+\tm }$, there exists a bust equilibrium. For $\kappa = \frac{2}{1+\tm}$, there exists a (unique) bust equilibrium if and only if $\gamma < \frac{1}{2}$.  For $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$, there exists no bust equilibrium if $\gamma \geq \frac{1}{2}$ or if $\gamma < \frac{1}{2}$ and $\kappa > M(\gamma, \tt, \tm)$; there is a unique bust equilibrium if $\gamma < \frac{1}{2}$ and $\kappa = M(\gamma, \tt, \tm)$; and there are two bust equilibria if $\gamma < \frac{1}{2}$ and $\frac{4}{3} < \kappa < M(\gamma,\tt, \tm)$, where $$M(\gamma, \tt, \tm) :=  \frac{2 (\gamma-1) (\gamma+1)^3}{\gamma^4 (\tm+1)+\gamma^3 (-6 \tm-8 \tt+2)+12 \gamma^2 (\tm+\tt)-2 \gamma (4 \tm+3 \tt+1)+\tt-1}.$$ Finally, for $\kappa \geq \frac{2}{1-\tt}$, there exists no bust equilibrium.
+\begin{lemma}\label{lem:bust-equilibrium} For $\kappa  <  \frac{2}{1+\tm }$, there exists a bust equilibrium. For $\kappa = \frac{2}{1+\tm}$, there exists a (unique) bust equilibrium if and only if $\gamma < \frac{1}{2}$.  For $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$, there exists no bust equilibrium if $\gamma \geq \frac{1}{2}$ or if $\gamma < \frac{1}{2}$ and $\kappa > M(\gamma, \tt, \tm)$; there is a unique bust equilibrium if $\gamma < \frac{1}{2}$ and $\kappa = M(\gamma, \tt, \tm)$; and there are two bust equilibria if $\gamma < \frac{1}{2}$ and $\frac{4}{3} < \kappa < M(\gamma,\tt, \tm)$, where \[M(\gamma, \tt, \tm) :=  \frac{2 (\gamma-1) (\gamma+1)^3}{\gamma^4 (\tm+1)+\gamma^3 (-6 \tm-8 \tt+2)+12 \gamma^2 (\tm+\tt)-2 \gamma (4 \tm+3 \tt+1)+\tt-1}.\] Finally, for $\kappa \geq \frac{2}{1-\tt}$, there exists no bust equilibrium.
 \end{lemma}
 
-Proofs of each of the lemmas follow, completing the proof of the theorem.
 
 
 
 
 \subsubsection{Proof of Lemma \ref{lem:bust-equilibrium}}
-This proof involves applying Lemma \ref{lem:bust-necessary} to different ranges of $\kappa$ 
+The proof applies \cref{lem:bust-necessary} to different ranges of $\kappa$.
 
 
-\begin{proof}{Proof}
+\begin{proof}
 \textbf{Case 1. $\kappa < \frac{2}{1+\tm}$.}  In this case, for any $\delta \in [0,1]$, 
 \begin{align*}
     g(\delta) &= 4 - \kappa \left(2(1-\tt) + 2 ( \tm +\tt) (1- (1-\delta)^2) \right) \\ 
     &\geq \frac{4}{1+\tm} \left(1 + \tm - (\tm + \tt) ( 1- (1-\delta)^2) \right) \\
     &= \frac{4 (\tm +\tt)}{1+\tm} (1-\delta)^2 \geq 0 
 \end{align*}
-Thus, from Lemma \ref{lem:bust-necessary} it suffices to show the existence of $\delta \in [0,1]$ with $f(\delta) = 0$. To conclude this, observe that $f(0) = -\gamma ( 1 \frac{(1-\tt) \kappa}{2}) < 0$ when $\frac{2}{1-\tt} > \kappa$. This is true because for all $\delta$, $\frac{2}{1-\tt} > \frac{2}{1+\tm} > \kappa$.  In addition, $f(1) =  1 - \frac{\kappa}{2}(1 + \tm) > 0$. Since $f$ is continuous over $[0,1]$, there must exist a root to this equation.
+Thus, from Lemma \ref{lem:bust-necessary} it suffices to show the existence of $\delta \in [0,1]$ with $f(\delta) = 0$. To conclude this, observe that $f(0) = -\gamma ( 1 - \frac{(1-\tt) \kappa}{2}) < 0$ when $\frac{2}{1-\tt} > \kappa$. This holds because $\frac{2}{1-\tt} > \frac{2}{1+\tm} > \kappa$.  In addition, $f(1) =  1 - \frac{\kappa}{2}(1 + \tm) > 0$. Since $f$ is continuous over $[0,1]$, $f$ has a root in $[0,1]$.
 
 Uniqueness follows by considering $f'(0)$ and $f'(1)$. $f'(0) = \frac{1}{2} (1+\gamma) ( 2 + \kappa (\tt - 1))>0$ and $f'(1) = -\frac{1}{2} (1+\gamma) (-2 + \kappa + \kappa \tm ) < 0$ which follows from the assumption $\kappa > \frac{2}{1+\tm}$.  $f'$ is a quadratic function so it has only one root. This coupled with the boundary conditions imply that $f$ has a unique root. $f'$ has an odd number of roots in the interval. Since $f'$ is quadratic there is a unique root. Hence $f$ is unimodal. This implies $f$ also has a unique root.
 
@@ -248,7 +238,7 @@ Note that $g(1) =  0$. This implies that if $\gamma \geq \frac{1}{2}$, there doe
 g\left(\frac{\gamma}{1 - \gamma}\right) & = \frac{4 (1-2 \gamma)^2 (\tm+\tt)}{(\gamma-1)^2 (\tt+1)} \\
 &=  \frac{4(\tm + \tt)}{\tt+1} (1-\frac{\gamma}{1-\gamma})^2 \geq 0    
 \end{align*}
-Thus, from Lemma \ref{lem:bust-necessary}, if $\gamma < \frac{1}{2}$, there exist a (unique) bust equilibrium at $\delta = \frac{\gamma}{1 - \gamma}$.
+Thus, from Lemma \ref{lem:bust-necessary}, if $\gamma < \frac{1}{2}$, there exists a unique bust equilibrium at $\delta = \frac{\gamma}{1 - \gamma}$.
 
 \textbf{Case 3. $\kappa \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$.} For $g(\delta) > 0$, it must be that  
 \begin{align*}
@@ -273,9 +263,9 @@ Here $f'(0) > 0$ and $f'(1) = \frac{1+\gamma}{2} (2 - \kappa - \kappa \tm ) < 0$
 %     % &\left(1-\frac{1}{2} K \left(\frac{1}{9} (\tm+T) \left(\sqrt{\frac{G^2 (K (M+4 T-3)+6)-4 G K (M+T)+K (4 M+T+3)-6}{(G-1)^2 K (M+T)}}+\frac{2-G}{G-1}\right)^2-T+1\right) \right)
 % \end{align*}
 
-Thus, if $\delta_0 \leq \delta_+$, since $f(0) < 0$ and $f(\delta_0) <0$, $f(\delta) < 0$ for all $\delta < \delta_0$, and hence there is no bust equilibrium. Similarly, if $\delta_0 > \delta_+$ and $f(\delta_+) < 0$, then there is no equilibrium. On the other hand, if $\delta_0 > \delta_+$ and $f(\delta_+) > 0$, then there exists two solutions $\delta_1$ and $\delta_2$ in the interval $[0, \delta_0]$ with $f(\delta_i) = 0$ for $i =1,2$. Both these solutions correspond to a bust equilibrium. Finally, if $\delta_0 > \delta_+$ and $f(\delta_+) = 0$, then there exists a unique solution $\delta_+$ with $f(\delta_+) = 0$, again corresponding to a bust equilibrium.
+Thus, if $\delta_0 \leq \delta_+$, since $f(0) < 0$ and $f(\delta_0) <0$, $f(\delta) < 0$ for all $\delta < \delta_0$, and hence there is no bust equilibrium. Similarly, if $\delta_0 > \delta_+$ and $f(\delta_+) < 0$, then there is no bust equilibrium. On the other hand, if $\delta_0 > \delta_+$ and $f(\delta_+) > 0$, then there exist two solutions $\delta_1$ and $\delta_2$ in the interval $[0, \delta_0]$ with $f(\delta_i) = 0$ for $i =1,2$. Both these solutions correspond to a bust equilibrium. Finally, if $\delta_0 > \delta_+$ and $f(\delta_+) = 0$, then there exists a unique solution $\delta_+$ with $f(\delta_+) = 0$, again corresponding to a bust equilibrium.
 
-Through some algebra, it can be deduced that $\delta_0 \leq \delta_+$ if and only if $\gamma \geq \frac{1}{2}$. For $\gamma < \frac{1}{2}$, $f(\delta_+) > 0$ if and only if $\kappa < \frac{2 (\gamma-1) (\gamma+1)^3}{\gamma^4 (\tm+1)+\gamma^3 (-6 \tm-8 \tt+2)+12 \gamma^2 (\tm+\tt)-2 \gamma (4 \tm+3 \tt+1)+\tt-1} \leq \frac{2}{1-\tt} $. Denote by $M(\gamma, \tm, \tt) :=  \frac{2 (\gamma-1) (\gamma+1)^3}{\gamma^4 (\tm+1)+\gamma^3 (-6 \tm-8 \tt+2)+12 \gamma^2 (\tm+\tt)-2 \gamma (4 \tm+3 \tt+1)+\tt-1}$
+Some algebra shows that $\delta_0 \leq \delta_+$ if and only if $\gamma \geq \frac{1}{2}$. For $\gamma < \frac{1}{2}$, $f(\delta_+) > 0$ if and only if $\kappa < \frac{2 (\gamma-1) (\gamma+1)^3}{\gamma^4 (\tm+1)+\gamma^3 (-6 \tm-8 \tt+2)+12 \gamma^2 (\tm+\tt)-2 \gamma (4 \tm+3 \tt+1)+\tt-1} \leq \frac{2}{1-\tt} $. 
 
 Summarizing, there is no bust equilibrium if $\gamma \geq \frac{1}{2}$ or if $\gamma < \frac{1}{2}$ and $\kappa > M(\gamma, \tm, \tt)$; there is a unique bust equilibrium if $\gamma < \frac{1}{2}$ and $\kappa = M(\gamma, \tm, \tt)$; and there are two bust equilibria if $\gamma < \frac{1}{2}$ and $\kappa < M(\gamma, \tm, \tt)$.
 
@@ -284,28 +274,97 @@ Summarizing, there is no bust equilibrium if $\gamma \geq \frac{1}{2}$ or if $\g
     
 \end{proof}
 
-\section{Proofs for Section \ref{sec:generalization}}
+\section{Proofs for Section \ref{sec:generalizationPaper}}
 
 
 \subsection{Proof of Lemma \ref{lem:sign_equiv}}
 
-\TODO 
+\begin{proof} Given a signal structure $\Sigma= (S, \Sign, \prob_\true, \prob_\false)$, let $(\tilde{\alpha}, \tilde{s}) \sim \prob_{\sfrac{1}{2}}^\Sigma$. By the Doob--Dynkin lemma, there exists a Borel measurable $f : S \to [0,1]$ satisfying
+\begin{align*}
+    f(\tilde{s}) = \prob_{\sfrac{1}{2}}^\Sigma\left( \tilde{\alpha} = \true | \tilde{s}\right), \quad \text{$\prob_{\sfrac{1}{2}}^\Sigma$-a.s.}
+\end{align*}
+Let $\Sigma_f = ([0,1], \mathcal{B}[0,1], \hat{\prob}_\true, \hat{\prob}_\false)$ be the corresponding pushforward signal structure. The goal is to show that $\Sigma_f$ satisfies the three properties in the lemma statement. 
+
+In the following, for each $\mu \in [0,1]$, consider a coupling (denoted, with slight abuse of notation, as $\prob_{\mu}$) of random variables $(\tilde{\alpha}, \tilde{s}, \tilde{u})$ with $(\tilde{\alpha}, \tilde{s}) \sim \prob_\mu^\Sigma$ and $\tilde{u} = f(\tilde{s})$.  Note that, by definition, one has $(\tilde{\alpha}, \tilde{u}) \sim \prob_\mu^{\Sigma_f}$.  
 
 
 
-\subsection{Proof of Theorem \ref{thm:non-det-kappa}}
-The proof works in cases depending on $\ex{[\kappa]}$. Specifically, consider the cases $\ex{[\kappa]} \geq \frac{2}{1-\tt}$ and $\ex{[\kappa]} \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$.
+\noindent\textbf{Part (1).} Fix $\mu \in [0,1]$. It is first shown that, $\prob_{\mu}$-a.s., 
+\begin{align*}
+    \prob_{\mu}(\tilde{\alpha} = \true | \tilde{s}) &= f_\mu(\tilde{s}) \coloneq \frac{\mu f(\tilde{s})}{\mu f(\tilde{s}) + (1 - \mu) (1 - f(\tilde{s}))}. 
+\end{align*}
+To see this, let $\mathcal{F}_s$ denote the $\sigma$-algebra generated by $\tilde{s}$. For any set $B \in \mathcal{F}_s$, this yields:
+\begin{align*}
+    \expec_{\mu} \left[ \ind\{ \tilde{s} \in B\} f_{\mu}(\tilde{s})\right] &= \expec_{\mu} \left[ \ind\{ \tilde{\alpha} = \true, \tilde{s} \in B\} f_{\mu}(\tilde{s})\right] + \expec_{\mu} \left[ \ind\{ \tilde{\alpha} = \false,  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right]\\
+    &= \mu \expec_{\mu} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \true \right] + (1- \mu) \expec_{\mu} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \false \right]\\
+    &= \mu \expec_{\sfrac{1}{2}} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \true \right] + (1- \mu) \expec_{\sfrac{1}{2}} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \false \right]\\
+    &= 2\mu \cdot \prob_{\sfrac{1}{2}}(\tilde{\alpha} = \true) \cdot  \expec_{\sfrac{1}{2}} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \true \right]\\
+    &\quad + 2 (1- \mu) \cdot  \prob_{\sfrac{1}{2}}(\tilde{\alpha} = \false) \cdot \expec_{\sfrac{1}{2}} \left[\left. \ind\{  \tilde{s} \in B\} f_{\mu}(\tilde{s})\right| \tilde{\alpha} = \false \right]\\
+    &= 2\mu \expec_{\sfrac{1}{2}} \left[ \ind\{  \tilde{\alpha} = \true, \tilde{s} \in B\} f_{\mu}(\tilde{s})\right] + 2(1- \mu) \expec_{\sfrac{1}{2}} \left[ \ind\{  \tilde{\alpha} = \false, \tilde{s} \in B\} f_{\mu}(\tilde{s})\right]\\
+    &= 2\mu \expec_{\sfrac{1}{2}} \left[ \ind\{ \tilde{s} \in B\} f(\tilde{s}) f_{\mu}(\tilde{s})\right] + 2(1- \mu) \expec_{\sfrac{1}{2}} \left[ \ind\{ \tilde{s} \in B\} (1 - f(\tilde{s})) f_{\mu}(\tilde{s})\right]\\
+    &= 2 \expec_{\sfrac{1}{2}} \left[ \ind\{\tilde{s} \in B\} \left( \mu f(\tilde{s}) + (1 - \mu) (1 - f(\tilde{s}))\right) f_\mu(\tilde{s})\right]\\
+    &= 2 \mu \expec_{\sfrac{1}{2}} \left[ \ind\{\tilde{s} \in B\} f(\tilde{s})\right]\\
+    &= 2 \mu \prob_{\sfrac{1}{2}} \left(  \tilde{\alpha} = \true, \tilde{s} \in B\right)\\
+    &= \mu \prob_{\sfrac{1}{2}} \left(  \tilde{s} \in B |  \tilde{\alpha} = \true \right)\\
+    &= \prob_{\mu} \left( \tilde{\alpha} = \true,   \tilde{s} \in B \right).
+\end{align*}
+Here, the third and the final equations follow from the definition of the signal structure, the sixth and eighth use the definition of $f$, and the seventh uses the definition of $f_\mu$. Since these equalities hold for all sets $B \in \mathcal{F}_s$, it follows that, $\prob_{\mu}$-almost surely,  $f_\mu(\tilde{s}) = \prob_{\mu}(\tilde{\alpha} = \true | \tilde{s})$. 
 
-\begin{proof}{Proof}
-\textbf{Case 1:} $\ex{[\kappa]} > \frac{2}{1-\tt}$. 
+Next, let $\mathcal{F}_u$ be the $\sigma$-algebra generated by $\tilde{u}$. Note that, since $\tilde{u} = f(\tilde{s})$, (1) $\mathcal{F}_u \subseteq \mathcal{F}_s$; and (2) $f_\mu(\tilde{s})$ is $\mathcal{F}_u$-measurable. Thus, for any $H \in \mathcal{F}_u$,
+\begin{align*}
+     \prob_{\mu}\left( \tilde{\alpha} = \true , \tilde{u} \in H\right) &= \expec_{\mu} \left[ \ind\{ \tilde{\alpha} = \true , \tilde{u} \in H \} \right] \\
+     &= \expec_{\mu} \left[ \expec_{\mu} \left[ \ind\{ \tilde{\alpha} = \true , \tilde{u} \in H \} | \tilde{s} \right] \right]\\
+     &= \expec_{\mu} \left[  \ind\{ \tilde{u} \in H\} \expec_{\mu} \left[ \ind\{ \tilde{\alpha} = \true \} | \tilde{s} \right] \right]\\
+     &= \expec_{\mu} \left[  \ind\{ \tilde{u} \in H\} f_\mu(\tilde{s}) \right].
+\end{align*}
+Here, the second equality is the tower property of conditional expectation, the third equality follows from the fact that $\mathcal{F}_u \subseteq \mathcal{F}_s$, and the final equality uses the definition of $f_\mu$. Since $f_\mu(\tilde{s})$ is $\mathcal{F}_u$-measurable, and because the above equality holds for all $H \in \mathcal{F}_u$, it follows from the definition of conditional expectation that 
+\begin{align*}
+    f_\mu(\tilde{s}) = \prob_{\mu}(\tilde{\alpha} = \true | \tilde{u}), \quad \text{$\prob_{\mu}$-a.s.}    
+\end{align*}
+Hence, for any $\mu \in [0,1]$, $\prob_{\mu}(\tilde{\alpha} = \true | \tilde{s}) = \prob_{\mu}(\tilde{\alpha} = \true | \tilde{u})$. This, along with the fact that $\tilde{u} = f(\tilde{s})$, yields the first part of the lemma statement. 
 
-By Equation \eqref{eq:share-probabilities}, $\beta^\true(\delta) \geq \beta^\false(\delta) \geq \frac{1-\tt}{2}$ for all $\delta \in [0,1]$, and hence $\ex{[\kappa]} \beta^\false(\delta) > 1$. In turn, this implies that for all $\delta \in [0,1]$, there exists positive solutions $q^\alpha(\delta)$ for $\alpha \in \{ \false, \true\}$ to \eqref{eq:viral-prob}. Thus, by \eqref{eq:proportion-true}, $\Pi(\delta) = \Phi(\beta^\false(\delta), \beta^\true(\delta)) = \frac{p q^\true(\delta) }{p q^\true(\delta) + (1-p)q^\false(\delta)}$ for all $\delta \in [0,1]$. Furthermore, it is straightforward to show that $q^\alpha(\delta)$ is continuous in $\delta$ for $\alpha \in \{\true, \false\}$. Thus, $\Pi(\delta)$ is continuous, and furthermore, $\Pi(0) \geq 0$ and $\Pi(1) \leq 1$. Hence, by the intermediate value theorem, there exists a $\delta^* \in [0,1]$ such that $\Pi(\delta^*) = \delta^*$, and thus corresponds to an equilibrium. That this is a boom equilibrium follows from the fact that $\ex{[\kappa]} \beta^\false(\delta^*) >1$.
 
-\textbf{Case 2:} $\ex{[\kappa]} \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$ 
 
-Let $r^\alpha := 1-q^\alpha$ and define $\phi(r) := \sum_{k=0}^\infty \pi_k (r^\alpha)^k $ as the probability generating function of $r$.
+\noindent\textbf{Part (2).} By Part (1), $\prob_{\sfrac{1}{2}}$-almost surely, 
+\begin{align*}
+    \prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \true | \tilde{u}\right) &= f_{\sfrac{1}{2}}(\tilde{s}) = f(\tilde{s}) = \tilde{u}.
+\end{align*}
+\noindent\textbf{Part (3).}
+\begin{align*}
+    \prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \true, \tilde{u} \geq u\right) &= \expec_{\sfrac{1}{2}} \left[ \ind\{\tilde{\alpha} = \true, \tilde{u} \geq u \} \right]\\
+    &= \expec_{\sfrac{1}{2}} \left[ \prob_{\sfrac{1}{2}} \left( \tilde{\alpha} = \true | \tilde{u} \right) \ind\{ \tilde{u} \geq u \} \right]\\
+    &= \expec_{\sfrac{1}{2}} \left[ \tilde{u}  \ind\{ \tilde{u} \geq u \} \right]\\
+    &\geq \expec_{\sfrac{1}{2}} \left[ \tilde{u} \right] \expec_{\sfrac{1}{2}}\left[ \ind\{ \tilde{u} \geq u \} \right]\\
+    &= \frac{1}{2} \left(\prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \true, \tilde{u} \geq u\right) + \prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \false, \tilde{u} \geq u\right)  \right)
+\end{align*}
+Here, the third equality follows from Part (2), the inequality follows from Chebyshev's association inequality, since $u' \mapsto u'$ and $u' \mapsto \ind\{u' \geq u\}$ are both nondecreasing, and the final equality follows from the fact that $\expec_{\sfrac{1}{2}}[ \tilde{u} ] = \prob_{\sfrac{1}{2}} (\tilde{\alpha} = \true) = \frac{1}{2}$. 
 
-From the boom-equilbrium equation written in terms of $r$, expand the right-hand side. 
+Hence,
+\begin{align*}
+    \prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \true, \tilde{u} \geq u\right) &\geq \prob_{\sfrac{1}{2}}\left( \tilde{\alpha} = \false, \tilde{u} \geq u\right).
+\end{align*}
+Upon dividing by $\prob_{\sfrac{1}{2}}(\tilde{\alpha} = \true) = \prob_{\sfrac{1}{2}}(\tilde{\alpha} = \false) = \frac{1}{2}$, for almost all $u$, 
+\begin{align*}
+    \hat{\prob}_{\true}\left(\tilde{u} \geq u\right) &\geq \hat{\prob}_{\false}\left( \tilde{u} \geq u\right).
+\end{align*}
+Therefore, $\hat{\prob}_{\true}$ first-order stochastically dominates $\hat{\prob}_{\false}$.
+
+\end{proof}
+
+
+\subsection{Proof of Theorem \ref{thm:non-det-kappa}}\label{proof:non-det-kappa}
+The proof works in cases depending on $\ex{\kappa}$. Specifically, consider the cases $\ex{\kappa} \geq \frac{2}{1-\tt}$ and $\ex{\kappa} \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$.
+
+\begin{proof}
+\textbf{Case 1:} $\ex{\kappa} > \frac{2}{1-\tt}$. 
+
+By Equation \eqref{eq:share-probabilities}, $\beta^\true(\delta) \geq \beta^\false(\delta) \geq \frac{1-\tt}{2}$ for all $\delta \in [0,1]$, and hence $\ex{\kappa} \beta^\false(\delta) > 1$. In turn, this implies that for all $\delta \in [0,1]$, there exist positive solutions $q^\alpha(\delta)$ for $\alpha \in \{ \false, \true\}$ to \eqref{eq:viral-prob}. Thus, by \eqref{eq:proportion-true}, $\Pi(\delta) = \Phi(\beta^\false(\delta), \beta^\true(\delta)) = \frac{p q^\true(\delta) }{p q^\true(\delta) + (1-p)q^\false(\delta)}$ for all $\delta \in [0,1]$. Furthermore, it is straightforward to show that $q^\alpha(\delta)$ is continuous in $\delta$ for $\alpha \in \{\true, \false\}$. Thus, $\Pi(\delta)$ is continuous, and furthermore, $\Pi(0) \geq 0$ and $\Pi(1) \leq 1$. Hence, by the intermediate value theorem, there exists a $\delta^* \in [0,1]$ such that $\Pi(\delta^*) = \delta^*$, which corresponds to an equilibrium. That this is a boom equilibrium follows from the fact that $\ex{\kappa} \beta^\false(\delta^*) >1$.
+
+\textbf{Case 2:} $\ex{\kappa} \in (\frac{2}{1+\tm}, \frac{2}{1-\tt})$ 
+
+Let $r^\alpha := 1-q^\alpha$ and define $\phi(r) := \sum_{k=0}^\infty \pi_k (r^\alpha)^k $ as the probability generating function of $\kappa$, evaluated at $r$.
+
+From the boom-equilibrium equation written in terms of $r$, expand the right-hand side. 
 \begin{align*}
     r^\alpha &= 1-\beta^\alpha + \beta^\alpha \phi(r) \\
     r^\alpha &=  1 - \beta^\alpha + \beta^\alpha\left( \phi(1) + \phi'(1) (r^\alpha-1) +\phi''(1) \frac{(r^\alpha-1)^2}{2} + O((r^\alpha-1)^3) \right)  \\
@@ -323,43 +382,41 @@ Thus,
     \frac{q^\alpha}{1 - \phi(r)} = \beta^\alpha 
 \end{equation}
 
-Let $H(x) \defeq \frac{x}{1 - \phi(1-x)}$ for $x \in (0,1)$, and let $H(0) = \lim_{x \downarrow 0} = \frac{1}{\ex{[\kappa]}}$. Then, H is continuous on $[0,1]$, with $H'(x) = \frac{1 -\phi(1-x) - \phi'(1-x)x }{(1-\phi(1-x))^2}$, So, for $\kappa \neq 1$, H is invertible. Thus,
+Let $H(x) \defeq \frac{x}{1 - \phi(1-x)}$ for $x \in (0,1)$, and let $H(0) = \lim_{x \downarrow 0} H(x) = \frac{1}{\ex{\kappa}}$. Then, $H$ is continuous on $[0,1]$, with $H'(x) = \frac{1 -\phi(1-x) - \phi'(1-x)x }{(1-\phi(1-x))^2}$. So, for $\ex{\kappa} \neq 1$, $H$ is invertible. Thus,
 \begin{equation}
     q^\alpha = H^{-1} (\beta^\alpha) \defeq G(\beta^\alpha)
 \end{equation}
 
-From here, select a small $\epsilon>0$ and take $\overline{\delta} := \sqrt{\frac{2}{\ex{[\kappa]} (\tt + \tm)} - \frac{1-\tt}{\tt + \tm} + \epsilon}$.  This yields
+From here, select a small $\epsilon>0$ and take $\overline{\delta} := \sqrt{\frac{2}{\ex{\kappa} (\tt + \tm)} - \frac{1-\tt}{\tt + \tm} + \epsilon}$.  This yields
 \begin{align*}
-    \beta^\false(\bar{\delta}) &= \frac{1}{2} \left((1-\tt) + (\tt + \tm ) \bar{\delta}^2 \right) = \frac{1}{\ex{[\kappa]}} + \epsilon \\
+    \beta^\false(\bar{\delta}) &= \frac{1}{2} \left((1-\tt) + (\tt + \tm ) \bar{\delta}^2 \right) = \frac{1}{\ex{\kappa}} + \epsilon \\
     \beta^\true(\bar{\delta}) &=  \frac{1}{2} \left((1-\tt) + (\tt + \tm ) (1 - (1-\bar{\delta})^2) \right) \\
-    &> 1 - \tt + (\tt + \tm ) \delta - \frac{1}{\ex{[\kappa]}} \eqdef h(\ex{[\kappa]}) 
+    &> 1 - \tt + (\tt + \tm ) \bar{\delta} - \frac{1}{\ex{\kappa}} \eqdef h(\ex{\kappa}) 
 \end{align*}
 
-This implies that $\beta^\false(\overline{\delta}) \ex{[\kappa]} = 1 + \epsilon \ex{[\kappa]}$.
+This implies that $\beta^\false(\overline{\delta}) \ex{\kappa} = 1 + \epsilon \ex{\kappa}$.
 Hence,
 \begin{align*}
-    q^\false (\overline{\delta}) &= G(\frac{1}{\ex{[\kappa]}} + \epsilon) \\
-    &= G(\frac{1}{\ex{[\kappa]}})   + \epsilon G'(\frac{1}{\ex{[\kappa]}}) + O(\epsilon^2) 
+    q^\false (\overline{\delta}) &= G(\frac{1}{\ex{\kappa}} + \epsilon) \\
+    &= G(\frac{1}{\ex{\kappa}})   + \epsilon G'(\frac{1}{\ex{\kappa}}) + O(\epsilon^2) 
 \end{align*}
 
-Since $H(0) = \frac{1}{\ex{[\kappa]}}$, $G(\ex{[\kappa]}) = 0$. Furthermore, $G'(\ex{[\kappa]}) = \frac{1}{H'(0)}$. 
+Since $H(0) = \frac{1}{\ex{\kappa}}$, $G(\ex{\kappa}) = 0$. Furthermore, $G'(\ex{\kappa}) = \frac{1}{H'(0)}$. 
 
 % \ercomment{
 % [Written loosely] the first derivative of the numerator is $\phi''(1-x)x $ and the 2nd is $\phi'''(1-x) x + \phi''(1-x) $. At $x=0$, $\phi''(1) $.
 % For the denomator, $2 (1- \phi(1-x)) \phi'(1-x)$ and the 2nd is $2 \phi'(1-x)^2 + 2 (1-\phi(1-x)) \phi''(1-x)$. At $x=0$, $2\phi'(1)^2$
 
 % This yields that $q^\false = \frac{2 \phi'(1)^2 }{\phi''(1)} \epsilon + O(\epsilon^2)$. 
-% Letting $\underline{q} $ be the value of $q$ when $\beta = h(\ex{[\kappa]})$, $q^T > \underline{q} > 0$ for all $\epsilon$. }
+% Letting $\underline{q} $ be the value of $q$ when $\beta = h(\ex{\kappa})$, $q^T > \underline{q} > 0$ for all $\epsilon$. }
 This yields: 
 \begin{align*}
-    \Pi(\overline{\delta}) &= \frac{pq^T (\overline{\delta})}{pq^T \overline{\delta} + (1-p) q^F (\overline{\delta})} \\
-    &> \frac{p \underline{q}}{p \underline{q} + (1-p) \frac{2\phi'(1)^2}{\phi''(1)} \cdot \epsilon \ex{[\kappa]}  + O(\epsilon^2) } \\ 
-    &= 1 - \frac{2\phi'(1)^2}{\phi''(1) p \underline{q}}   \epsilon \ex{[\kappa]}  + O(\epsilon^2) 
+    \Pi(\overline{\delta}) &= \frac{pq^\true (\overline{\delta})}{pq^\true (\overline{\delta}) + (1-p) q^\false (\overline{\delta})} \\
+    &> \frac{p \underline{q}}{p \underline{q} + (1-p) \frac{2\phi'(1)^2}{\phi''(1)} \cdot \epsilon \ex{\kappa}  + O(\epsilon^2) } \\ 
+    &= 1 - \frac{2\phi'(1)^2}{\phi''(1) p \underline{q}}   \epsilon \ex{\kappa}  + O(\epsilon^2) 
 \end{align*}
 Thus, by choosing a small enough $\epsilon >0$, $\Pi(\bar{\delta}) = 1 - O(\epsilon) > \bar{\delta}$. Moreover, $\beta^\alpha(\delta)  \geq \beta^\alpha(\bar{\delta})$ for all $\delta \in [\bar{\delta}, 1]$ and for each  $\alpha \in \{\true, \false\}$, implying that $q^\alpha(\delta)$ is well-defined, continuous and positive over $\delta \in [\bar{\delta}, 1]$. Thus, $\Pi(\delta)$ is continuous over $[\bar{\delta}, 1]$. Since $\Pi(1) \leq 1$ and $\Pi(\bar{\delta}) > \bar{\delta}$, there exists a $\delta \in [\bar{\delta}, 1]$ with $\Pi(\delta)  = \delta$, thereby constituting a boom equilibrium.
 
-
-Thus, by choosing a small enough $\epsilon >0$, $\Pi(\bar{\delta}) = 1 - O(\epsilon) > \bar{\delta}$. Moreover, $\beta^\alpha(\delta)  \geq \beta^\alpha(\bar{\delta})$ for all $\delta \in [\bar{\delta}, 1]$ and for each  $\alpha \in \{\true, \false\}$, implying that $q^\alpha(\delta)$ is well-defined, continuous and positive over $\delta \in [\bar{\delta}, 1]$. Thus, $\Pi(\delta)$ is continuous over $[\bar{\delta}, 1]$. Since $\Pi(1) \leq 1$ and $\Pi(\bar{\delta}) > \bar{\delta}$, there exists a $\delta \in [\bar{\delta}, 1]$ with $\Pi(\delta)  = \delta$, thereby constituting a boom equilibrium.
 
 
 \end{proof}

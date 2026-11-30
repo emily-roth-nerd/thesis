@@ -1,8 +1,7 @@
-\chapter{Omitted Proofs for chapter 4}
+\chapter{Proofs for Chapter \ref{ch:03_fun_with}}\label{app:parts}
 
 % Pricing appendix, Chapter 3 proofs (proposed v3, 2026-11-24).
 % Based on the Ch. 3 part of chapters/A-pricing-proofs.tex (old lines 1-18 and 277-540), reordered to follow the chapter.
-roof or setup paragraph that is new or substantially rewritten.
 % Unmarked: the prop:partial_info proof (unchanged) and the commented-out NP reduction (unchanged, kept for reference).
 % Removed: the duplicate 'Alternate proof of optimal partitioned price', the empty 'Lemma for k-level profit' heading,
 % and superseded commented-out drafts (still in git history).
@@ -52,21 +51,21 @@ This is a random variable, since $B_\mathcal{F}$ is random. The vector $\tb{v}$ 
 \begin{proof}
     By \cref{lem:regret_identity}, $\Pi^* - \Pi(\tb{p}_n) = \frac{1}{4}\norm{\tb{p}_n - \tb{p}^*}_{S_\mathcal{F}}^2$. Taking expectations and dividing by $\ex{\Pi^*}$ shows that the fractional regret is $\frac{1}{4}\ex{\norm{\tb{p}_n - \tb{p}^*}_{S_\mathcal{F}}^2}/\ex{\Pi^*}$, which proves the theorem.
 
-    For the corollary, $\tb{p}_0 - \tb{p}^* = -\frac{a-c}{2}\tb{v}$ with $\tb{v} = S_\mathcal{F}^{-1}(\bgen - \bgen^T)\one$, so the regret of uniform pricing is $\frac{{(a-c)}^2}{16}\tb{v}^T c$.  Writing $\Pi^* = \Pi(\tb{p}_0) + Reg(\tb{p}_0)$ the fractional regret is proportional to $\frac{ Reg(\tb{p}_0) }{\Pi(\tb{p}_0) + Reg(\tb{p}_0)}$. If the fractional regret is going to zero then it must be the case that: 
+    For the corollary, $\tb{p}_0 - \tb{p}^* = -\frac{a-c}{2}\tb{v}$ with $\tb{v} = S_\mathcal{F}^{-1}(\bgen - \bgen^T)\one$, so the regret of uniform pricing is $\frac{{(a-c)}^2}{16}\tb{v}^T c$.  Writing $\Pi^* = \Pi(\tb{p}_0) + \mathrm{Reg}(\tb{p}_0)$, the fractional regret is proportional to $\frac{ \mathrm{Reg}(\tb{p}_0) }{\Pi(\tb{p}_0) + \mathrm{Reg}(\tb{p}_0)}$. If the fractional regret goes to zero, then 
         \begin{align} 
-            \frac{ Reg(\tb{p}_0)}{\Pi(\tb{p}_0)}  &= \frac{ (a-c)^2}{16} \frac{\tb{v}^T \bgen \tb{v} }{ \frac{(a-c)^2}{8} \one^T \bgen \one } \\ 
+            \frac{ \mathrm{Reg}(\tb{p}_0)}{\Pi(\tb{p}_0)}  &= \frac{ (a-c)^2}{16} \frac{\tb{v}^T \bgen \tb{v} }{ \frac{(a-c)^2}{8} \one^T \bgen \one } \\ 
             &= \frac{1}{2} \frac{ \tb{y}^T \bgen^{-1} \tb{y}} {  \one^T \bgen \one }
             \to 0
         \end{align}
 
-    Where $\tb{y} = \left( \bgen - \bgen^T\right) \one$ 
+    where $\tb{y} = \left( \bgen - \bgen^T\right) \one$. 
 \end{proof}
 
 \section{Proofs for Section \ref{sec:klevel}}
 
 \subsection{Proof of Theorem \ref{thm:noisy-regret}}\label{proof:noisy-regret}
 \begin{proof}
-    Write $\bar B \defeq \ex{\Bkalpha}$, $\bar S \defeq \bar B + \bar B^T = \ex{S(\alpha)}$, and $\bar{\tb{u}} \defeq R\bar B\one = \ex{\tb{u}(\alpha,R)}$, so that $\Pi(\alpha,\tb{p}) = \frac{1}{2}{(\tb{p} - c\one)}^T\bar B(a\one - \tb{p})$ and $\pricealpha$ be the optimal price under the group constraints defined by $R^T$. The proof combines two lemmas. The first gives the profit of the optimal $k$-level price for a fixed partition, and the second characterizes the loss of profit due to uncertainty.
+    Write $\bar B \defeq \ex{\Bkalpha}$, $\bar S \defeq \bar B + \bar B^T = \ex{S(\alpha)}$, and $\bar{\tb{u}} \defeq R\bar B\one = \ex{\tb{u}(\alpha,R)}$, so that $\Pi(\alpha,\tb{p}) = \frac{1}{2}{(\tb{p} - c\one)}^T\bar B(a\one - \tb{p})$ and let $\pricealpha$ be the optimal price under the group constraints defined by $R^T$. The proof combines two lemmas. The first gives the profit of the optimal $k$-level price for a fixed partition, and the second characterizes the loss of profit due to uncertainty.
     \begin{lemma}\label{lem:klevel-profit}
         For any $\bar B$ with positive definite symmetric part and any partition $R$, the optimal $k$-level profit is
         \[ \max_{\theta\in\mathbb{R}^k} \frac{1}{2}{(R^T\theta - c\one)}^T \bar B (a\one - R^T\theta) = \frac{{(a-c)}^2}{4}\, \bar{\tb{u}}^T {\left( R \bar S R^T\right)}^{-1} \bar{\tb{u}}, \]
@@ -113,21 +112,21 @@ Write $K \defeq RSR^T$ and $\proj{R}{S} = R^T K^{-1} R S$. If $R' < R$ ($R'$ is 
 
 \subsection{Proof of Theorem \ref{thm:refinement}}\label{proof:refinement}
 \begin{proof}
-    \emph{Monotonicity.} Every feasible under $R'$ has the form $R'^T\theta' = R^T(C\theta')$, so it is also feasible under $R$. Since $\pricezero$ maximizes $\Pi(0,\cdot)$ over the larger set, $\Pi(0,\pricezeroprime) \leq \Pi(0,\pricezero)$.
+    \emph{Monotonicity.} Every feasible price under $R'$ has the form $R'^T\theta' = R^T(C\theta')$, so it is also feasible under $R$. Since $\pricezero$ maximizes $\Pi(0,\cdot)$ over the larger set, $\Pi(0,\pricezeroprime) \leq \Pi(0,\pricezero)$.
 
-    \emph{Merging of two blocks} We may write the profit using prices $R^T \theta$ as $\Pi(R^T\theta) = const +  \theta R^T (aB + cB^T)\one - \frac{1}{2 }\theta^T R^T S R^T \theta$. If we merge groups $i,j$ we are in the lens of optimization adding the constraint that $\tb{e}_{i,j}^T \theta = 0$. The new stationary conditiion is that:
+    \emph{Merging two blocks.} At prices $R^T \theta$, the profit can be written as $\Pi(R^T\theta) = const +  \theta R^T (aB + cB^T)\one - \frac{1}{2 }\theta^T R^T S R^T \theta$. Merging blocks $i$ and $j$ adds the constraint $\tb{e}_{i,j}^T \theta = 0$. The new stationarity condition is
     \begin{align*}
         R^T \tb{v} -  R^T S R \theta' - \mu \tb{e}_{i,j} &= 0 \\
         \theta' &=  (RSR^T)^{-1} \left( R^T \tb{v} - \mu \tb{e}_{i,j} \right)\\
         \theta' -\theta  &= - \mu (RSR^T)^{-1} \tb{e}_{i,j}
     \end{align*}
 
-    We also get with the constraint that $\tb{e}_{i,j} = 0 \to \mu = \frac{\theta_i - \theta_j}{\tb{e}_{i,j}^T (R SR^T)^{-1} \tb{e}_{i,j}}$. 
+    The constraint $\tb{e}_{i,j}^T \theta' = 0$ then gives $\mu = \frac{\theta_i - \theta_j}{\tb{e}_{i,j}^T (R SR^T)^{-1} \tb{e}_{i,j}}$. 
     Therefore the change in profit is given by: 
     \begin{align*}
         \Pi(\pricezero) - \Pi(\pricezeroprime) &= \frac{1}{2} \| \pricezero - \pricezeroprime \|_S^2 \\
         &= \frac{1}{2} \left(  \frac{\theta_i - \theta_j}{\tb{e}_{i,j}^T (R SR^T)^{-1} \tb{e}_{i,j}} R^T (RSR^T)^{-1} \tb{e}_{i,j}  \right)^T S  \\
-        &* \left(  \frac{\theta_i - \theta_j}{\tb{e}_{i,j}^T (R SR^T)^{-1} \tb{e}_{i,j}} R^T (RSR^T)^{-1} \tb{e}_{i,j}  \right) \\
+        &\cdot \left(  \frac{\theta_i - \theta_j}{\tb{e}_{i,j}^T (R SR^T)^{-1} \tb{e}_{i,j}} R^T (RSR^T)^{-1} \tb{e}_{i,j}  \right) \\
         &= \frac{1}{2} \frac{(\theta_i -\theta_j)^2 }{\tb{e}_{i,j} (RSR^T)^{-1} \tb{e}_{ij}}
     \end{align*}
 
@@ -153,7 +152,7 @@ Write $K \defeq RSR^T$ and $\proj{R}{S} = R^T K^{-1} R S$. If $R' < R$ ($R'$ is 
     The first corollary follows from \cref{prop:nesting_parts}: $\pricezeroprime = \proj{R'}{S}\tb{p}^* = \proj{R'}{S}\proj{R}{S}\tb{p}^* = \proj{R'}{S}\pricezero$.
 
     
-    For the second corollary, letting $\tb{v} = (aB+cB^T)\one$ 
+    For the second corollary, let $\tb{v} = (aB+cB^T)\one$. Then 
     \begin{align*}
         (\tb{p}^* - \pricezero)^T S ( \pricezero - \pricezeroprime) &= \tb{v}^T S^{-1} ( I - \proj{R}{S})^T S ( \proj{R}{S} - \proj{R'}{S}) \tb{p}^* \\
         &= \tb{v}^T R'^T (R' S R'^T)^{-1} \tb{v} \\
@@ -174,49 +173,56 @@ Write $K \defeq RSR^T$ and $\proj{R}{S} = R^T K^{-1} R S$. If $R' < R$ ($R'$ is 
 \begin{proof}
     At $\alpha = 1$, $H(1) = N$ which has i.i.d.\ entries, so $N$ and $N^T$ have the same distribution. Then $\ex{B(1)} = \ex{(I - \gamma N)^{-1}} = \ex{{(I - \gamma N^T)}^{-1}} = {\ex{B(1)}}^T$ is symmetric. By \cref{prop-info-price}, the optimal price is then $\tb{p}^* = \frac{a+c}{2}\one$, which is available under every partition, including $R = \one^T$. So uniform pricing is optimal in the $k$-level problem (\cref{def:klevel}).
 
-    The same conclusion holds for a merchant who charges $\pricezero$. By \cref{lem:regret_identity}, $\Pi(1,\pricezero) = \Pi(1,\tb{p}^*) - \frac{1}{4}\norm{\pricezero - \frac{a+c}{2}\one}_{\ex{S(1)}}^2$, which is maximized exactly when $\pricezero$ is uniform. This is when $R=\one^T$ which makes $\tb{p}(0,\one^T) = \frac{a+c}{2} \one $. 
+    The same conclusion holds for a merchant who charges $\pricezero$. By \cref{lem:regret_identity}, $\Pi(1,\pricezero) = \Pi(1,\tb{p}^*) - \frac{1}{4}\norm{\pricezero - \frac{a+c}{2}\one}_{\ex{S(1)}}^2$, which is maximized exactly when $\pricezero$ is uniform. This holds when $R=\one^T$, for which $\tb{p}(0,\one^T) = \frac{a+c}{2} \one $. 
 \end{proof}
 
-\subsection{Proof of Proposition \ref{prop:monotone_refine}}\label{proof:monotone_refine}
-\begin{proof}
-    \TODO{Check}
-    Throughout, $G$ (and hence $n$) is fixed, and constants $c_G, C_G > 0$ may depend on $G$ but not on $\rho$ or $\alpha$. Let $\mathbf{w} \defeq (G - G^T)\one$, $Q_R \defeq R^T{(RR^T)}^{-1}R$ (the Euclidean projection onto block-constant vectors), $\bar B_\alpha \defeq \ex{\Bkalpha}$, and $\bar S_\alpha \defeq \bar B_\alpha + \bar B_\alpha^T$. By \cref{lem:proj_price} applied to $\bar B_\alpha$, $\pricealpha = \proj{R}{\bar S_\alpha}\tb{p}^*_\alpha$, where $\tb{p}^*_\alpha$ is the optimal price for $\bar B_\alpha$.
+% \subsection{Proof of Proposition \ref{prop:monotone_refine}}\label{proof:monotone_refine}
+% \begin{proof}
+%     \TODO{Check}
+%     Throughout, $G$ (and hence $n$) is fixed, and constants $c_G, C_G > 0$ may depend on $G$ but not on $\rho$ or $\alpha$. Let $\mathbf{w} \defeq (G - G^T)\one$, $Q_R \defeq R^T{(RR^T)}^{-1}R$ (the Euclidean projection onto block-constant vectors), $\bar B_\alpha \defeq \ex{\Bkalpha}$, and $\bar S_\alpha \defeq \bar B_\alpha + \bar B_\alpha^T$. By \cref{lem:proj_price} applied to $\bar B_\alpha$, $\pricealpha = \proj{R}{\bar S_\alpha}\tb{p}^*_\alpha$, where $\tb{p}^*_\alpha$ is the optimal price for $\bar B_\alpha$.
 
-    \emph{Step 1: first-order price error.} Expanding $\Bkalpha = I + \gamma_\alpha H(\alpha) + O(\rho^2)$,
-    \[ \bar B_\alpha - \bar B_\alpha^T = (1-\alpha)\ex{\gamma_\alpha}(G - G^T) + \alpha\left(\ex{\gamma_\alpha N} - \ex{\gamma_\alpha N^T}\right) + O(\rho^2). \]
-    Since $N$ and $N^T$ have the same distribution and $\|H(\alpha)+H(\alpha)^T\|$ is invariant under $N \mapsto N^T$, the middle term vanishes. Let $\sigma_\alpha \defeq (1-\alpha)\ex{\gamma_\alpha}$, so $\sigma_0 = \gamma$. Using $\bar S_\alpha = 2I + O(\rho)$ in \cref{prop-info-price}, $\tb{p}^*_\alpha = \frac{a+c}{2}\one + \frac{a-c}{4}\sigma_\alpha \mathbf{w} + O(\rho^2)$. Also $\proj{R}{\bar S_\alpha} = Q_R + O(\rho)$ and $\proj{R}{\bar S_\alpha}\one = \one$, so
-    \[ \delta\tb{p}(\alpha,R) = \pricealpha - \pricezero = -\frac{a-c}{4}\kappa_\alpha\, Q_R\mathbf{w} + \mathbf{r}_\alpha, \qquad \kappa_\alpha \defeq \gamma - \sigma_\alpha, \]
-    where $\mathbf{r}_\alpha$ collects the terms of order $\rho^2$ and higher. These terms are Lipschitz in $\alpha$ with constant $O(\rho^2)$ and vanish at $\alpha = 0$, so $\|\mathbf{r}_\alpha\| \leq C_G\, \alpha\rho^2$.
+%     \emph{Step 1: first-order price error.} Expanding $\Bkalpha = I + \gamma_\alpha H(\alpha) + O(\rho^2)$,
+%     \[ \bar B_\alpha - \bar B_\alpha^T = (1-\alpha)\ex{\gamma_\alpha}(G - G^T) + \alpha\left(\ex{\gamma_\alpha N} - \ex{\gamma_\alpha N^T}\right) + O(\rho^2). \]
+%     Since $N$ and $N^T$ have the same distribution and $\|H(\alpha)+H(\alpha)^T\|$ is invariant under $N \mapsto N^T$, the middle term vanishes. Let $\sigma_\alpha \defeq (1-\alpha)\ex{\gamma_\alpha}$, so $\sigma_0 = \gamma$. Using $\bar S_\alpha = 2I + O(\rho)$ in \cref{prop-info-price}, $\tb{p}^*_\alpha = \frac{a+c}{2}\one + \frac{a-c}{4}\sigma_\alpha \mathbf{w} + O(\rho^2)$. Also $\proj{R}{\bar S_\alpha} = Q_R + O(\rho)$ and $\proj{R}{\bar S_\alpha}\one = \one$, so
+%     \[ \delta\tb{p}(\alpha,R) = \pricealpha - \pricezero = -\frac{a-c}{4}\kappa_\alpha\, Q_R\mathbf{w} + \mathbf{r}_\alpha, \qquad \kappa_\alpha \defeq \gamma - \sigma_\alpha, \]
+%     where $\mathbf{r}_\alpha$ collects the terms of order $\rho^2$ and higher. These terms are Lipschitz in $\alpha$ with constant $O(\rho^2)$ and vanish at $\alpha = 0$, so $\|\mathbf{r}_\alpha\| \leq C_G\, \alpha\rho^2$.
 
-    \emph{Step 2: size of $\kappa_\alpha$.} Let $\lambda = \|G+G^T\|$, $\nu = \|N+N^T\|$, and let $\mathbf{x}$ be the nonnegative unit leading eigenvector of $G+G^T$. Then
-    \[ (1-\alpha)\lambda + \alpha\, \mathbf{x}^T(N+N^T)\mathbf{x} \leq \|H(\alpha)+H(\alpha)^T\| \leq (1-\alpha)\lambda + \alpha\nu. \]
-    Substituting into $\kappa_\alpha = 2\rho\,\ex{\frac{1}{\lambda} - \frac{1-\alpha}{\|H(\alpha)+H(\alpha)^T\|}}$ gives $c_G\,\alpha\rho \leq \kappa_\alpha \leq C_G\,\alpha\rho$. The lower bound holds because $\mathbf{x}^T(N+N^T)\mathbf{x} > 0$ with positive probability.
+%     \emph{Step 2: size of $\kappa_\alpha$.} Let $\lambda = \|G+G^T\|$, $\nu = \|N+N^T\|$, and let $\mathbf{x}$ be the nonnegative unit leading eigenvector of $G+G^T$. Then
+%     \[ (1-\alpha)\lambda + \alpha\, \mathbf{x}^T(N+N^T)\mathbf{x} \leq \|H(\alpha)+H(\alpha)^T\| \leq (1-\alpha)\lambda + \alpha\nu. \]
+%     Substituting into $\kappa_\alpha = 2\rho\,\ex{\frac{1}{\lambda} - \frac{1-\alpha}{\|H(\alpha)+H(\alpha)^T\|}}$ gives $c_G\,\alpha\rho \leq \kappa_\alpha \leq C_G\,\alpha\rho$. The lower bound holds because $\mathbf{x}^T(N+N^T)\mathbf{x} > 0$ with positive probability.
 
-    \emph{Step 3: comparison.} Since $\bar S_\alpha = 2I + O(\rho)$, Steps 1 and 2 give
-    \[ L(\alpha,R) = \frac{{(a-c)}^2}{8}\kappa_\alpha^2\, \|Q_R\mathbf{w}\|^2 + O(\alpha^2\rho^3), \]
-    and the same holds for $R'$. If $R'$ merges blocks $i$ and $j$ of $R$, with sizes $n_i, n_j$ and block averages $\bar w_i, \bar w_j$ of $\mathbf{w}$, then
-    \[ \|Q_R\mathbf{w}\|^2 - \|Q_{R'}\mathbf{w}\|^2 = \frac{n_i n_j}{n_i + n_j}{(\bar w_i - \bar w_j)}^2 \eqdef \Delta. \]
-    Hence $L(\alpha,R) - L(\alpha,R') \geq \alpha^2\rho^2\left( c_G^2\frac{{(a-c)}^2}{8}\Delta - C_G\,\rho \right)$, which is nonnegative for all $\alpha \in [0,1]$ once $\rho < \overline{\rho} \defeq c_G^2 {(a-c)}^2\Delta/(8C_G)$.
-    % Delta > 0 is the statement's hypothesis on the merged blocks. Monte Carlo (n = 7, 3000 noise draws): the inequality holds at rho = 0.05 for all tested
-    %   alpha and merges, and fails by under 1% at rho = 0.5 and 0.9, consistent with "there exists rho_bar".
-    % Edge case: if N = 0 with positive probability, define B(1) = I on that event (gamma_1 is undefined there).
-\end{proof}
+%     \emph{Step 3: comparison.} Since $\bar S_\alpha = 2I + O(\rho)$, Steps 1 and 2 give
+%     \[ L(\alpha,R) = \frac{{(a-c)}^2}{8}\kappa_\alpha^2\, \|Q_R\mathbf{w}\|^2 + O(\alpha^2\rho^3), \]
+%     and the same holds for $R'$. If $R'$ merges blocks $i$ and $j$ of $R$, with sizes $n_i, n_j$ and block averages $\bar w_i, \bar w_j$ of $\mathbf{w}$, then
+%     \[ \|Q_R\mathbf{w}\|^2 - \|Q_{R'}\mathbf{w}\|^2 = \frac{n_i n_j}{n_i + n_j}{(\bar w_i - \bar w_j)}^2 \eqdef \Delta. \]
+%     Hence $L(\alpha,R) - L(\alpha,R') \geq \alpha^2\rho^2\left( c_G^2\frac{{(a-c)}^2}{8}\Delta - C_G\,\rho \right)$, which is nonnegative for all $\alpha \in [0,1]$ once $\rho < \overline{\rho} \defeq c_G^2 {(a-c)}^2\Delta/(8C_G)$.
+%     % Delta > 0 is the statement's hypothesis on the merged blocks. Monte Carlo (n = 7, 3000 noise draws): the inequality holds at rho = 0.05 for all tested
+%     %   alpha and merges, and fails by under 1% at rho = 0.5 and 0.9, consistent with "there exists rho_bar".
+%     % Edge case: if N = 0 with positive probability, define B(1) = I on that event (gamma_1 is undefined there).
+% \end{proof}
 
 \section{Proofs for Section \ref{sec:find-partitions}}
 
 \subsection{Proof of Theorem \ref{thm:alg_bound}}\label{proof:alg_bound}
 \begin{proof}
-    \TODO{Check}
-    For a partition $R$, let $\mathrm{SS}(R) \defeq \min_{\mathbf{x}\in\mathbb{R}^k}\|\tb{p}^* - R^T\mathbf{x}\|^2$ be the within-block sum of squares of $\tb{p}^*$ (the objective of \cref{def:interval_problem}). By \cref{lem:proj_price,lem:regret_identity}, $\pricezero$ is the $S$-closest block-constant vector to $\tb{p}^*$, so
+    For any partition $R$, let $\mathrm{SS}(R) \defeq \min_{\mathbf{x}\in\mathbb{R}^k}\|\tb{p}^* - R^T\mathbf{x}\|^2$ be the within-block sum of squares of $\tb{p}^*$ (the objective of \cref{def:interval_problem}). By \cref{lem:proj_price,lem:regret_identity}, $\pricezero$ is the optimal price once $R$ is fixed. Therefore: 
+
     \[ \mathrm{Reg}(\pricezero) = \frac{1}{4}\min_{\mathbf{x}}\norm{\tb{p}^* - R^T\mathbf{x}}_S^2, \qquad \frac{\lambda_{\min}(S)}{4}\mathrm{SS}(R) \leq \mathrm{Reg}(\pricezero) \leq \frac{\lambda_{\max}(S)}{4}\mathrm{SS}(R). \]
-    \Cref{alg:cluster-pricing} solves \cref{def:interval_problem} exactly, so $\mathrm{SS}(R_{alg}) \leq \mathrm{SS}(R^{opt})$. Therefore
+
+    \Cref{alg:cluster-pricing} solves \cref{def:interval_problem} exactly, so $\mathrm{SS}(R_{alg}) \leq \mathrm{SS}(R^{opt})$. 
+
+     Therefore
     \[ \mathrm{Reg}(\tb{p}(0,R_{alg})) \leq \frac{\lambda_{\max}(S)}{4}\mathrm{SS}(R_{alg}) \leq \frac{\lambda_{\max}(S)}{4}\mathrm{SS}(R^{opt}) \leq \kappa(S)\,\mathrm{Reg}(\tb{p}(0,R^{opt})). \]
+
+    The last inequality follows by taking $\frac{\lambda_{\max}(S)}{4} \mathrm{SS}(R^{opt})= \frac{\lambda_{\max} (S)}{\lambda_{\min} (S)} \frac{\lambda_{\min}}{4} \mathrm{SS}(R^{opt}) \leq \kappa(S) \mathrm{Reg}(\tb{p}(0,R^{opt}))$. 
+
     For the additive bound,
     \begin{align*}
         \mathrm{Reg}(\tb{p}(0,R_{alg})) - \mathrm{Reg}(\tb{p}(0,R^{opt})) &\leq \frac{\lambda_{\max}(S)}{4}\mathrm{SS}(R^{opt}) - \frac{\lambda_{\min}(S)}{4}\mathrm{SS}(R^{opt}) \\
         &\leq \frac{\lambda_{\max}(S) - \lambda_{\min}(S)}{4}\,\mathrm{SS}(R_{alg}).
     \end{align*}
-    Split $[\min\tb{p}^*, \max\tb{p}^*]$ into $k$ intervals of equal width. Every entry of $\tb{p}^*$ lies within $\frac{\max\tb{p}^* - \min\tb{p}^*}{2k}$ of the midpoint of its interval, and refining a partition never increases $\mathrm{SS}$, so $\mathrm{SS}(R_{alg}) \leq \frac{n}{4k^2}{(\max\tb{p}^* - \min\tb{p}^*)}^2$. The left-hand side equals $\Pi(0,\tb{p}(0,R^{opt})) - \Pi(0,\tb{p}(0,R_{alg}))$, which gives the stated bound with constant $\frac{1}{16}$.
+
+    Next, let $\ell \defeq  \max \tb{p}^* - \min \tb{p}^*$ and form partition $R_{eq}$ such that the range $[\min \tb{p}^*, \max \tb{p}^*]$ is split into $k$ equal-sized parts. Then every element of $\tb{p}^*$ lies within $\frac{\ell}{2 k}$ of a midpoint of its interval. \Cref{alg:cluster-pricing} does at least as well, so $\mathrm{SS}(R_{alg}) \leq \frac{n}{2 k^2} \ell^2$.  Plugging this into the upper bound $\frac{\lambda_{\max}(S) - \lambda_{\min}(S)}{4}\,\mathrm{SS}(R_{alg})$ completes the proof. 
 \end{proof}
 
 % [REMOVED FROM PRINT 2026-11-24] Ch. 3 now says only that no polynomial-time algorithm is known.
@@ -249,7 +255,7 @@ Fix a partition $R$ and write $Y \defeq RR^T = \mathrm{diag}(\text{block sizes})
     &\quad + \gamma^2\left( \frac{1}{8}Y^{-1}(RW_1R^T)Y^{-1}(RW_1R^T)Y^{-1} - \frac{1}{4}Y^{-1}(RW_2R^T)Y^{-1} \right) + O(\gamma^3),
 \end{align*}
 
-Where the last line follows from the following derviation: 
+The last line follows from the derivation below: 
 \begin{align*}
     (R S R^T)^{-1} &= ( R \left( 2I + \sum_{\ell=1}^\infty \gamma^\ell W_\ell  \right) R^T )^{-1} \\ 
     &= \left( 2 Y \left( I + \frac{1}{2} Y^{-1} R \sum_{\ell=1}^\infty \gamma^\ell W_\ell  R^T  \right) \right)^{-1} \\
@@ -270,7 +276,7 @@ Where the last line follows from the following derviation:
         \item Order 1: $Q\left(\frac{1}{2}(aG + cG^T) - \frac{a+c}{4}W_1\right)\one = \frac{a-c}{4}Q(G-G^T)\one$, using $RW_1R^TY^{-1}R\one = RW_1\one$.
         \item Order 2: 
         \begin{align*}
-        &Q \left( \frac{1}{2}(aG^2 + c(G^T)^2 - \frac{a+c}{4} W_2 \right)\one\\ 
+        &Q \left( \frac{1}{2}(aG^2 + c(G^T)^2) - \frac{a+c}{4} W_2 \right)\one\\ 
         &- Q W_1 Q \left( \frac{aG + cG^T}{2} - \frac{a-c}{4}(G + G^T) \right) \one
         \end{align*}
     \end{itemize}
@@ -279,17 +285,16 @@ Where the last line follows from the following derviation:
 
 \subsection{Proof of Theorem \ref{thm:2nd_profit}}\label{proof:2nd_profit}
 \begin{proof}
-    \TODO{CHECK}
     By \cref{lem:klevel-profit} the profit is 
     \begin{align*}
         \frac{4}{(a-c)^2} \Pi(\pricezero ) &=  \tb{u}^T (R S R^T)^{-1} \tb{u} \\ 
         &= \one^T B^T R^T \left(R S R^T  \right) R B \one 
     \end{align*}
 
-    Seperating out by order of $\gamma$ we get: 
+    Separating terms by order of $\gamma$ gives: 
     \begin{itemize}
         \item Order 0: $\frac{n}{2}$ 
-        \item Order 1:$ \frac{\gamma}{2} \one^T G \one $ and 
+        \item Order 1: $\frac{\gamma}{2} \one^T G \one$ 
         \item Order 2: $\gamma^2( \frac{1}{2} \one^T G^2 \one + \frac{1}{8} \one^T (G-G^T)^{T } Q (G-G^T) \one )$ 
     \end{itemize}
 
@@ -297,9 +302,20 @@ Where the last line follows from the following derviation:
 
 \subsection{Proof of Theorem \ref{thm:2nd_interval}}\label{proof:2nd_interval}
 \begin{proof}
-    \TODO{Check}
-    By \cref{thm:2nd_profit}, the profit of partition $R$ can be broken down as $C(\gamma) + \gamma^2 \tb{w}^T Q \tb{w}  + O(\gamma^3)$ where $C(\gamma)$ is a constant with respect to the choice of partiton. If $\rho$ is sufficiently small then the 2nd-order term will dominate the $O(\gamma^3)$. Therefore it suffices to show that every maximizer is an interval partition. 
-    Supporse a contradiction that $R$ is an optimal partition but $i, \ell$ line in block A and $j$ in block be with $w_{i} > w_j > w_{k}$. 
+    By \cref{thm:2nd_profit}, the profit of partition $R$ can be broken down as $C(\gamma) + \gamma^2 \tb{w}^T Q \tb{w}  + O(\gamma^3)$ where $C(\gamma)$ is a constant with respect to the choice of partition. If $\rho$ is sufficiently small, then the second-order term dominates the $O(\gamma^3)$ term. Therefore it suffices to show that every maximizer of the second-order term is an interval partition. 
+    Suppose, for contradiction, that $R$ is an optimal partition with two interleaved blocks $A$ and $B$: there are $x_1, x_2$ in block $A$ and $y_1, y_2$ in block $B$ such that $\tb{w}_{x_1} < \tb{w}_{y_1}$ and $\tb{w}_{y_2} < \tb{w}_{x_2}$. 
+    
+    Note that $\tb{w}^T Q \tb{w} = \sum_{i=1}^k \frac{ \sum_{j \in \comblock{P}{i}} \tb{w}_j^2}{| \commidx{P}{i} |}$. 
+    In general, the change from swapping two nodes $x$ and $y$ between blocks can be written as $2 (\tb{w}_{x} - \tb{w}_{y}) ( \mu_A - \mu_B) + \left( \tb{w}_{y} - \tb{w}_{x}\right)^2 \left( \frac{1}{|A|} + \frac{1}{|B|} \right)$. Note that the second term is always nonnegative; it is a square times a factor that depends only on the block sizes, which do not change. In showing that there is an improving swap, this term is omitted. 
+
+    \textit{Case 1.} Suppose that $\mu_A \leq \mu_B$
+    In this situation, swap $y_2$ into $A$ and $x_2$ into $B$. $ ( \mu_A - \mu_B) <0 $ by assumption of the case and $\tb{w}_{y_2} - \tb{w}_{x_2} < 0$ by assumption of the problem so this swap increases the objective. 
+    
+    \textit{Case 2.} Suppose that $\mu_A > \mu_B$
+    In this case swap $y_1$ into $A$ and $y_2$ into $B$. Then $(\mu_A - \mu_B) > 0$ by assumption and $\tb{w}_{y_1} - \tb{w}_{x_1} > 0$ by the problem setup. Therefore this is an increasing swap. 
+
+
+    This contradicts the optimality of $R$. Hence no optimal partition has interleaved blocks, so every optimal partition is an interval partition. 
     % By \cref{thm:2nd_profit}, the profit of a partition $R$ is $C_0(\rho) + \frac{{(a-c)}^2\gamma^2}{32}\|Q_R\mathbf{w}\|^2 + O(\rho^3)$, where $C_0(\rho)$ does not depend on $R$ and $\mathbf{w}^TQ_R\mathbf{w} = \|Q_R\mathbf{w}\|^2$ because $Q_R$ is an orthogonal projection. There are finitely many $k$-partitions. So there is $\overline{\rho} > 0$ such that, for $\rho < \overline{\rho}$, every partition maximizing the profit also maximizes $\|Q_R\mathbf{w}\|^2$. Since $\|\mathbf{w}\|^2 = \|Q_R\mathbf{w}\|^2 + \|\mathbf{w} - Q_R\mathbf{w}\|^2$, these are exactly the partitions minimizing the within-block sum of squares $\mathrm{SS}_\mathbf{w}(R) = \sum_{A}\sum_{i\in A}{(w_i - \mu_A)}^2$, where $\mu_A$ is the mean of $\mathbf{w}$ on block $A$. It remains to show that every minimizer of $\mathrm{SS}_\mathbf{w}$ is an interval partition with respect to $\mathbf{w}$.
 
     % Suppose $R$ minimizes $\mathrm{SS}_\mathbf{w}$, but $i,\ell$ lie in block $A$ and $j$ lies in block $B \neq A$ with $w_i < w_j < w_\ell$. Moving a single point to another block and keeping the old centroids changes the cost by the change in that point's squared distance to its centroid. Recomputing the centroids afterwards can only lower the cost further, and lowers it strictly if some centroid moves.
@@ -313,12 +329,34 @@ Where the last line follows from the following derviation:
 
 \subsection{Proof of Corollary \ref{cor:alg_optimal_low_order}}\label{proof:alg_optimal_low_order}
 \begin{proof}
-    \TODO{Check}
-    For a vector $\mathbf{x}$, write $\mathrm{SS}_\mathbf{x}(R) \defeq \|(I - Q_R)\mathbf{x}\|^2$ for the clustering cost of $\mathbf{x}$ under $R$, as in \cref{def:interval_problem}. Since $Q_R\one = \one$, adding a multiple of $\one$ to $\mathbf{x}$ does not change $\mathrm{SS}_\mathbf{x}$. By \cref{thm:2nd_price} with $R = I$ (so $Q = I$),
-    \[ \tb{p}^* = \frac{a+c}{2}\one + \beta\mathbf{w} + \mathbf{r}, \qquad \beta \defeq \frac{\gamma(a-c)}{4}, \quad \|\mathbf{r}\| = O(\rho^2). \]
-    Since $\beta$ is proportional to $\rho$, for every partition $R$,
-    \[ \mathrm{SS}_{\tb{p}^*}(R) = \beta^2\,\mathrm{SS}_\mathbf{w}(R) + 2\beta \inner{(I-Q_R)\mathbf{w}, (I-Q_R)\mathbf{r}} + \mathrm{SS}_\mathbf{r}(R) = \beta^2\,\mathrm{SS}_\mathbf{w}(R) + O(\rho^3). \]
-    Let $g \defeq \min_{R \neq R_\mathbf{w}} \mathrm{SS}_\mathbf{w}(R) - \mathrm{SS}_\mathbf{w}(R_\mathbf{w})$, which is positive because the minimizer is unique and there are finitely many $k$-partitions. For $\rho$ small enough, $\beta^2 g$ exceeds the $O(\rho^3)$ terms, so $R_\mathbf{w}$ is the unique minimizer of $\mathrm{SS}_{\tb{p}^*}$. \Cref{alg:cluster-pricing} solves \cref{def:interval_problem} for $\tb{p}^*$ exactly, so it returns $R_\mathbf{w}$.
+
+    For a vector $\mathbf{x}$, write $\mathrm{SS}_\mathbf{x}(R) \defeq \|(I - Q_R)\mathbf{x}\|^2$ for the clustering cost of $\mathbf{x}$ under $R$, as in \cref{def:interval_problem}. By \cref{thm:2nd_price}, the optimal price is \[\tb{p}^* = \frac{a+c}{2} \one + \frac{\gamma (a-c)}{4} \tb{w} + \tb{r}\]
+    
+    where $\tb{r} = O(\rho^2)$. 
+    
+    Note that $SS_x(R) = SS_{x + \one}(R)$ i.e. adding a multiple of $\one$ does not change the value. Therefore, one may write:
+    \begin{align*}
+        SS_{\tb{p}^*}(R) 7= \| (I - Q_R) \tb{p}^*\|^2 \\
+        &= \beta^2 SS_{\tb{w}} (R) + 2 \langle (I - Q_R) \tb{w}, (I - Q_R) \tb{r} \rangle + SS_{\tb{r}}(R) \\
+        &= \beta^2 SS_{\tb{w}} (R) + O(\rho^3)
+    \end{align*}
+
+    Let $g \defeq \min_{R \neq R_\mathbf{w}} \bigl(\mathrm{SS}_\mathbf{w}(R) - \mathrm{SS}_\mathbf{w}(R_\mathbf{w})\bigr)$, the gap between $R_\mathbf{w}$ and the next-best partition; $g > 0$ because the minimizer is unique and there are finitely many $k$-partitions. Since $I - Q_R$ is a projection, the error terms are bounded by $2\beta\|\mathbf{w}\|\|\mathbf{r}\| + \|\mathbf{r}\|^2 \le C\rho^3$ with $C$ independent of $R$. Hence for every $R \neq R_\mathbf{w}$,
+\[ \mathrm{SS}_{\tb{p}^*}(R) - \mathrm{SS}_{\tb{p}^*}(R_\mathbf{w}) \ge \beta^2 g - 2C\rho^3 > 0 \]
+once $\rho$ is small enough, because $\beta^2 g$ is of order $\rho^2$. So $R_\mathbf{w}$ is the unique minimizer of $\mathrm{SS}_{\tb{p}^*}$ over $\mathcal{P}_{n,k}$. \Cref{alg:cluster-pricing} solves \cref{def:interval_problem} for $\tb{p}^*$ exactly, so it returns $R_\mathbf{w}$.
+    % Here, the it is $\rho^3$ not $\rho^2$ because $\beta$ scales linearly with $\rho$. For any partition, let $g(R) \defeq SS_{\tb{w}}(R) - SS_{\tb{w}} (R_\tb{w})$. It is positive because the minimizer is unique and there are finitely many choice of $R$. 
+    
+    % For $\rho$ sufficiently small, $\beta^2 SS_{\tb{w}}(R)
+    % \Cref{alg:1d-kmeans} solves \cref{def:interval_problem} exactly so it returns the 
+
+    
+    
+    
+    % Since $Q_R\one = \one$, adding a multiple of $\one$ to $\mathbf{x}$ does not change $\mathrm{SS}_\mathbf{x}$. By \cref{thm:2nd_price} with $R = I$ (so $Q = I$),
+    % \[ \tb{p}^* = \frac{a+c}{2}\one + \beta\mathbf{w} + \mathbf{r}, \qquad \beta \defeq \frac{\gamma(a-c)}{4}, \quad \|\mathbf{r}\| = O(\rho^2). \]
+    % Since $\beta$ is proportional to $\rho$, for every partition $R$,
+    % \[ \mathrm{SS}_{\tb{p}^*}(R) = \beta^2\,\mathrm{SS}_\mathbf{w}(R) + 2\beta \inner{(I-Q_R)\mathbf{w}, (I-Q_R)\mathbf{r}} + \mathrm{SS}_\mathbf{r}(R) = \beta^2\,\mathrm{SS}_\mathbf{w}(R) + O(\rho^3). \]
+    % Let $g \defeq \min_{R \neq R_\mathbf{w}} \mathrm{SS}_\mathbf{w}(R) - \mathrm{SS}_\mathbf{w}(R_\mathbf{w})$, which is positive because the minimizer is unique and there are finitely many $k$-partitions. For $\rho$ small enough, $\beta^2 g$ exceeds the $O(\rho^3)$ terms, so $R_\mathbf{w}$ is the unique minimizer of $\mathrm{SS}_{\tb{p}^*}$. \Cref{alg:cluster-pricing} solves \cref{def:interval_problem} for $\tb{p}^*$ exactly, so it returns $R_\mathbf{w}$.
 
     For optimality, the proof of \cref{thm:2nd_interval} shows that for $\rho$ small enough, every profit-maximizing $k$-partition (among all $k$-partitions, not only interval ones) minimizes $\mathrm{SS}_\mathbf{w}$, and hence equals $R_\mathbf{w}$.
     % The uniqueness hypothesis holds generically; without it, the algorithm still returns a minimizer of SS_w for small rho,
