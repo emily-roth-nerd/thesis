@@ -105,12 +105,12 @@ To interpret the equation, the left-hand side denotes the probability that the p
 
 \begin{figure}
  \centering
-\begin{subfigure}{0.25\textwidth}
+\begin{subfigure}{0.45\textwidth}
     \includegraphics[width=\textwidth]{Figures/bust.pdf}
     \caption{}
 \end{subfigure}%
-\hspace{0.10\textwidth}%
-\begin{subfigure}{0.25\textwidth}
+% \hspace{0.10\textwidth}%
+\begin{subfigure}{0.45\textwidth}
  \includegraphics[width=\textwidth]{Figures/network_spread.pdf}
  \caption{}
 \end{subfigure}
@@ -193,7 +193,7 @@ The first property is that boom-bust equilibria do not exist.
 \node[below = of sharing] (proportion) {Proportion of true content\\ in the network $\Phi(\beta^\true, \beta^\false)$};
 \node[fill=red!10] (equilibrium) at ($(posterior)!0.5!(proportion)$)  {Equilibrium: \\ $\delta = \Phi(\beta^\true(\delta), \beta^\false(\delta))$};
 
-% Path definitions
+% Path definition
 \draw (prior) edge[bend left=25] node[midway, left, fill=none, xshift=0.4cm] {signal from\\ content\\ consumption} (posterior);
 \draw (posterior) edge[bend left=45] node[midway, above, fill=none, yshift=-0.15cm] {single user\\ behavior} (sharing);
 \draw (sharing) edge[bend left=25] node[midway, right,  fill=none, xshift=-0.5cm] {spread\\ dynamics} (proportion);
@@ -305,10 +305,10 @@ Finally, consider the effect of peer-filtering on metrics that are of interest t
 
 \begin{figure}
     \centering
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width =\textwidth]{Figures/sensitive.pdf}
     \end{subfigure}
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width = \textwidth]{Figures/specit.pdf}
     \end{subfigure}
     \caption{(a) Sensitivity and (b) Specificity in the boom equilibrium as a function of the average veracity $p$ of new content for different values of $\kappa$.}\label{fig:sensitivity_specificity}
@@ -377,27 +377,17 @@ The numerical analysis uses a population consisting of equal parts of all four t
 \Cref{fig:misinformation_engagement_volume} (a) shows the average veracity of the content or the fraction of true content present in the system. $\delta$ is a function of the average new content veracity $p$ for different values of $\kappa$. \Cref{fig:misinformation_engagement_volume} shows that $\delta$ is at least as big as $p$ suggesting that peer-filtering effectiveness is at least $1$. Note that $\delta$ is very high, even for small values of $p$ and for small values of $\kappa$. When $p$ is small,  social network users are more skeptical about the content and only a small fraction of false content goes viral. The difference between $\delta$ and $p$ is at its highest when the value of $p$ is moderate, or when uncertainty of the content’s veracity is high among users. In this range, users weigh their private signal about content veracity more introducing the wisdom of the crowd. This demonstrates the power of peer filtering as a solution for fighting misinformation. For higher value of $p$, $\delta$ is naturally high. Also, as $\kappa$ increases the peer filtering effect decreases but does not vanish. The peer filtering effect is still present in the limit as $\kappa$ approaches infinity. \ref{fig:misinformation_engagement_volume} (b) and (c) show the user engagement level and the total content volume in the system respectively as a function of the average new content veracity. The user engagement is consistent with $\delta$, suggesting that it may be in the platform's interest to keep the misinformation level low on the platform. By appropriately choosing $\kappa$, the platform can both decrease the misinformation level and increase the user engagement without having a significant impact on the volume of content on the platform.
 \begin{figure}
     \centering
-    \begin{subfigure}{0.3\textwidth}
+    \begin{subfigure}{0.5\textwidth}
         \includegraphics[width=\textwidth]{Figures/p_vs_delta.pdf}
     \end{subfigure}
-    \begin{subfigure}{0.3\textwidth}
+    \begin{subfigure}{0.5\textwidth}
         \includegraphics[width=\textwidth]{Figures/engage.pdf}
     \end{subfigure}
-    \begin{subfigure}{0.3\textwidth}
+    \begin{subfigure}{0.5\textwidth}
         \includegraphics[width=\textwidth]{Figures/volume.pdf}
     \end{subfigure}
     \caption{(a) Average veracity of viral content $\delta$, (b) user engagement level, and (c) volume of viral content in the boom equilibrium as a function of the average veracity $p$ of new content for different values of $\kappa$.}\label{fig:misinformation_engagement_volume}
 \end{figure}
-
-%% horizontal does cost space
-% \begin{figure}
-%     \centering
-%     \includegraphics[width=0.22\textwidth]{Figures/p_vs_delta.pdf}
-%     \includegraphics[width=0.22\textwidth]{Figures/engage.pdf}
-%     \includegraphics[width=0.22\textwidth]{Figures/volume.pdf}
-%     \caption\left(a) Average veracity of viral content $\delta$, (b) user engagement level, and (c) volume of viral content in the boom equilibrium as a function of the average veracity $p$ of new content for different values of $\kappa$.}
-%     \label{fig:misinformation_engagement_volume}
-% \end{figure}
 
 Additional numerical results on peer filtering effect with general type distributions are provided in \cref{sec:gentyperes}.
 
@@ -430,7 +420,7 @@ The preceding result states that for any signal structure, there exists an equiv
 
 The properties listed in parts (2) and (3) of the lemma statement are sufficient for establishing many of the structural results on the equilibrium in the model. The following proposition states this precisely.
 \begin{proposition}
-For any signal structure satisfying properties (2) and (3) in Lemma~\ref{lem:sign_equiv}, all the results in Section~\ref{sec:user_behavior} (namely, Theorem~\ref{thm:threshold} and Proposition~\ref{prop:beta-monotonicity}) and all results in Section~\ref{sec:spread-equilibrium} on equilibrium structure (namely, Theorems~\ref{thm:boom-bust},~\ref{thm:delta_geq_p}~and~\ref{thm:kappa-thresholds}) continue to hold. 
+For any signal structure satisfying properties (2) and (3) in Lemma~\ref{lem:sign_equiv}, all the results in Section~\ref{sec:user_behavior} (namely, Theorem~\ref{thm:threshold} and Proposition~\ref{prop:beta-monotonicity}) and all results in Section~\ref{sec:spread-equilibrium} on equilibrium structure (namely, Theorems~\ref{thm:boom-bust},~\ref{thm:delta_geq_p}~and~\ref{thm:equilibria-existence}) continue to hold. 
 \end{proposition}
 The preceding proposition can be established by noticing that the proofs of the listed results only use the stated properties, and do not use the explicit structure of the signal distribution. On the other hand, it is in Theorem~\ref{thm:equilibria-existence} that the explicit structure of the signal distribution is used for establishing equilibrium existence, and for computing the specific thresholds on $\kappa$ under which the different equilibrium regimes emerge. These latter results are important for the numerical analysis in Section~\ref{sec:Peer_filtering}. While similar equilibrium regimes may persist under more general signal distributions, more structure on the signal distribution is needed to establish it as well as to characterize the structure of these regimes.
 
@@ -517,7 +507,7 @@ This section gives a numerical study of the resulting equilibrium belief in the 
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Figures/vsfin.pdf}
+    \includegraphics[width=0.75\linewidth]{Figures/vsfin.pdf}
     \caption{Equilibrium belief as a function of homophily for a variety of $\kappa$}\label{fig:vsfin}
 \end{figure}
 
@@ -546,11 +536,11 @@ This section studies how the type distribution $\theta$ affects the key performa
 
 \begin{figure}[htbp]
 \centering
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width = \textwidth]{Figures/general/genearl_sens.pdf}%
     \end{subfigure}
     %\begin{tabular}
-    \begin{subfigure}{0.4\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width =\textwidth]{Figures/general/general_specificity.pdf}
     \end{subfigure}
 \caption{(a) Sensitivity and (b) Specificity in the boom equilibrium as a function of the average veracity $p$ of new content for different populations. The meaning of each line is as follows: blue diamonds represent $\theta_{\PT}=1$, purple triangles are $\theta_{\IT}=1$, green circles are $\theta_{\PF}=1$, yellow squares are $\theta_{\IF}=1$.  }\label{fig:general_sen_spec}

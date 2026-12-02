@@ -251,9 +251,8 @@ This result shows that only when the noise is large enough to overwhelm the netw
 \subsubsection{Numerical Simulation}
 \begin{figure}
     \centering
-    \includegraphics[width=0.45\linewidth]{Figures/Pricing/sbm.png}
-    \caption{Profits vs.\ noise for the tree-SBM for three pricing strategies. The $x$-axis is the number of noisy edges added. Blue is the optimal profit, orange is the uniform profit, and green is the profit using block-level pricing. }
-    \label{fig:sbm}
+    \includegraphics[width=0.75\linewidth]{Figures/Pricing/sbm.png}
+    \caption{Profits vs.\ noise for the tree-SBM for three pricing strategies. The $x$-axis is the number of noisy edges added. Blue is the optimal profit, orange is the uniform profit, and green is the profit using block-level pricing. }\label{fig:sbm}
 \end{figure}
 
 This section illustrates the results above through numerical simulation. The simulation uses a tree-SBM of height 3 with 100 nodes per community and varies the amount of added noise.  \Cref{fig:sbm} shows that when the noise is low, using community information does well and suffers negligible losses, while a large fraction of profit is lost under uniform pricing. However, as the noise increases, the profit from uniform pricing increases. This is because there are more total edges, so the weighted sum of walks is higher, which uniform pricing captures. In contrast, the profit from block-level pricing decreases. This is because the differences in centrality that block-level pricing relies on are increasingly incorrect and mismatched with the optimal price. 

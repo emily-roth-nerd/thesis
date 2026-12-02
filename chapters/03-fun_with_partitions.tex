@@ -54,11 +54,11 @@ Deterministic networks are fragile to local changes in that the addition or dele
 \begin{figure}[t!]
     \centering
     \hfill
-    \subfloat[An example of a network where there is significant regret from using uniform pricing.\ \label{fig:non-robusta}]{\includegraphics[height=1.1in]{Figures/Pricing/p1.png}
+    \subfloat[An example of a network where there is significant regret from using uniform pricing.\ \label{fig:non-robusta}]{\includegraphics[width=0.45\textwidth]{Figures/Pricing/p1.png}
     }
     \hfill 
     \subfloat[A second graph where the addition of one extra edge reduces the regret to 0.\label{fig:non-robustb}]{
-        \includegraphics[height=1.1in]{Figures/Pricing/p2.png}
+        \includegraphics[width=0.45\textwidth]{Figures/Pricing/p2.png}
     }
     \hfill 
     \caption{Two networks; the right network is the left network with one edge added. The left network has regret under uniform pricing, and the right does not.}\label{fig:non-robust}
@@ -168,16 +168,27 @@ If this condition is met, then network information has no value. When no informa
 
     Partitions are ordered by refinement. $R'$ is \emph{coarser} than $R$, written $R' < R$, if every block of $R'$ is a union of blocks of $R$; that is, $R'$ can be formed by merging blocks of $R$. This is a partial order, so not every pair of partitions is comparable. $R$ \emph{covers} $R'$, written $R' \leatom R$, if $R'$ can be formed from $R$ by exactly one merge of two blocks. The order has a finest element, $R = I$, in which every consumer is in its own block, and a coarsest element, $R = \one^T$, in which all consumers share one block.
 
+
     \begin{example}
         Consider the partitions of $[5]$.
-        \begin{figure}
-            \centering 
-            \resizebox{\textwidth}{!}{
-                \input{chapters/latex_figures/partition_example.tex}
 
+
+    \begin{sidewaysfigure}
+        \centering
+            \resizebox{\textheight}{!}{%
+                \input{chapters/latex_figures/partition_example.tex}%
             }
-            \caption{All partitions of the elements $\{1,2,3,4,5\}$. Each node is a partition, and an edge between two partitions indicates that merging two blocks of the higher partition yields the lower partition. }\label{fig:03-example}
-        \end{figure}
+        \caption{All partitions of the elements $\{1,2,3,4,5\}$. Each node is a partition, and an edge between two partitions indicates that merging two blocks of the higher partition yields the lower partition. }\label{fig:03-example}
+    \end{sidewaysfigure}
+
+    %     \begin{figure}
+    %         \centering 
+    %         \resizebox{\textwidth}{!}{
+    %             \input{chapters/latex_figures/partition_example.tex}
+
+    %         }
+    %         \caption{All partitions of the elements $\{1,2,3,4,5\}$. Each node is a partition, and an edge between two partitions indicates that merging two blocks of the higher partition yields the lower partition. }\label{fig:03-example}
+    %     \end{figure}
 
         \Cref{fig:03-example} enumerates all the partitions of $[5]$ and places them in a Hasse diagram. To illustrate these definitions, first consider the partition $P = \{(1,2), (3,4), (5)\}$. For this partition, $\commidx{P}{1}=1$, $\commidx{P}{4}=2$, and so on. Likewise, $\comblock{P}{1}= \{ 1,2\}$ and $\comblock{P}{2}=\{3,4\}$.
 

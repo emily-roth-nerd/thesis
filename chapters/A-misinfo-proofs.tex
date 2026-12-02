@@ -39,10 +39,10 @@ The result then follows from the fact that $x < f_\true(x)$ for all $x < 1 - q^\
 
 
 
-\subsection{Proof of Theorem \ref{thm:kappa-thresholds}}\label{proof:kappa_thresholds}
-\begin{proof}
-    For a boom equilibrium, it must be the case that $\kappa \beta^\true > 1$. From the expression for $\beta^\true$, for any $\delta \in [0,1]$, $\beta^\true(\delta) \leq \beta^\true(1)  \leq \frac{1+\tm}{2}$. Thus, if $\kappa < \frac{2}{1 +\tm}$, $\kappa \beta^\true < 1$, implying that there cannot be a boom equilibrium. Similarly, $\beta^\false(\delta) \geq \beta^\false(0) = \frac{1-\tt}{2}$. Thus, if $\kappa > \frac{2}{1-\tt}$, $\kappa \beta^\false > 1$, implying that there cannot be a bust equilibrium. 
-\end{proof}
+% \subsection{Proof of Theorem \ref{thm:kappa-thresholds}}\label{proof:kappa_thresholds}
+% \begin{proof}
+%     For a boom equilibrium, it must be the case that $\kappa \beta^\true > 1$. From the expression for $\beta^\true$, for any $\delta \in [0,1]$, $\beta^\true(\delta) \leq \beta^\true(1)  \leq \frac{1+\tm}{2}$. Thus, if $\kappa < \frac{2}{1 +\tm}$, $\kappa \beta^\true < 1$, implying that there cannot be a boom equilibrium. Similarly, $\beta^\false(\delta) \geq \beta^\false(0) = \frac{1-\tt}{2}$. Thus, if $\kappa > \frac{2}{1-\tt}$, $\kappa \beta^\false > 1$, implying that there cannot be a bust equilibrium. 
+% \end{proof}
 
 \subsection{Proof of Theorem \ref{thm:equilibria-existence} }\label{proof:equilibria_existence}
 
@@ -169,7 +169,7 @@ The next lemma establishes the conditions needed for a bust equilibrium to exist
 \begin{align*}
     f(\delta) &\defeq \gamma ( \frac{\kappa}{2}-1 - \frac{\kappa \tt}{2})  
     + \delta \left(1 + \gamma - \frac{\kappa}{2}  - \frac{\gamma \kappa}{2}  + \frac{\kappa \tt}{2}  + \frac{\gamma \kappa \tt}{2} \right)  \\
-     &+ \delta^2 \left( \frac{\gamma \kappa (\tm + \tt)}{2} - \kappa ( \tt + \tm))\right) + \delta^3 \left( \frac{\kappa (\tm + \tt)}{2} - \frac{\gamma \kappa (\tm + \tt)}{2}\right) \\
+     &+ \delta^2 \left( \frac{\gamma \kappa (\tm + \tt)}{2} - \kappa ( \tt + \tm)\right) + \delta^3 \left( \frac{\kappa (\tm + \tt)}{2} - \frac{\gamma \kappa (\tm + \tt)}{2}\right) \\
      &= 0
 \end{align*}
 and 
@@ -270,7 +270,7 @@ Some algebra shows that $\delta_0 \leq \delta_+$ if and only if $\gamma \geq \fr
 Summarizing, there is no bust equilibrium if $\gamma \geq \frac{1}{2}$ or if $\gamma < \frac{1}{2}$ and $\kappa > M(\gamma, \tm, \tt)$; there is a unique bust equilibrium if $\gamma < \frac{1}{2}$ and $\kappa = M(\gamma, \tm, \tt)$; and there are two bust equilibria if $\gamma < \frac{1}{2}$ and $\kappa < M(\gamma, \tm, \tt)$.
 
 
-\textbf{Case 4. $\kappa \in [\frac{2}{1-\tt}, \infty)$.} Note that since $\beta^\alpha(\delta) \geq \frac{1-\tt}{2}$ for $\alpha \in \{\true, \false\}$ and $\delta \in [0,1]$, $\kappa \beta^\alpha(\delta) \geq 1$ for $\kappa \geq 4$, and hence a bust equilibrium cannot exist.
+\textbf{Case 4. $\kappa \in [\frac{2}{1-\tt}, \infty]$.} Note that since $\beta^\alpha(\delta) \geq \frac{1-\tt}{2}$ for $\alpha \in \{\true, \false\}$ and $\delta \in [0,1]$, $\kappa \beta^\alpha(\delta) \geq 1$ for $\kappa \geq 4$, and hence a bust equilibrium cannot exist.
     
 \end{proof}
 

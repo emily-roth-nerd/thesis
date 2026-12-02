@@ -17,7 +17,7 @@ Throughout the proofs for \cref{ch:03_fun_with}, $B = {(I - \gamma G)}^{-1}$, an
     \[ \tb{p}^* = \frac{a+c}{2}\one + \frac{a-c}{2} S_\mathcal{F}^{-1}(\bgen - \bgen^T)\one. \qedhere \]
 \end{proof}
 
-\subsection{Proof of Proposition \ref{prop:partial_info}} \label{proof:partial_info}
+\subsection{Proof of Proposition \ref{prop:partial_info}}\label{proof:partial_info}
 \begin{proof}
 Let $B_\mathcal{F} = (I - \gamma G)^{-1}$ for a random network $G \sim \mathcal{F}$, with $\bgen$ its expectation and $S_\mathcal{F} = \bgen + \bgen^T$. Write $\tb{v} = S_\mathcal{F}^{-1} (\bgen - \bgen^T) \one$, so that by Proposition~\ref{prop-info-price}, $\tb{p}^* = \frac{a+c}{2}\one + \frac{a-c}{2}\tb{v}$. Then
 \[ \tb{p}^* - c\one = \frac{a-c}{2} (\one + \tb{v}), \qquad a\one - \tb{p}^* = \frac{a-c}{2} (\one - \tb{v}). \]
@@ -248,7 +248,7 @@ Write $K \defeq RSR^T$ and $\proj{R}{S} = R^T K^{-1} R S$. If $R' < R$ ($R'$ is 
 
 \section{Proofs for Section \ref{sec:low-order}}
 
-Fix a partition $R$ and write $Y \defeq RR^T = \mathrm{diag}(\text{block sizes})$, $Q \defeq R^TY^{-1}R$, $W_1 \defeq G + G^T$, $W_2 \defeq G^2 + {(G^T)}^2$, and $\mathbf{w} \defeq (G-G^T)\one$. Throughout, $Q\one = \one$, $\one^T Q = \one^T$, and $Y^{-1}R\one = \one_k$. Since $G$ is fixed, $\gamma = 2\rho/\|G+G^T\|$ is proportional to $\rho$, and $O(\gamma^3) = O(\rho^3)$. The expansions are
+Fix a partition $R$ and write $Y \defeq RR^T = \mathrm{diag}(\text{block sizes})$, $Q \defeq R^T Y^{-1} R$, $W_1 \defeq G + G^T$, $W_2 \defeq G^2 + {(G^T)}^2$, and $\mathbf{w} \defeq (G-G^T)\one$. Throughout, $Q\one = \one$, $\one^T Q = \one^T$, and $Y^{-1}R\one = \one_k$. Since $G$ is fixed, $\gamma = 2\rho/\|G+G^T\|$ is proportional to $\rho$, and $O(\gamma^3) = O(\rho^3)$. The expansions are
 \begin{align*}
     B &= I + \gamma G + \gamma^2 G^2 + O(\gamma^3), \qquad S = 2I + \gamma W_1 + \gamma^2 W_2 + O(\gamma^3), \\
     {(RSR^T)}^{-1} &= \frac{1}{2}Y^{-1} - \frac{\gamma}{4} Y^{-1}(RW_1R^T)Y^{-1} \\
@@ -273,7 +273,7 @@ The last line follows from the derivation below:
 
     \begin{itemize}
         \item Order 0: $\frac{a+c}{2}Q\one = \frac{a+c}{2}\one$.
-        \item Order 1: $Q\left(\frac{1}{2}(aG + cG^T) - \frac{a+c}{4}W_1\right)\one = \frac{a-c}{4}Q(G-G^T)\one$, using $RW_1R^TY^{-1}R\one = RW_1\one$.
+        \item Order 1: $Q\left(\frac{1}{2}(aG + cG^T) - \frac{a+c}{4}W_1\right)\one = \frac{a-c}{4}Q(G-G^T)\one$, using $RW_1R^T Y^{-1} R\one = RW_1\one$.
         \item Order 2: 
         \begin{align*}
         &Q \left( \frac{1}{2}(aG^2 + c(G^T)^2) - \frac{a+c}{4} W_2 \right)\one\\ 

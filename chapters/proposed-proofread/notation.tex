@@ -1,0 +1,173 @@
+% \frontchapter{Notation}
+
+% % Keep this list in sync with the macros in thesis.sty.
+
+% \begin{center}
+% \renewcommand{\arraystretch}{1.25}
+% \begin{tabular}{@{}ll@{}}
+% \toprule
+% Symbol & Meaning \\
+% \midrule
+% $\one$ & Vector of ones \\
+% $A\T$ & Transpose of $A$ \\
+% $\spec(A)$ & Spectral radius of $A$ \\
+% $\Gnet$ & Known network (adjacency matrix) \\
+% $\Nnet$ & Random network \\
+% $\Galpha$ & Network interpolating between $\Gnet$ and $\Nnet$ \\
+% $\Resa$ & Resolvent $(\Id - \gamma\,\Galpha)^{-1}$ \\
+% $\Part$ & Partition matrix \\
+% $\pstar$ & Optimal price vector \\
+% $\proj{\Part}{M}$ & $M$-orthogonal projection onto the column space of $\Part\T$ \\
+% $\KL{P}{Q}$ & Kullback--Leibler divergence \\
+% \bottomrule
+% \end{tabular}
+% \end{center}
+%% =====================================================================
+%%  PROPOSED replacement for frontmatter/notation.tex  (2026-11-22)
+%%  Built from the symbols the chapters actually use, not from the macro
+%%  list in thesis.sty. See proposed-edits-notation.md for what changed
+%%  and why. [?] = needs your input.
+%% =====================================================================
+\frontchapter{Notation}
+
+% Keep this list in sync with the chapters (and the macros in thesis.sty).
+
+Symbols are grouped by chapter. A few letters mean different things in the
+pricing chapters (Chapters~\ref{ch:pricing}--\ref{ch:03_fun_with}) and the
+misinformation chapter (Chapter~\ref{ch:misinfo}); each table applies within
+its own chapters.
+
+% Tables are single-spaced (the body is \doublespacing), so each fits on a page.
+\begingroup
+\singlespacing
+\renewcommand{\arraystretch}{1.3}
+% p-columns so long entries wrap instead of running into the margin.
+
+\section*{General}
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$[n]$ & The set $\{1,\dots,n\}$ \\
+$\one$, $\one_k$ & Vector of ones (of length $k$ when the size matters) \\
+$I$ & Identity matrix \\
+$A^T$ & Transpose of $A$ \\
+$\|A\|$ & Spectral norm (largest singular value) of $A$ [?] \\
+$\norm{\tb{x}}_S^2$, $\inner{\tb{x},\tb{y}}_S$ & $\tb{x}^T S \tb{x}$ and $\tb{x}^T S \tb{y}$, for symmetric positive definite $S$ \\
+$\lambda_{\min}(S)$, $\lambda_{\max}(S)$ & Smallest and largest eigenvalues of $S$ \\
+$\kappa(S)$ & Condition number $\lambda_{\max}(S)/\lambda_{\min}(S)$ (Chapter~\ref{ch:03_fun_with} only) \\
+$\ex{\cdot}$, $\prob$ & Expectation and probability \\
+$\defeq$ & Equal by definition \\
+$O, \Omega, \Theta, o, \omega$ & Asymptotic order notation, as $n \to \infty$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Pricing on networks (Chapters~\ref{ch:pricing} and~\ref{ch:03_fun_with})}
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$ & Number of consumers \\
+$G \in \R^{n\times n}_{\ge 0}$ & Network; $G_{ij}$ is the influence of consumer $j$ on consumer $i$ \\
+$\{G_n\}$ & Sequence of (random) networks indexed by size \\
+$a$, $c$ & Marginal utility of the first unit, and unit cost ($a > c > 0$) \\
+$\rho \in (0,1)$ & Strength of the network externality \\
+$\gamma$ & $2\rho / \|G + G^T\|$ (written $2\rhof$ in Chapter~\ref{ch:pricing}) \\
+$\tb{p}$, $\tb{x}(\tb{p})$ & Price vector and equilibrium consumption \\
+$B$ & Walk matrix $(I - \gamma G)^{-1} = \sum_{\ell \ge 0} \gamma^\ell G^\ell$ \\
+$S$ & $B + B^T$ \\
+$\Pi(\tb{p})$, $\Pi^*$ & (Expected) profit of $\tb{p}$, and optimal profit \\
+$\tb{p}^*$ & Optimal (fully personalized) price vector \\
+$\tb{p}_0$ & Optimal uniform price, $\frac{a+c}{2}\one$ \\
+$\mathrm{Reg}(\tb{p},\tb{q})$ & Regret $\Pi(\tb{q}) - \Pi(\tb{p})$; $\tb{q} = \tb{p}^*$ if omitted \\
+$\mathrm{Reg}_F(\tb{p},\tb{q})$ & Fractional regret $1 - \Pi(\tb{p})/\Pi(\tb{q})$ \\
+$\mathcal{F}$ & Merchant's distribution over networks \\
+$B_\mathcal{F}$, $\bgen$ & Random walk matrix under $\mathcal{F}$, and its expectation \\
+$S_\mathcal{F}$ & $\bgen + \bgen^T$ \\
+$\tb{v}$ & $S_\mathcal{F}^{-1}(\bgen - \bgen^T)\one$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Stochastic block models (Chapter~\ref{ch:pricing})}
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$m$, $n$ & Number of communities, and size of each community ($mn$ nodes in total) [?] \\
+$M$ & $m \times m$ community-structure (block) matrix \\
+$p(n)$ & Edge density \\
+$R$ & Community-membership matrix \\
+$D$ & $(I - \gamma_M M)^{-1} \otimes I_n$, with $\gamma_M = 2\rho/\|M + M^T\|$ \\
+$\tb{p}_{comm}$ & Optimal block-level (community) price \\
+$b$, $h$ & Branching factor and height of a tree community structure \\
+$\Sa$ & Number of random noise edges added \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Partitions and noise (Chapter~\ref{ch:03_fun_with})}
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mathcal{P}_{n,k}$ & Set of partitions of $[n]$ into $k$ blocks \\
+$\commidx{P}{i}$ & Label of the block of partition $P$ containing consumer $i$ \\
+$\comblock{P}{j}$ & Set of consumers in block $j$ of $P$ \\
+$R \in \{0,1\}^{k\times n}$ & Partition matrix; $R_{ji} = 1$ iff consumer $i$ is in block $j$ \\
+$\theta \in \R^k$ & Block prices; consumers are charged $R^T\theta$ \\
+$R' < R$ & $R'$ is coarser than $R$ (formed by merging blocks of $R$) \\
+$R' \leatom R$ & $R'$ is formed from $R$ by exactly one merge \\
+$\mathbf{e}_{i,j}$ & Vector in $\R^k$ with $+1$ in entry $i$, $-1$ in entry $j$ \\
+$\proj{R}{S}$ & $R^T(RSR^T)^{-1}RS$, the $S$-orthogonal projection onto prices constant on blocks of $R$ \\
+$N$ & Noise network (Erd\H{o}s--R\'enyi, same density as $G$) \\
+$\alpha \in [0,1]$ & Noise level \\
+$H(\alpha)$ & True network $(1-\alpha)G + \alpha N$ \\
+$\gamma_\alpha$ & $2\rho / \|H(\alpha) + H(\alpha)^T\|$ \\
+$\Bkalpha$, $S(\alpha)$ & $(I - \gamma_\alpha H(\alpha))^{-1}$ and $\Bkalpha + \Bkalpha^T$; $B = B(0)$, $S = S(0)$ \\
+$\pricealpha$ & Optimal $k$-level price for partition $R$ at noise level $\alpha$ \\
+$\pricezero$ & Optimal $k$-level price for the observed network; $\tb{p}(0,I) = \tb{p}^*$ \\
+$\delta\tb{p}(\alpha,R)$ & Pricing error $\pricealpha - \pricezero$ \\
+$\tb{u}(\alpha,R)$ & $R\,\Bkalpha\one$, weighted walks ending in each block \\
+$\Pi(\alpha,\tb{p})$ & Expected profit of $\tb{p}$ over $H(\alpha)$ \\
+$L(\alpha,R)$ & Cost of noise, $\ex{\norm{\delta\tb{p}(\alpha,R)}_{S(\alpha)}^2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Misinformation (Chapter~\ref{ch:misinfo})}
+\begin{center}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\true$, $\false$ & Content veracity: true, false \\
+$\alpha \in \{\true,\false\}$ & Veracity of a piece of content \\
+$p$ & Fraction of true content entering the network \\
+$\alg$, $\mal$ & Content--user pair is aligned, misaligned \\
+$\IT, \IF, \PT, \PF$ & User types: impartial/partisan truthteller/fabulist \\
+$\theta_t$ & Fraction of users of type $t$ \\
+$\tt$, $\tm$ & $\theta_{\IT} + \theta_{\PT}$ (truthtellers) and $\theta_{\IT} + \theta_{\IF}$ (impartial users) [?] \\
+$s_{ik}$ & Private signal of user $i$ about content $k$ \\
+$F^\true, F^\false$ & Signal distributions for true and false content; $\overline{\mathrm{F}}_\alpha = 1 - F^\alpha$ \\
+$\delta$ & Prior belief that content is true (endogenous in equilibrium) \\
+$\hat\delta(x)$ & Posterior belief after signal $x$ \\
+$\beta^\alpha_{a,t}$ & Probability that a type-$t$ user with alignment $a$ shares content of veracity $\alpha$ \\
+$\beta^\alpha(\delta)$ & Probability that a random user shares content of veracity $\alpha$ \\
+$\kappa$ & Number of peers shown a shared item (random in extensions) \\
+$\kappa\beta^\alpha$ & Branching rate ($\branch$ when $\kappa$ is random) \\
+$\pi_\ell$ & $\prob(\kappa = \ell)$ \\
+$X^\alpha(\tau)$ & Number of users first seeing the content at time $\tau$ \\
+$q^\alpha$ & Probability that content of veracity $\alpha$ goes viral \\
+$\Theta$ & Proportion of true content a user sees \\
+$\Phi(\beta^\true,\beta^\false)$ & Proportion of true content in the network, as a function of sharing rates \\
+$\Sigma = (S,\Sign,\prob_\true,\prob_\false)$ & Signal structure (extension) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
